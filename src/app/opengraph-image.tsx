@@ -1,13 +1,13 @@
 import { OG_SIZE, renderOgImage } from "@/lib/og";
 
-export const alt = "Code Velocity: software that gives your team its hours back.";
+export const alt = "Code Velocity: we help businesses work smarter with AI and custom software.";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
   return renderOgImage({
-    eyebrow: "AI & Software Development Studio",
-    title: "We build technology that builds your business.",
-    subtitle: "Custom software, AI automation, SaaS platforms and backend engineering.",
+    eyebrow: "AI & Software Solutions",
+    title: "We help businesses work smarter with AI and custom software.",
+    subtitle: "AI assistants, business automation, custom software and SaaS products.",
   });
 }

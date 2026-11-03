@@ -22,18 +22,18 @@ export function renderOgImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#0B0E11",
+          background: "#08101F",
           backgroundImage:
             "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
-          color: "#F8F9F7",
+          color: "#F7F8FA",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <svg width="44" height="44" viewBox="0 0 32 32">
             <rect width="32" height="32" fill="#C5F277" />
-            <path d="M8.5 9.5 15 16l-6.5 6.5" fill="none" stroke="#0B0E11" strokeWidth="3" />
-            <path d="M17.5 22.5h7" stroke="#0B0E11" strokeWidth="3" />
+            <path d="M8.5 9.5 15 16l-6.5 6.5" fill="none" stroke="#08101F" strokeWidth="3" />
+            <path d="M17.5 22.5h7" stroke="#08101F" strokeWidth="3" />
           </svg>
           <span style={{ fontSize: 30, fontWeight: 600, letterSpacing: -1 }}>Code Velocity</span>
         </div>
@@ -44,7 +44,7 @@ export function renderOgImage({
           <span style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.02, letterSpacing: -3, marginTop: 22, maxWidth: 1000 }}>
             {title}
           </span>
-          <span style={{ fontSize: 30, color: "#88929B", marginTop: 26, maxWidth: 960 }}>{subtitle}</span>
+          <span style={{ fontSize: 30, color: "#8B97AB", marginTop: 26, maxWidth: 960 }}>{subtitle}</span>
         </div>
       </div>
     ),

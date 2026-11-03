@@ -28,10 +28,10 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — AI & Software Development Studio`,
+    default: `${site.name} — AI & Custom Software Solutions`,
     template: `%s — ${site.name}`,
   },
-  description: site.description,
+  description: site.shortDescription,
   applicationName: site.name,
   alternates: { canonical: "/" },
   openGraph: {
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0e11",
+  themeColor: "#08101f",
   colorScheme: "dark light",
 };
 
@@ -80,6 +80,9 @@ const organizationJsonLd = {
     "AI agents",
     "Retrieval-augmented generation",
     "AI chatbots",
+    "AI customer support",
+    "Business process automation",
+    "CRM development",
     "Workflow automation",
     "Custom software development",
     "Web applications",
@@ -87,6 +90,15 @@ const organizationJsonLd = {
     "Backend engineering",
     "API integration",
   ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: site.url,
+  description: site.shortDescription,
+  publisher: { "@type": "Organization", name: site.name, url: site.url },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -115,6 +127,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <JsonLd data={organizationJsonLd} />
+        <JsonLd data={websiteJsonLd} />
       </body>
     </html>
   );

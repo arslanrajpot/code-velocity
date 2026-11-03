@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: `How ${site.name} handles the information you share through this website.`,
-  alternates: { canonical: "/privacy" },
-  openGraph: { url: "/privacy" },
-};
+  description:
+    "How Code Velocity collects, uses and protects the information you share through this website and its contact form.",
+  path: "/privacy",
+});
 
 const LAST_UPDATED = "21 October 2026";
 
