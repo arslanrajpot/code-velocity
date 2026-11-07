@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { ClientCommitments } from "@/components/ui/ClientCommitments";
 import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Start a Project",
+export const metadata: Metadata = pageMetadata({
+  title: "Discuss Your Project",
   description:
-    "Tell us what you're building. Share a few details about your project and we'll reply by email to arrange a conversation.",
-  alternates: { canonical: "/contact" },
-  openGraph: { url: "/contact" },
-};
+    "Tell us what you'd like to build or fix. No technical knowledge needed. Arslan replies within one working day with questions or a first idea.",
+  path: "/contact",
+});
 
 const NEXT_STEPS = [
   { title: "Arslan reads it", body: "Every message goes to the founder, not a sales team or an auto-responder." },
@@ -19,12 +22,13 @@ const NEXT_STEPS = [
 
 export default function ContactPage() {
   return (
+    <>
     <section aria-labelledby="contact-title" className="surface-light">
       <div className="container-site grid gap-14 pb-24 pt-16 sm:pt-24 lg:grid-cols-12 lg:gap-10 lg:pb-32">
         <div className="lg:col-span-5">
           <p className="eyebrow fade-up mb-8 flex items-center gap-3 text-mute-ink">
             <span aria-hidden="true" className="size-1.5 bg-lime" />
-            Start a project
+            Discuss your project
           </p>
           <h1 id="contact-title" className="type-h1 line-mask text-balance">
             <span>Tell us what you&apos;re building.</span>
@@ -70,6 +74,12 @@ export default function ContactPage() {
             <ArrowLink href={`mailto:${site.contact.email}`} className="text-lg text-charcoal">
               {site.contact.email}
             </ArrowLink>
+            <p className="pt-2 text-sm leading-relaxed text-mute-ink">
+              {site.availability.base}. {site.availability.hours}.
+            </p>
+            <ArrowLink href={site.founder.linkedin} external className="pt-2 text-charcoal">
+              Arslan on LinkedIn
+            </ArrowLink>
           </div>
         </div>
 
@@ -80,8 +90,12 @@ export default function ContactPage() {
           <div className="border border-charcoal/15 bg-paper-dim p-5 sm:p-10">
             <ContactForm />
           </div>
+          <h2 className="eyebrow mb-5 mt-12 text-mute-ink">Before you share anything</h2>
+          <ClientCommitments compact />
         </div>
       </div>
     </section>
+    <JsonLd data={breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])} />
+    </>
   );
 }

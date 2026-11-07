@@ -5,10 +5,13 @@ import { AlertCircle, ArrowRight, Check, Loader2 } from "lucide-react";
 import { site } from "@/content/site";
 import {
   BUDGET_OPTIONS,
+  CONTACT_METHOD_OPTIONS,
   LIMITS,
   OVERVIEW_MIN,
   SERVICE_OPTIONS,
   TIMELINE_OPTIONS,
+  contactMethodLabel,
+  resolveServiceParam,
   serviceLabel,
   validateInquiry,
   type Inquiry,
@@ -30,6 +33,8 @@ const EMPTY: Inquiry = {
   overview: "",
   budget: "",
   timeline: "",
+  contactMethod: "email",
+  phone: "",
 };
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -41,10 +46,9 @@ const ERROR_MESSAGES: Record<string, string> = {
 
 const noopSubscribe = () => () => {};
 
-/** The service preselected via /contact?service=… (links from the Services page). */
+/** The project type preselected via /contact?service=… (links from Services and Solutions). */
 function readServiceParam() {
-  const service = new URLSearchParams(window.location.search).get("service") ?? "";
-  return SERVICE_OPTIONS.some((option) => option.value === service) ? service : "";
+  return resolveServiceParam(new URLSearchParams(window.location.search).get("service") ?? "");
 }
 
 const fieldClass =
@@ -72,6 +76,7 @@ export function ContactForm() {
     (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
       const value = event.target.value;
       setValues((current) => ({ ...current, [key]: value }));
+      if (key === "contactMethod" && errors.phone) setErrors((current) => ({ ...current, phone: undefined }));
       // Clear a field's error as soon as it's corrected.
       if (errors[key]) {
         setErrors((current) => {
@@ -88,6 +93,8 @@ export function ContactForm() {
     const trimmed = Object.fromEntries(
       Object.entries(values).map(([key, value]) => [key, value.trim()]),
     ) as Inquiry;
+    // A number typed before switching away from phone isn't wanted.
+    if (trimmed.contactMethod !== "phone") trimmed.phone = "";
     const nextErrors = validateInquiry(trimmed);
     setErrors(nextErrors);
 
@@ -118,7 +125,14 @@ export function ContactForm() {
     const netlifyRoute = fetch("/__forms.html", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ "form-name": "contact", ...trimmed, website: honeypot }).toString(),
+      // Readable labels, so the Netlify copy makes sense without the code's ids.
+      body: new URLSearchParams({
+        "form-name": "contact",
+        ...trimmed,
+        service: serviceLabel(trimmed.service),
+        contactMethod: contactMethodLabel(trimmed.contactMethod),
+        website: honeypot,
+      }).toString(),
     });
 
     const [email, netlify] = await Promise.allSettled([emailRoute, netlifyRoute]);
@@ -156,9 +170,18 @@ export function ContactForm() {
         <h2 className="type-h3 mt-8">Thank you, {inquiry.name.split(" ")[0]}. Your inquiry is on its way.</h2>
         <p className="mt-4 max-w-lg text-pretty leading-relaxed text-mute-ink">
           We&apos;ve received your message about{" "}
-          <strong className="font-medium text-charcoal">{serviceLabel(inquiry.service)}</strong> and
-          will reply to <strong className="font-medium text-charcoal">{inquiry.email}</strong>{" "}
-          {site.contact.replyTime} to arrange a conversation.
+          <strong className="font-medium text-charcoal">{serviceLabel(inquiry.service).toLowerCase()}</strong>.
+          Arslan will get back to you {site.contact.replyTime}
+          {inquiry.contactMethod === "phone" && inquiry.phone ? (
+            <>
+              {" "}on <strong className="font-medium text-charcoal">{inquiry.phone}</strong>
+            </>
+          ) : (
+            <>
+              {" "}at <strong className="font-medium text-charcoal">{inquiry.email}</strong>
+            </>
+          )}
+          {inquiry.contactMethod === "call" ? " to arrange a call." : "."}
         </p>
         <button
           type="button"
@@ -243,7 +266,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor={`${id}-email`} className="mb-2 block text-sm font-medium">
-            Work email <span aria-hidden="true">*</span>
+            Business email <span aria-hidden="true">*</span>
           </label>
           <input
             id={`${id}-email`}
@@ -284,7 +307,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor={`${id}-service`} className="mb-2 block text-sm font-medium">
-            Service required <span aria-hidden="true">*</span>
+            What are you looking to build? <span aria-hidden="true">*</span>
           </label>
           <select
             id={`${id}-service`}
@@ -297,7 +320,7 @@ export function ContactForm() {
             className={cn(fieldClass, "select-chevron h-12 pr-10")}
           >
             <option value="" disabled>
-              Choose a service
+              Choose the closest match
             </option>
             {SERVICE_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -311,11 +334,12 @@ export function ContactForm() {
 
       <div>
         <label htmlFor={`${id}-overview`} className="mb-2 block text-sm font-medium">
-          Project overview <span aria-hidden="true">*</span>
+          Tell us about your project <span aria-hidden="true">*</span>
         </label>
-        <p id={`${id}-overview-hint`} className="mb-3 text-sm text-mute-ink">
-          What are you building or improving, and what problem should it solve? A few sentences is
-          plenty.
+        <p id={`${id}-overview-hint`} className="mb-3 text-sm leading-relaxed text-mute-ink">
+          What should it do, and what problem should it solve? Plain words are perfect. For example:
+          &ldquo;Our support team answers the same 30 questions every day&rdquo; or &ldquo;We track
+          orders in three spreadsheets and things get missed.&rdquo;
         </p>
         <textarea
           id={`${id}-overview`}
@@ -365,6 +389,53 @@ export function ContactForm() {
         ))}
       </div>
 
+      <fieldset aria-describedby={errors.contactMethod ? `${id}-contactMethod-error` : undefined}>
+        <legend className="mb-3 text-sm font-medium">How would you like us to get in touch?</legend>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {CONTACT_METHOD_OPTIONS.map((option) => (
+            <label
+              key={option.value}
+              className="flex h-12 cursor-pointer items-center gap-3 border border-charcoal/20 bg-white px-4 text-sm transition-colors hover:border-charcoal/45 has-[:checked]:border-charcoal has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-charcoal"
+            >
+              <input
+                type="radio"
+                name="contactMethod"
+                value={option.value}
+                checked={values.contactMethod === option.value}
+                onChange={update("contactMethod")}
+                className="size-4 accent-charcoal focus:outline-none"
+              />
+              {option.label}
+            </label>
+          ))}
+        </div>
+        {fieldError("contactMethod")}
+      </fieldset>
+
+      {values.contactMethod === "phone" && (
+        <div className="sm:max-w-[calc(50%-0.875rem)]">
+          <label htmlFor={`${id}-phone`} className="mb-2 block text-sm font-medium">
+            Phone or WhatsApp number <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id={`${id}-phone`}
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            required
+            maxLength={LIMITS.phone}
+            placeholder="+1 555 010 0100"
+            value={values.phone}
+            onChange={update("phone")}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={describedBy("phone")}
+            className={cn(fieldClass, "h-12")}
+          />
+          {fieldError("phone")}
+        </div>
+      )}
+
       {/* Honeypot — hidden from people and assistive tech; bots tend to fill it. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor={`${id}-website`}>Website</label>
@@ -381,7 +452,7 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-5 border-t border-charcoal/15 pt-7 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-sm text-sm leading-relaxed text-mute-ink">
-          We use your details only to reply to this inquiry. See our{" "}
+          We use your details only to reply to this inquiry and never share them. See our{" "}
           <a href="/privacy" className="underline underline-offset-4 hover:text-charcoal">
             privacy policy
           </a>
@@ -399,7 +470,7 @@ export function ContactForm() {
             </>
           ) : (
             <>
-              Send inquiry
+              Send my project details
               <ArrowRight
                 aria-hidden="true"
                 className="size-4 text-lime transition-transform duration-500 group-hover:translate-x-1"

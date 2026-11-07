@@ -2,52 +2,96 @@
 
 export const processSteps = [
   {
-    id: "discover",
+    id: "discovery",
     index: "01",
-    title: "Discover",
-    summary: "We learn how your business runs, what's going wrong and what a good result looks like.",
-    activities: [
-      "Conversations with the people who own the problem",
-      "Review of existing systems, data and constraints",
-      "Agreement on what success looks like",
-    ],
-    output: "A shared understanding of the problem and a prioritised scope.",
+    title: "Discovery and requirements",
+    summary: "We learn how your business works, what's going wrong and what a good result looks like.",
+    activities: ["A call with the people who own the problem", "A look at your current tools, data and process"],
+    output: "Written requirements you've agreed.",
   },
   {
-    id: "design",
+    id: "planning",
     index: "02",
-    title: "Design",
-    summary: "We plan what to build, how it will look and in what order, and agree it with you.",
-    activities: [
-      "System architecture, data model and integrations",
-      "User flows and interface direction",
-      "Milestones sequenced to deliver value early",
-    ],
-    output: "An architecture and plan you can review before code is written.",
+    title: "Planning and technical approach",
+    summary: "We recommend what to build first, how it will work, and agree scope, price and timeline.",
+    activities: ["What to build now, and what can wait", "Technology choices explained in plain terms"],
+    output: "A fixed scope, price and timeline.",
   },
   {
-    id: "develop",
+    id: "development",
     index: "03",
-    title: "Develop",
-    summary: "We build it in small steps, so you can try each piece as it's ready.",
-    activities: [
-      "Iterative builds you can see and try along the way",
-      "Code review and automated checks on every change",
-      "Regular updates on progress, risks and decisions",
-    ],
-    output: "Working software, delivered in reviewable increments.",
+    title: "Development and regular feedback",
+    summary: "We build in small steps and show you working software regularly, so you can steer early.",
+    activities: ["Demos you can click through", "Short written updates on progress and decisions"],
+    output: "Working software you can review.",
   },
   {
-    id: "deliver",
+    id: "testing",
     index: "04",
-    title: "Deliver",
-    summary: "We test it, launch it, write down how it works and stay on hand while it settles in.",
-    activities: [
-      "Testing against the agreed success criteria",
-      "Production deployment and handover",
-      "Documentation your team can actually use",
+    title: "Testing and quality assurance",
+    summary: "We check it against what we agreed, with automated tests and real-world scenarios.",
+    activities: ["Automated tests on key features", "Security and access checks"],
+    output: "A tested release, ready to go live.",
+  },
+  {
+    id: "deployment",
+    index: "05",
+    title: "Deployment and handover",
+    summary: "We launch it in your accounts and hand over the code, documentation and access.",
+    activities: ["Launch in your cloud or hosting accounts", "Documentation your team can actually use"],
+    output: "A live system you control.",
+  },
+  {
+    id: "support",
+    index: "06",
+    title: "Ongoing support, where agreed",
+    summary: "If you want it, we stay on for fixes, updates and new features on agreed terms.",
+    activities: ["Maintenance and monitoring", "Improvements as your needs change"],
+    output: "Support on terms you choose.",
+  },
+] as const;
+
+/**
+ * How we work with clients. These are commitments the founder must be able to
+ * honour: review them before publishing, and keep them in step with the
+ * project agreement. No certifications are claimed.
+ */
+export const commitments = [
+  {
+    id: "confidentiality",
+    title: "Confidentiality",
+    summary: "What you share with us stays between us.",
+    points: [
+      "Your information is used only for your project.",
+      "We'll sign a mutual NDA before you share anything sensitive, if you'd like one.",
     ],
-    output: "A live, documented system, and support while it settles in.",
+  },
+  {
+    id: "ownership",
+    title: "Source code ownership",
+    summary: "You own the custom work you pay for.",
+    points: [
+      "Custom code, designs and documentation are yours once paid for, as set out in the project agreement.",
+      "Open-source libraries, third-party services and any reusable components we bring keep their own licences. We'll list them.",
+    ],
+  },
+  {
+    id: "lock-in",
+    title: "No artificial lock-in",
+    summary: "Another team should be able to pick up where we left off.",
+    points: [
+      "Source code access, documentation and a proper handover.",
+      "No unnecessary proprietary tools. Any third-party service or hosting you'll depend on is explained up front.",
+    ],
+  },
+  {
+    id: "privacy",
+    title: "Data privacy",
+    summary: "Your data is used for your project and nothing else.",
+    points: [
+      "We never sell client data or use your confidential data to train public AI models.",
+      "We tell you which AI, cloud and third-party providers will process your data, and limit access to the people who need it.",
+    ],
   },
 ] as const;
 
@@ -60,21 +104,21 @@ export const principles = [
     title: "You'll know the price before we start",
     statement: "Scope, cost and timeline are agreed with you before any work begins.",
     evidence:
-      "Every project opens with a short discovery stage where we decide what to build first and, just as important, what to leave out.",
-    evidenceHref: "/about#working-together",
+      "Every project opens with a short discovery stage where we agree what to build first, and the price, in writing.",
+    evidenceHref: "/services#how-we-work",
   },
   {
     title: "You'll see it working early",
     statement: "You get something you can click and try at every stage, not one big reveal at the end.",
     evidence:
       "Each stage of our process ends with something you can review, so you can change direction before it gets expensive.",
-    evidenceHref: "/about#working-together",
+    evidenceHref: "/services#how-we-work",
   },
   {
     title: "We'll tell you when AI is the wrong tool",
     statement: "Sometimes a simple rule does the job better and cheaper. We'll use whichever works best for you.",
     evidence:
-      "In Candor, plain rules sorted out 27% of the incoming work before any AI was used, at no AI cost.",
+      "In Candor, plain rules filtered out 27% of job postings before any AI was used, at no AI cost.",
     evidenceHref: "/work/candor",
   },
   {
@@ -105,37 +149,13 @@ export const engineeringPrinciples = [
   },
 ] as const;
 
-/** The founder's verified background, from the published portfolio. */
+/**
+ * The founder, without employment history: the site doesn't name employers.
+ * Facts must stay verifiable from the projects on this site.
+ */
 export const founderBackground = {
   summary:
-    "Code Velocity's engineering foundation comes from its founder, Arslan Arshad, a senior engineer with more than six years of experience building software that real businesses run on, from customer platforms and subscription products to AI research tools and assistants.",
-  facts: [
-    { value: "6+", label: "Years building software businesses run on" },
-    { value: "3", label: "Engineering teams, from contributor to technical lead" },
-    { value: "4", label: "Connected systems led on one live sports platform" },
-  ],
-  roles: [
-    {
-      period: "Dec 2024 – Present",
-      org: "Kinetic Intelligence",
-      place: "Remote · Dubai, UAE",
-      role: "Senior Software Engineer, Backend & AI Architecture",
-      note: "Leads the engineering behind an athlete training platform: four connected systems sharing one login, plus its AI coaching feature.",
-    },
-    {
-      period: "Jan 2023 – Dec 2024",
-      org: "Inovaqo",
-      place: "Lahore, Pakistan",
-      role: "Full-Stack Software Engineer, AI & Data Systems",
-      note: "Built an AI market research platform used by enterprise clients, AI assistants that answer from company data, and subscription products with payments, bank verification and messaging.",
-    },
-    {
-      period: "Nov 2019 – Dec 2022",
-      org: "CodingCops",
-      place: "Lahore, Pakistan",
-      role: "Software Engineer",
-      note: "Built and shipped web and mobile apps for e-commerce, subscription and marketplace businesses.",
-    },
-  ],
+    "I'm a software engineer specialising in AI-powered applications, backend engineering and custom software. I founded Code Velocity to help businesses solve practical problems through thoughtful engineering and modern technology.",
+  yearsExperience: "6+",
   education: "BS Software Engineering, Punjab University College of Information Technology (PUCIT)",
 } as const;

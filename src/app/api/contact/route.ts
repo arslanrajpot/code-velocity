@@ -1,5 +1,5 @@
 import { site } from "@/content/site";
-import { serviceLabel, toInquiry, validateInquiry, type Inquiry } from "@/lib/inquiry";
+import { contactMethodLabel, serviceLabel, toInquiry, validateInquiry, type Inquiry } from "@/lib/inquiry";
 
 /**
  * Project inquiry endpoint. Emails each inquiry to the studio inbox.
@@ -104,7 +104,9 @@ function emailBody(inquiry: Inquiry) {
     ["Name", inquiry.name],
     ["Email", inquiry.email],
     ["Company", inquiry.company || "—"],
-    ["Service", serviceLabel(inquiry.service)],
+    ["Looking to build", serviceLabel(inquiry.service)],
+    ["Preferred contact", contactMethodLabel(inquiry.contactMethod)],
+    ["Phone / WhatsApp", inquiry.phone || "—"],
     ["Budget", inquiry.budget || "—"],
     ["Timeline", inquiry.timeline || "—"],
   ];
