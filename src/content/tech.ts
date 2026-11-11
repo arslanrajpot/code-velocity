@@ -43,6 +43,8 @@ const ICON_BY_NAME: Record<string, TechIconKey> = {
   "Node.js": "nodejs",
   "GitHub Actions": "githubactions",
   Tailscale: "tailscale",
+  "Anthropic Claude": "claude",
+  Claude: "claude",
 };
 
 export function getTechIcon(name: string) {

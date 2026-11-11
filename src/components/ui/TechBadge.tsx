@@ -1,5 +1,12 @@
 import {
+  Box,
   Cable,
+  Cloud,
+  Cpu,
+  Database,
+  Landmark,
+  MessageSquare,
+  Sparkles,
   Gauge,
   LockKeyhole,
   ShieldAlert,
@@ -15,8 +22,21 @@ import {
 import { getTechIcon } from "@/content/tech";
 import { cn } from "@/lib/cn";
 
-/** Practices and concepts get a neutral glyph; brands without a published icon get a monogram. */
+/**
+ * Practices, concepts and brands without a published icon get a neutral glyph
+ * for their kind of tool, so every badge has an icon and none is improvised.
+ */
 const CONCEPT_ICONS: Record<string, LucideIcon> = {
+  OpenAI: Sparkles,
+  "OpenAI GPT-4o": Sparkles,
+  LLaMA: Sparkles,
+  Groq: Cpu,
+  Pinecone: Database,
+  FAISS: Database,
+  AWS: Cloud,
+  "AWS EKS": Cloud,
+  Plaid: Landmark,
+  Twilio: MessageSquare,
   RAG: TextSearch,
   "Vector Search": ScanSearch,
   LangGraph: Workflow,
@@ -30,7 +50,7 @@ const CONCEPT_ICONS: Record<string, LucideIcon> = {
   "Prompt-injection defence": ShieldAlert,
 };
 
-/** Technology chip with its brand icon, a concept glyph, or a monogram. */
+/** Technology chip with its brand icon or a neutral glyph. */
 export function TechBadge({
   name,
   tone = "dark",
@@ -41,7 +61,7 @@ export function TechBadge({
   className?: string;
 }) {
   const icon = getTechIcon(name);
-  const Concept = CONCEPT_ICONS[name];
+  const Concept = CONCEPT_ICONS[name] ?? Box;
   const iconClass = cn(
     "size-4 shrink-0 transition-colors duration-300",
     tone === "dark" ? "opacity-80 group-hover/tech:text-lime" : "opacity-75",
@@ -61,20 +81,8 @@ export function TechBadge({
         <svg viewBox="0 0 24 24" aria-hidden="true" className={cn(iconClass, "fill-current")}>
           <path d={icon.path} />
         </svg>
-      ) : Concept ? (
-        <Concept aria-hidden="true" strokeWidth={1.75} className={iconClass} />
       ) : (
-        <span
-          aria-hidden="true"
-          className={cn(
-            "grid h-4 min-w-4 shrink-0 place-items-center px-0.5 font-mono text-[0.5rem] font-medium uppercase leading-none ring-1 transition-colors duration-300",
-            tone === "dark"
-              ? "ring-white/40 group-hover/tech:text-lime group-hover/tech:ring-lime"
-              : "ring-charcoal/50",
-          )}
-        >
-          {name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2)}
-        </span>
+        <Concept aria-hidden="true" strokeWidth={1.75} className={iconClass} />
       )}
       <span>{name}</span>
     </span>

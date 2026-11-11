@@ -37,6 +37,7 @@ const ICONS = {
   nodejs: "siNodedotjs",
   githubactions: "siGithubactions",
   tailscale: "siTailscale",
+  claude: "siClaude",
 };
 
 const entries = Object.entries(ICONS).map(([key, exportName]) => {
