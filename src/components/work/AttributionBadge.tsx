@@ -26,7 +26,11 @@ export function AttributionBadge({
             ? tone === "dark"
               ? "ring-1 ring-paper/70"
               : "ring-1 ring-charcoal/70"
-            : "bg-lime",
+            : type === "client"
+              ? tone === "dark"
+                ? "bg-paper/70"
+                : "bg-charcoal/70"
+              : "bg-lime",
         )}
       />
       {ATTRIBUTION_LABELS[type]}

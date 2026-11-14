@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaSection } from "@/components/CtaSection";
 import { PageHero } from "@/components/PageHero";
 import { ProjectGrid } from "@/components/work/ProjectGrid";
+import { toCardData } from "@/content/project-types";
 import { ATTRIBUTION_LABELS, getActiveCategories, projects } from "@/content/projects";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our Work",
   description:
-    "Case studies in AI automation, multi-agent systems, RAG pipelines and backend platforms, with clear attribution for every project.",
-  alternates: { canonical: "/work" },
-  openGraph: { url: "/work" },
-};
+    "Case studies of AI assistants, automation and business platforms: the problem, what was built and the result, with honest attribution on every project.",
+  path: "/work",
+});
 
 const LEGEND = [
   {
@@ -26,7 +29,7 @@ const LEGEND = [
   {
     label: ATTRIBUTION_LABELS.client,
     body: "Work for Code Velocity clients. Each one goes up once it is finished and the client has agreed to it being shown.",
-    marker: "bg-paper/25",
+    marker: "bg-paper/70",
   },
 ];
 
@@ -59,11 +62,12 @@ export default function WorkPage() {
 
       <section aria-label="Projects" className="surface-dark bg-charcoal py-20 sm:py-28">
         <div className="container-site">
-          <ProjectGrid projects={projects} categories={getActiveCategories()} headingLevel="h2" />
+          <ProjectGrid projects={projects.map(toCardData)} categories={getActiveCategories()} headingLevel="h2" />
         </div>
       </section>
 
       <CtaSection />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Our Work", path: "/work" }])} />
     </>
   );
 }

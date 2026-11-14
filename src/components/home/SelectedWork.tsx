@@ -2,6 +2,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionIntro";
 import { ProjectGrid } from "@/components/work/ProjectGrid";
+import { toCardData } from "@/content/project-types";
 import { getActiveCategories, projects } from "@/content/projects";
 
 const FEATURED = projects.slice(0, 3);
@@ -13,10 +14,10 @@ export function SelectedWork() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
             <Eyebrow className="mb-6 text-mute">
-              Selected work
+              Featured work
             </Eyebrow>
             <h2 id="selected-work" className="type-h2 text-balance">
-              Real problems, solved.
+              Recent projects, and what changed.
             </h2>
           </Reveal>
           <Reveal delay={80} className="lg:col-span-5">
@@ -29,7 +30,7 @@ export function SelectedWork() {
         </div>
 
         <div className="mt-12 lg:mt-16">
-          <ProjectGrid projects={FEATURED} categories={getActiveCategories(FEATURED)} />
+          <ProjectGrid projects={FEATURED.map(toCardData)} categories={getActiveCategories(FEATURED)} />
         </div>
 
         <Reveal className="mt-20 flex flex-col items-start gap-6 border-t border-white/10 pt-10 sm:flex-row sm:items-center sm:justify-between">

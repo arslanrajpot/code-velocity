@@ -51,6 +51,11 @@ export type PlainSummary = {
 
 export type Project = {
   slug: string;
+  /**
+   * Why this project is hidden, if it is. Unpublished projects stay in the
+   * source but are excluded from every page, list, route and the sitemap.
+   */
+  unpublished?: string;
   name: string;
   plain: PlainSummary;
   /** A public, working version people can open. */
@@ -81,3 +86,34 @@ export type Project = {
   gallery: GalleryImage[];
   sources: { label: string; href: string }[];
 };
+
+/**
+ * The slice of a project that cards and previews need. Passed to the client
+ * project grid instead of the full Project, which keeps page payloads small.
+ */
+export type ProjectCardData = Pick<
+  Project,
+  "slug" | "name" | "plain" | "live" | "category" | "categories" | "attribution" | "period" | "stack" | "signal"
+> & {
+  gallery: GalleryImage[];
+  systems: Array<{ steps: Array<Pick<SystemStep, "title">> }>;
+};
+
+export function toCardData(project: Project): ProjectCardData {
+  return {
+    slug: project.slug,
+    name: project.name,
+    plain: project.plain,
+    live: project.live,
+    category: project.category,
+    categories: project.categories,
+    attribution: project.attribution,
+    period: project.period,
+    stack: project.stack.slice(0, 7),
+    signal: project.signal,
+    gallery: project.gallery.slice(0, 1),
+    systems: project.systems.slice(0, 1).map((system) => ({
+      steps: system.steps.map((step) => ({ title: step.title })),
+    })),
+  };
+}

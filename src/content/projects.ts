@@ -21,7 +21,7 @@ const PORTFOLIO = {
   href: "https://arslan-arshad.netlify.app/",
 };
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "ai-market-research-platform",
     name: "AI Market Research Platform",
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     attribution: {
       type: "founder-experience",
       context:
-        "Engineered by our founder, Arslan Arshad, as a Full-Stack Software Engineer (AI & Data Systems) at Inovaqo. Shown as founder experience, not as a Code Velocity client engagement. The linked repository is published by the founder.",
+        "Built by our founder, Arslan Arshad, in a previous full-time role. Shown as founder experience, not as a Code Velocity client engagement. The linked repository is published by the founder.",
     },
     period: "2023 – 2024",
     tagline: "Four hours of research, done in ten minutes.",
@@ -82,7 +82,7 @@ export const projects: Project[] = [
       { value: "8+", label: "Enterprise clients the platform was rolled out to" },
     ],
     outcomeSummary:
-      "The automated workflow completes in under ten minutes and was deployed across more than eight enterprise clients during the founder's time at Inovaqo.",
+      "The automated workflow completes in under ten minutes and was rolled out to more than eight enterprise clients while the founder worked on it.",
     signal: { value: "10 min", label: "Per research report, down from 4+ hours" },
     systems: [
       {
@@ -186,13 +186,13 @@ frontend/src/
       "Tailscale",
     ],
     outcomes: [
-      { value: "27%", label: "Of the backlog sorted out by simple rules before any AI cost (186 of 692)" },
+      { value: "27%", label: "Of job postings filtered out by simple rules, before any AI cost (186 of 692)" },
       { value: "0", label: "Wrong rejections found when those automatic decisions were checked by hand" },
       { value: "Daily", label: "Runs on its own every morning. Nobody has to press start" },
     ],
     outcomeSummary:
       "A job search that runs itself every morning: simple rules clear the obvious mismatches, AI reads only what needs judgment, and a person makes every final decision.",
-    signal: { value: "27%", label: "Of incoming postings sorted out automatically, at no AI cost" },
+    signal: { value: "27%", label: "Of job postings filtered out by simple rules, before any AI cost" },
     systems: [
       {
         id: "daily-pipeline",
@@ -282,7 +282,7 @@ web/src/
     live: {
       href: "https://career-ops-dashboard-sp0o.onrender.com/welcome",
       label: "Visit Candor",
-      note: "Dashboard is password-protected",
+      note: "Free-hosted demo: if nobody has used it recently, the first load can take about a minute while the server wakes. The dashboard is password-protected.",
     },
     sources: [
       { label: "Repository", href: "https://github.com/arslanrajpot/candor" },
@@ -418,7 +418,11 @@ FE/src/
 ├── hooks/           data & auth hooks
 └── shared/          shared UI components`,
     gallery: [],
-    live: { href: "https://restaurant-reviews-zeta.vercel.app", label: "Open ReviewPulse", note: "Sign-up required" },
+    live: {
+      href: "https://restaurant-reviews-zeta.vercel.app",
+      label: "Open ReviewPulse",
+      note: "Sign-up required. Free-hosted demo: the first search can take about a minute while the server wakes.",
+    },
     sources: [
       { label: "Live app", href: "https://restaurant-reviews-zeta.vercel.app" },
       { label: "Repository", href: "https://github.com/arslanrajpot/restaurant-reviews" },
@@ -426,6 +430,8 @@ FE/src/
   },
   {
     slug: "ballogy-platform",
+    unpublished:
+      "Built for the founder's current employer. Hidden so the site doesn't name or expose that employer.",
     name: "Ballogy Training Platform",
     plain: {
       audience: "A sports-technology company whose training app serves athletes.",
@@ -793,6 +799,9 @@ templates/           web interface`,
     ],
   },
 ];
+
+/** Published projects only. Everything on the site reads from this list. */
+export const projects: Project[] = allProjects.filter((project) => !project.unpublished);
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

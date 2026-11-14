@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Project } from "@/content/project-types";
+import type { ProjectCardData } from "@/content/project-types";
 import { cn } from "@/lib/cn";
 
 const ASPECT = {
@@ -19,10 +19,13 @@ export function ProjectPreview({
   project,
   className,
   size = "default",
+  showSignal = true,
 }: {
-  project: Project;
+  project: ProjectCardData;
   className?: string;
   size?: keyof typeof ASPECT;
+  /** Off where the headline figure is already shown, e.g. a case study header. */
+  showSignal?: boolean;
 }) {
   const shot = project.gallery[0];
   const steps = project.systems[0]?.steps ?? [];
@@ -59,6 +62,7 @@ export function ProjectPreview({
               className="h-auto w-full"
             />
           </div>
+          {showSignal && (
           <div className="absolute bottom-[5cqi] left-[5cqi] rounded-xl border border-white/10 bg-ink/90 px-[3.5cqi] py-[2.5cqi] shadow-[0_20px_40px_-15px_rgb(0_0_0/0.7)] backdrop-blur-md">
             <p className="font-display text-[clamp(1.5rem,7cqi,3.5rem)] font-medium leading-none tracking-[-0.04em] text-paper">
               {project.signal.value}
@@ -67,6 +71,7 @@ export function ProjectPreview({
               {project.signal.label}
             </p>
           </div>
+          )}
         </>
       ) : (
         <div className="relative flex h-full flex-col justify-between p-[5cqi]">

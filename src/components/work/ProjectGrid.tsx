@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { Category, Project } from "@/content/project-types";
+import type { Category, ProjectCardData } from "@/content/project-types";
 import { cn } from "@/lib/cn";
 import { ProjectCard } from "./ProjectCard";
 
@@ -28,7 +28,7 @@ export function ProjectGrid({
   categories,
   headingLevel = "h3",
 }: {
-  projects: Project[];
+  projects: ProjectCardData[];
   /** Only categories that at least one project belongs to. */
   categories: Category[];
   headingLevel?: "h2" | "h3";
@@ -64,7 +64,7 @@ export function ProjectGrid({
               )}
             >
               {item}
-              <span className={cn("font-mono text-xs", active ? "text-ink/60" : "text-paper/40")}>
+              <span className={cn("font-mono text-xs", active ? "text-ink/60" : "text-paper/55")}>
                 {count}
               </span>
             </button>

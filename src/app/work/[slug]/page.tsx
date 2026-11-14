@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Hammer, TrendingUp, TriangleAlert, Users } from "lucide-react";
@@ -23,18 +25,14 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: `${project.name} — Case Study`,
     description: project.summary,
-    alternates: { canonical: `/work/${project.slug}` },
-    openGraph: {
-      type: "article",
-      url: `/work/${project.slug}`,
-      title: `${project.name} — ${project.tagline}`,
-      description: project.summary,
-    },
-    twitter: { title: `${project.name} — ${project.tagline}`, description: project.summary },
-  };
+    path: `/work/${project.slug}`,
+    socialTitle: `${project.name} — ${project.tagline}`,
+    image: `/work/${project.slug}/opengraph-image`,
+    type: "article",
+  });
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -176,7 +174,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </div>
 
           <div className="fade-up mt-16" style={{ "--delay": "380ms" } as React.CSSProperties}>
-            <ProjectPreview project={project} size="wide" />
+            <ProjectPreview project={project} size="wide" showSignal={false} />
           </div>
         </div>
       </header>
@@ -209,8 +207,8 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 delay={i * 70}
                 className={
                   i === 3
-                    ? "flex flex-col rounded-2xl bg-charcoal p-7 text-paper shadow-[0_30px_60px_-30px_rgb(16_20_24/0.6)]"
-                    : "flex flex-col rounded-2xl border border-charcoal/10 bg-white/75 p-7 shadow-[0_20px_40px_-28px_rgb(16_20_24/0.35)] backdrop-blur-sm"
+                    ? "flex flex-col rounded-2xl bg-charcoal p-7 text-paper shadow-[0_30px_60px_-30px_rgb(13_23_41/0.6)]"
+                    : "flex flex-col rounded-2xl border border-charcoal/10 bg-white/75 p-7 shadow-[0_20px_40px_-28px_rgb(13_23_41/0.35)] backdrop-blur-sm"
                 }
               >
                 <span
@@ -446,9 +444,9 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             <span className="eyebrow text-mute">Building something similar?</span>
             <p className="type-h2 mt-6 text-balance">Let&apos;s talk about your project.</p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/contact" size="lg">
-              Start a Project
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <ButtonLink href={site.cta.href} size="lg">
+              {site.cta.label}
             </ButtonLink>
             <ButtonLink href={site.booking.url} external size="lg" variant="secondary">
               {site.booking.label}
@@ -458,6 +456,12 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       </nav>
 
       <JsonLd data={jsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Our Work", path: "/work" },
+          { name: project.name, path: `/work/${project.slug}` },
+        ])}
+      />
     </article>
   );
 }
