@@ -1,36 +1,52 @@
 /**
- * Business problems in the owner's own words, each paired with what we would
- * build and a verified result from a published case study.
+ * Business problems in plain words, each with how we help. Proof lives on the
+ * matching solution, so these stay short.
  */
-export const problems = [
+export type BusinessProblem = {
+  title: string;
+  /** What it looks like day to day. */
+  pain: string;
+  /** How we help, in one or two sentences. */
+  help: string;
+  /** Solution id on /solutions, where the matching proof lives. */
+  solution: string;
+};
+
+export const problems: BusinessProblem[] = [
   {
-    problem: "My team loses hours to research, reports and reading long documents.",
-    answer:
-      "We build AI assistants that find sources, read and summarise for your team, and say clearly when they aren't sure.",
-    proof: { value: "10 min", label: "per research report, down from 4 hours", href: "/work/ai-market-research-platform" },
+    title: "Too much repetitive manual work",
+    pain: "Copying data between tools, sorting requests, building the same report every week.",
+    help: "We automate the routine steps, so people only handle what needs their judgment.",
+    solution: "process-automation",
   },
   {
-    problem: "We're buried in incoming reviews, leads, listings and applications.",
-    answer:
-      "We build systems that sort the obvious cases with simple rules, so only the items that need judgment reach AI or a person.",
-    proof: { value: "27%", label: "of a backlog sorted automatically, at no AI cost", href: "/work/candor" },
+    title: "Customer questions eat up your team's day",
+    pain: "The same questions arrive by email and chat, and someone has to answer every one.",
+    help: "An AI assistant that answers common questions from your own information, and passes the rest to a person.",
+    solution: "ai-customer-support",
   },
   {
-    problem: "I want answers from our own information, not a generic chatbot.",
-    answer:
-      "We connect AI to your documents, reviews or records, so every answer comes from what your business actually knows.",
-    proof: { value: "Real reviews", label: "power every ReviewPulse answer", href: "/work/reviewpulse" },
+    title: "Information is scattered everywhere",
+    pain: "Policies in one place, customer details in another, and the answer is always in someone's inbox.",
+    help: "One place to ask, with answers drawn from your own documents and systems.",
+    solution: "ai-knowledge-assistants",
   },
   {
-    problem: "Our software is slowing down, or held together with spreadsheets.",
-    answer:
-      "We rebuild the parts underneath (sign-in, payments, background jobs) so the app keeps up as you grow.",
-    proof: { value: "No new servers", label: "needed to fix a production slowdown", href: "/work/ballogy-platform" },
+    title: "Slow, disconnected processes",
+    pain: "Approvals stall, tools don't talk to each other, and your app slows down when it gets busy.",
+    help: "We join up the steps and fix what's slow, so work moves without chasing.",
+    solution: "internal-tools",
   },
   {
-    problem: "We want AI, but we're worried about leaked data, wrong answers and surprise bills.",
-    answer:
-      "We build AI that can only reach what it's allowed to, keeps each customer's data separate, flags answers it isn't sure of, and has hard limits on usage.",
-    proof: { value: "Encrypted", label: "keys and per-account usage limits in RoleScore", href: "/work/candor" },
+    title: "Operations getting harder as you grow",
+    pain: "What worked with ten customers creaks with a hundred. Spreadsheets multiply and things get missed.",
+    help: "A CRM or operations system shaped around how you work, with the right access for each person.",
+    solution: "internal-tools",
   },
-] as const;
+  {
+    title: "An idea that needs to become a real product",
+    pain: "You know what customers need, but not how to get from an idea to something they can sign up for.",
+    help: "A focused first version you can launch, learn from and grow, without rebuilding it later.",
+    solution: "saas-products",
+  },
+];

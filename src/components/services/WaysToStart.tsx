@@ -58,7 +58,7 @@ export function WaysToStart() {
               as="li"
               key={way.title}
               delay={i * 70}
-              className="flex flex-col rounded-2xl border border-charcoal/10 bg-white/75 p-7 shadow-[0_20px_40px_-28px_rgb(16_20_24/0.35)] backdrop-blur-sm sm:p-8"
+              className="flex flex-col rounded-2xl border border-charcoal/10 bg-white/75 p-7 shadow-[0_20px_40px_-28px_rgb(13_23_41/0.35)] backdrop-blur-sm sm:p-8"
             >
               <span className="font-mono text-sm text-mute-ink">Option {i + 1}</span>
               <h3 className="type-h3 mt-6">{way.title}</h3>
