@@ -1,28 +1,29 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaSection } from "@/components/CtaSection";
-import { Expertise } from "@/components/home/Expertise";
 import { PageHero } from "@/components/PageHero";
 import { ArrowLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionIntro";
-import { engineeringPrinciples, founderBackground, processSteps } from "@/content/company";
+import { engineeringPrinciples, founderBackground } from "@/content/company";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "Code Velocity is an emerging AI and software development studio, built on production engineering experience in backend platforms, multi-agent AI and RAG systems.",
-  alternates: { canonical: "/about" },
-  openGraph: { url: "/about" },
-};
+    "Code Velocity is a founder-led AI and software company. Meet Arslan Arshad and the engineering experience behind the studio.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
         label="About Code Velocity"
-        title="A small studio, run by the engineer who builds."
+        title="A founder-led software company."
         intro={
           <p>
             Code Velocity is new. The experience behind it isn&apos;t: six years of building
@@ -83,112 +84,60 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Founder foundation */}
-      <section aria-labelledby="foundation" className="surface-dark bg-ink py-24 sm:py-32">
+      {/* Founder */}
+      <section aria-labelledby="foundation" className="surface-light bg-paper-art py-24 sm:py-32">
         <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="lg:col-span-5">
-            <Eyebrow className="mb-6 text-mute">
-              Technical foundation
-            </Eyebrow>
+          <Reveal className="lg:col-span-4">
+            <Image
+              src="/team/arslan-arshad.webp"
+              alt="Arslan Arshad, founder of Code Velocity"
+              width={800}
+              height={1000}
+              sizes="(min-width: 1024px) 30vw, 100vw"
+              className="aspect-[4/4.4] w-full max-w-sm rounded-2xl border border-charcoal/10 object-cover object-top"
+            />
+          </Reveal>
+          <Reveal delay={80} className="lg:col-span-7 lg:col-start-6">
+            <Eyebrow className="mb-6 text-mute-ink">The founder</Eyebrow>
             <h2 id="foundation" className="type-h2 text-balance">
-              The experience behind the studio.
+              {site.founder.name}
             </h2>
-            <p className="mt-6 text-pretty text-lg leading-relaxed text-paper/70">
-              {founderBackground.summary}
-            </p>
-            <div className="mt-10 flex items-center gap-5">
-              <Image
-                src="/team/arslan-arshad-square.webp"
-                alt="Arslan Arshad"
-                width={320}
-                height={320}
-                className="size-20 shrink-0 rounded-full border-2 border-lime object-cover"
-              />
-              <div>
-                <p className="font-display text-xl tracking-[-0.02em]">{site.founder.name}</p>
-                <p className="mt-1 text-paper/60">{site.founder.title}</p>
-                <div className="mt-4 flex gap-6 text-sm">
-                  <ArrowLink href={site.founder.linkedin} external className="text-paper">
-                    LinkedIn
-                  </ArrowLink>
-                  <ArrowLink href={site.founder.github} external className="text-paper">
-                    GitHub
-                  </ArrowLink>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          <div className="lg:col-span-6 lg:col-start-7">
-            <Reveal>
-              <h3 className="eyebrow mb-5 text-mute">Founder background</h3>
-            </Reveal>
-            <ol className="border-t border-white/10">
-              {founderBackground.roles.map((role, i) => (
-                <Reveal as="li" key={role.org} delay={i * 60} className="border-b border-white/10 py-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.1em] text-lime">{role.period}</p>
-                  <p className="mt-3 font-display text-2xl tracking-[-0.02em]">{role.org}</p>
-                  <p className="mt-1 text-paper/60">
-                    {role.role} · {role.place}
-                  </p>
-                  <p className="mt-4 text-pretty leading-relaxed text-paper/70">{role.note}</p>
-                </Reveal>
-              ))}
-            </ol>
-            <Reveal>
-              <p className="mt-7 text-paper/60">{founderBackground.education}</p>
-              <p className="mt-6 font-mono text-xs leading-relaxed text-paper/40">
-                This is the founder&apos;s professional history. Work done for these employers is
-                presented on this site as founder experience, never as Code Velocity client work.
+            <p className="mt-2 text-lg text-mute-ink">{site.founder.title}</p>
+            <div className="mt-8 max-w-2xl space-y-5 text-pretty text-lg leading-relaxed text-mute-ink">
+              <p className="text-charcoal">&ldquo;{founderBackground.summary}&rdquo;</p>
+              <p>
+                Code Velocity is deliberately small. You work directly with the engineer who designs
+                and builds your system, from the first call to launch. When a project needs skills
+                beyond ours, we&apos;ll say so before you commit.
               </p>
-            </Reveal>
-          </div>
-
-          <dl className="grid border-t border-white/10 sm:grid-cols-3 lg:col-span-12">
-            {founderBackground.facts.map((fact, i) => (
-              <Reveal
-                key={fact.label}
-                delay={i * 80}
-                className="flex flex-col-reverse border-b border-white/10 py-8 sm:border-b-0 sm:pr-8 sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:pl-8"
-              >
-                <dt className="mt-3 max-w-[24ch] text-paper/65">{fact.label}</dt>
-                <dd className="font-display text-6xl font-medium tracking-[-0.04em] text-lime">{fact.value}</dd>
-              </Reveal>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* How we work */}
-      <section aria-labelledby="working-together" className="surface-light py-24 sm:py-32">
-        <div className="container-site">
-          <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <Eyebrow className="mb-6 text-mute-ink">
-                Working together
-              </Eyebrow>
-              <h2 id="working-together" className="type-h2 text-balance">
-                A clear path from first call to launch.
-              </h2>
             </div>
-            <p className="text-pretty text-lg leading-relaxed text-mute-ink lg:col-span-5">
-              Every engagement follows the same four stages, each ending in something you can review.
-            </p>
+            <dl className="mt-10 grid max-w-2xl gap-6 border-y border-charcoal/10 py-6 sm:grid-cols-2">
+              <div>
+                <dt className="eyebrow text-mute-ink">Experience</dt>
+                <dd className="mt-2">{founderBackground.yearsExperience} years building production software</dd>
+              </div>
+              <div>
+                <dt className="eyebrow text-mute-ink">Education</dt>
+                <dd className="mt-2">{founderBackground.education}</dd>
+              </div>
+            </dl>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+              <ArrowLink href={site.founder.linkedin} external className="text-charcoal">
+                LinkedIn
+              </ArrowLink>
+              <ArrowLink href={site.founder.github} external className="text-charcoal">
+                GitHub
+              </ArrowLink>
+              <ArrowLink href="/work" className="text-charcoal">
+                See the work
+              </ArrowLink>
+            </div>
           </Reveal>
-          <ol className="mt-14 grid border-l border-t border-charcoal/15 sm:grid-cols-2 lg:grid-cols-4">
-            {processSteps.map((step, i) => (
-              <Reveal as="li" key={step.id} delay={i * 60} className="border-b border-r border-charcoal/15 p-6 sm:p-8">
-                <span className="font-mono text-sm text-mute-ink">{step.index}</span>
-                <h3 className="type-h3 mt-10">{step.title}</h3>
-                <p className="mt-3 text-pretty leading-relaxed text-mute-ink">{step.summary}</p>
-              </Reveal>
-            ))}
-          </ol>
         </div>
       </section>
 
-      <Expertise />
       <CtaSection />
+      <JsonLd data={breadcrumbJsonLd([{ name: "About", path: "/about" }])} />
     </>
   );
 }

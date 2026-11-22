@@ -8,19 +8,18 @@ import { projects } from "@/content/projects";
  */
 export function TrustBar() {
   const liveCount = projects.filter((project) => project.live).length;
+  const openSource = projects.filter((project) => project.repo).length;
   const stats = [
-    { value: founderBackground.facts[0].value, label: "Years shipping production software" },
-    { value: String(projects.length), label: "Documented case studies, sources linked" },
-    { value: String(liveCount), label: "Live products you can open today" },
-    { value: "8+", label: "Enterprise clients reached by a platform our founder built" },
+    { value: founderBackground.yearsExperience, label: "Years building production software" },
+    { value: String(projects.length), label: "Published case studies, sources linked" },
+    { value: String(liveCount), label: "Live demos you can open today" },
+    { value: String(openSource), label: "Projects with source code you can inspect" },
   ];
-  const employers = founderBackground.roles.map((role) => role.org);
-  // Sectors the case studies on this site were built for or with.
+  // Sectors the projects on this site were built for. Not a client list.
   const industries = [
     { label: "Restaurants & hospitality", href: "/work/reviewpulse" },
-    { label: "Sports & fitness", href: "/work/ballogy-platform" },
     { label: "Market research & consulting", href: "/work/ai-market-research-platform" },
-    { label: "Recruitment & hiring", href: "/work/candor" },
+    { label: "Job seekers & hiring teams", href: "/work/interview-question-predictor" },
     { label: "Compliance & legal documents", href: "/work/insightrag" },
     { label: "Training & education", href: "/work/youtube-talker" },
   ];
@@ -40,7 +39,7 @@ export function TrustBar() {
         </dl>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-start sm:gap-10">
-          <p className="eyebrow shrink-0 pt-2 text-paper/45 sm:w-56">Industries our work covers</p>
+          <p className="eyebrow shrink-0 pt-2 text-paper/55 sm:w-56">Sectors our projects serve</p>
           <ul className="flex flex-wrap gap-2">
             {industries.map((industry) => (
               <li key={industry.label}>
@@ -55,16 +54,6 @@ export function TrustBar() {
           </ul>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-10">
-          <p className="eyebrow shrink-0 text-paper/45 sm:w-56">Engineering experience at</p>
-          <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
-            {employers.map((org) => (
-              <li key={org} className="font-display text-xl font-medium tracking-[-0.02em] text-paper/70">
-                {org}
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

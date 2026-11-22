@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { CtaSection } from "@/components/CtaSection";
 import { FAQ } from "@/components/home/FAQ";
 import { FounderNote } from "@/components/home/FounderNote";
@@ -8,26 +9,32 @@ import { SelectedWork } from "@/components/home/SelectedWork";
 import { TrustBar } from "@/components/home/TrustBar";
 import { WhatWeDo } from "@/components/home/WhatWeDo";
 import { WhyUs } from "@/components/home/WhyUs";
+import { HowWeWork } from "@/components/services/HowWeWork";
 
-export const metadata: Metadata = {
-  title: "AI Development & Custom Software Studio",
+export const metadata: Metadata = pageMetadata({
+  title: "Code Velocity — AI Development & Custom Software Company",
   description:
-    "Code Velocity designs and builds custom AI agents, RAG systems, and software platforms for startups and businesses: AI assistants, automation, AI security and full-stack SaaS development.",
-  alternates: { canonical: "/" },
-  openGraph: { url: "/" },
-};
+    "Founder-led AI development and custom software company. AI automation, RAG and AI agents, web apps, SaaS and backend systems that cut manual work.",
+  path: "/",
+  absoluteTitle: true,
+});
 
-/** Ordered for a business reader: proof and problems first, technology detail later. */
+/**
+ * Ordered for a business reader: what we do and the problems we solve first,
+ * then how we work, proof, the founder and our terms. Sections alternate
+ * light and dark.
+ */
 export default function HomePage() {
   return (
     <>
       <Hero />
       <TrustBar />
       <ProblemsWeSolve />
-      <SelectedWork />
       <WhatWeDo />
-      <WhyUs />
+      <HowWeWork tone="light" />
+      <SelectedWork />
       <FounderNote />
+      <WhyUs />
       <FAQ />
       <CtaSection />
     </>

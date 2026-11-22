@@ -1,24 +1,35 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArtBackground } from "@/components/ui/ArtBackground";
-import { BrowserFrame } from "@/components/work/BrowserFrame";
-import { getProject } from "@/content/projects";
-import { services } from "@/content/services";
+import { SolutionVisual } from "@/components/solutions/SolutionVisual";
 import { site } from "@/content/site";
 
-const HEADLINE = ["Software that", "gives your team", "its hours back."];
+const HEADLINE = ["Cut manual work.", "Connect your systems.", "Build what's missing."];
 
-/** Verified results from published case studies, in plain words. */
+/** Verified results from published case studies, each with its attribution. */
 const RESULTS = [
-  { value: "10 min", label: "per research report, down from 4 hours", href: "/work/ai-market-research-platform" },
-  { value: "27%", label: "of incoming work sorted automatically, at no AI cost", href: "/work/candor" },
-  { value: "30 sec", label: "to find an answer in a long video, not 45 minutes", href: "/work/youtube-talker" },
+  {
+    value: "10 min",
+    label: "per research report, down from 4 hours",
+    href: "/work/ai-market-research-platform",
+    source: "Founder experience",
+  },
+  {
+    value: "27%",
+    label: "of job postings filtered out by simple rules, before any AI cost",
+    href: "/work/candor",
+    source: "Independent project",
+  },
+  {
+    value: "30 sec",
+    label: "to find an answer in a long video, not 45 minutes",
+    href: "/work/youtube-talker",
+    source: "Independent project",
+  },
 ];
 
 export function Hero() {
-  const showcase = getProject("candor");
-  const shot = showcase?.gallery[0];
 
   return (
     <section aria-labelledby="hero-title" className="surface-dark grain relative isolate overflow-hidden bg-ink">
@@ -26,19 +37,19 @@ export function Hero() {
       {/* Keeps the headline side calm and legible over the artwork. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(11_14_17/0.92)_0%,rgb(11_14_17/0.55)_45%,rgb(11_14_17/0.1)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(8_16_31/0.92)_0%,rgb(8_16_31/0.55)_45%,rgb(8_16_31/0.1)_100%)]"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
 
-      <div className="container-site relative pb-12 pt-14 sm:pt-20 lg:pb-16 lg:pt-24">
+      <div className="container-site relative pb-16 pt-14 sm:pt-20 lg:pb-24 lg:pt-24">
         <p className="eyebrow fade-up mb-8 flex items-center gap-3 text-paper/60 sm:mb-10">
           <span aria-hidden="true" className="size-1.5 bg-lime" />
-          AI &amp; Software Development Studio
+          AI &amp; software development company
         </p>
 
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-6">
-            <h1 id="hero-title" className="type-h1 max-w-[15ch] text-paper lg:text-[clamp(3.5rem,5.4vw,5.5rem)]">
+            <h1 id="hero-title" className="type-h1 max-w-[21ch] text-[clamp(2.4rem,7.4vw,4rem)] text-paper lg:text-[clamp(3rem,4.5vw,4.75rem)]">
               {HEADLINE.map((line, i) => (
                 <span key={line} className="line-mask" style={{ "--line": i } as React.CSSProperties}>
                   <span className={i === HEADLINE.length - 1 ? "text-gradient-lime" : undefined}>{line}</span>
@@ -48,68 +59,66 @@ export function Hero() {
 
             <div className="fade-up" style={{ "--delay": "350ms" } as React.CSSProperties}>
               <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-paper/80 sm:text-xl">
-                We build AI assistants, automation and custom software for businesses tired of doing
-                the same work by hand. You deal directly with the engineer who builds it, and you
-                agree the price before anything starts.
+                We help businesses reduce manual work, connect their systems, and build AI and custom
+                software that solves real operational problems.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href="/contact" size="lg">
-                  Start a Project
+                <ButtonLink href={site.cta.href} size="lg">
+                  {site.cta.label}
                 </ButtonLink>
                 <ButtonLink
-                  href={site.booking.url}
-                  external
+                  href="/work"
                   size="lg"
                   variant="secondary"
                   className="bg-ink/30 backdrop-blur-sm"
                 >
-                  {site.booking.label}
+                  Explore Our Work
                 </ButtonLink>
               </div>
-              <p className="mt-8 max-w-xl text-sm leading-relaxed text-paper/55">
-                Founded by Arslan Arshad, a senior engineer with six years of building software for
-                companies in Dubai and Lahore. Every message gets a reply {site.contact.replyTime}.
+              <p className="mt-7 flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-paper/75">
+                <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-lime" />
+                No technical knowledge required. Just tell us what you want to achieve.
+              </p>
+              <p className="mt-6 max-w-xl text-sm leading-relaxed text-paper/50">
+                Founded by Arslan Arshad, a senior engineer with six years of building software
+                businesses run on. Every message gets a reply {site.contact.replyTime}.
               </p>
             </div>
           </div>
 
-          {/* Showcase: a real, live product plus verified results. */}
+          {/* What we build (illustrative), then verified results from real projects. */}
           <div className="fade-up relative min-w-0 lg:col-span-6" style={{ "--delay": "500ms" } as React.CSSProperties}>
-            {shot && showcase && (
-              <Link href={`/work/${showcase.slug}`} className="group block" aria-label={`${showcase.name} case study`}>
-                <BrowserFrame
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={shot.width}
-                  height={shot.height}
-                  priority
-                  className="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-1 lg:rotate-[-1.5deg] lg:group-hover:rotate-0"
-                />
-                <span className="glass absolute -top-4 left-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-paper sm:left-6">
-                  <span aria-hidden="true" className="relative flex size-2">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime opacity-60 motion-reduce:hidden" />
-                    <span className="relative inline-flex size-2 rounded-full bg-lime" />
-                  </span>
-                  Live product · {showcase.name}
-                </span>
-              </Link>
-            )}
+            <figure className="rounded-2xl border border-white/10 bg-charcoal/70 p-3 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)] backdrop-blur-md">
+              <figcaption className="flex items-center justify-between gap-4 px-2 pb-3 pt-1 text-xs text-paper/60">
+                <span>Examples of what we build</span>
+                <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-paper/55">Illustration</span>
+              </figcaption>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <SolutionVisual kind="chat" label={false} size="compact" />
+                <div className="hidden sm:block">
+                  <SolutionVisual kind="knowledge" label={false} size="compact" />
+                </div>
+                <div className="hidden sm:col-span-2 sm:block">
+                  <SolutionVisual kind="workflow" label={false} size="strip" />
+                </div>
+              </div>
+            </figure>
 
-            <ul className="relative z-10 mt-6 grid gap-3 sm:grid-cols-3 lg:-mt-10 lg:ml-8 lg:mr-[-0.5rem]">
+            <ul aria-label="Results from our work" className="mt-4 grid gap-3 sm:grid-cols-3">
               {RESULTS.map((result) => (
                 <li key={result.href}>
                   <Link
                     href={result.href}
-                    className="group flex h-full flex-col rounded-xl border border-white/10 bg-ink/90 p-4 shadow-[0_20px_40px_-15px_rgb(0_0_0/0.7)] backdrop-blur-md transition-colors hover:border-lime/50"
+                    className="group flex h-full items-center gap-4 rounded-xl border border-white/10 bg-ink/80 p-4 backdrop-blur-md transition-colors hover:border-lime/50 sm:flex-col sm:items-start sm:gap-0"
                   >
-                    <span className="font-display text-2xl font-medium tracking-[-0.03em] text-lime">
+                    <span className="min-w-[4.5rem] shrink-0 whitespace-nowrap font-display text-2xl font-medium tracking-[-0.03em] text-lime sm:w-auto">
                       {result.value}
                     </span>
-                    <span className="mt-1.5 text-pretty text-[0.8125rem] leading-snug text-paper/70">
-                      {result.label}
-                    </span>
-                    <span className="mt-auto inline-flex items-center gap-1 pt-3 text-xs text-paper/45 transition-colors group-hover:text-paper">
-                      Case study <ArrowUpRight aria-hidden="true" className="size-3" />
+                    <span className="flex flex-col sm:mt-1.5 sm:flex-1">
+                      <span className="text-pretty text-[0.8125rem] leading-snug text-paper/70">{result.label}</span>
+                      <span className="mt-1.5 inline-flex items-center gap-1 text-xs text-paper/55 transition-colors group-hover:text-paper sm:mt-auto sm:pt-3">
+                        {result.source} <ArrowUpRight aria-hidden="true" className="size-3" />
+                      </span>
                     </span>
                   </Link>
                 </li>
@@ -119,33 +128,6 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Capability index: answers "what do you do?" at a glance. */}
-      <nav aria-label="Services" className="relative border-t border-white/10 bg-ink/40 backdrop-blur-sm">
-        <ul className="container-site grid grid-cols-2 lg:grid-cols-5">
-          {services.map((service, i) => (
-            <li
-              key={service.id}
-              className={[
-                "border-white/10",
-                i % 2 === 1 ? "border-l" : "",
-                i >= 2 ? "border-t lg:border-t-0" : "",
-                i > 0 ? "lg:border-l" : "",
-                i === services.length - 1 && i % 2 === 0 ? "col-span-2 lg:col-span-1" : "",
-              ].join(" ")}
-            >
-              <Link
-                href={`/services#${service.id}`}
-                className="group flex h-full items-start gap-3 px-1 py-5 transition-colors sm:px-4 lg:py-6"
-              >
-                <span className="font-mono text-xs text-lime">{service.index}</span>
-                <span className="text-sm leading-snug text-paper/70 transition-colors group-hover:text-paper sm:text-[0.9375rem]">
-                  {service.title}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </section>
   );
 }

@@ -6,49 +6,64 @@ import { site } from "@/content/site";
 
 const faqs = [
   {
-    question: "I'm not technical. Will I understand what you're building?",
+    question: "What exactly does Code Velocity do?",
     answer:
-      "Yes. Explaining it is part of the job. You'll see working screens as they're built, not technical documents, and every decision is put to you in terms of cost, time and risk. If you ever don't follow something, that's our problem to fix, not yours.",
+      "We build software that solves business problems: AI assistants that answer from your own documents, automations and AI agents that take repetitive work off your team, custom web apps and internal tools, SaaS products, healthcare software, and the backend systems and integrations behind them. We handle the whole job, from working out what to build to launching it.",
   },
   {
-    question: "Can I see work that's actually running?",
+    question: "Do I need technical knowledge to work with you?",
     answer:
-      "Yes. Candor and ReviewPulse are live products you can open from their case studies, and most projects link to their full source code. Where something was built for a previous employer, the case study says so and explains exactly what our founder did.",
+      "No. Explaining things is part of our job. You tell us what you want to achieve, and every decision is put to you in terms of cost, time and risk. You'll see working screens as they're built rather than technical documents. If you ever don't follow something, that's our problem to fix, not yours.",
   },
   {
-    question: "What kind of problems do you solve?",
+    question: "Can you help me turn an idea into a working application?",
     answer:
-      "Mostly three kinds. Work that eats your team's week, like research, reading documents, answering the same questions or sorting through incoming requests. Software that no longer fits how you run things, like spreadsheets, tools that don't talk to each other or an app that's getting slow. And AI you'd like to use without putting customer data or your budget at risk.",
+      "Yes, and we usually suggest starting small. We work out the smallest version worth launching, build it properly so it can grow, and you decide what comes next once real customers have used it. Candor and ReviewPulse are both live products you can open from their case studies.",
   },
   {
-    question: "Is it safe to connect AI to our customer data?",
+    question: "Can you automate our existing business processes?",
     answer:
-      "It can be, if it's built for it from the start. We limit what the AI can see and do, keep each customer's data apart, encrypt keys and passwords, cap usage so costs can't spiral, and make the AI flag answers it isn't sure about. If you already run AI features, we can review them for these risks.",
+      "Usually, yes. Reports, approvals, data entry, sorting incoming requests and moving information between tools are all good candidates. We'll look at how the work is done today and tell you honestly which parts are worth automating and which aren't. Sometimes a simple rule does the job better and cheaper than AI.",
   },
   {
-    question: "How much does it cost?",
+    question: "Can you build an AI chatbot that uses our company's information?",
     answer:
-      "Most first projects cost between $2,000 and $25,000. A review of your existing AI or app is $1,000 to $3,000, one focused assistant or automation is $2,000 to $8,000, and a first version of a product is $8,000 to $25,000. Bigger platforms start from $25,000. We agree the exact price and timeline with you before you commit to anything.",
+      "Yes. Instead of answering from the internet, the assistant looks up your documents, FAQs or records first and answers from what it finds, so the answers are about your business and far less likely to be made up. We limit what it can see and do, keep customer data separate, and can have it flag answers it isn't sure about for a person to check.",
   },
   {
-    question: "What does it mean for AI to answer \"from our own data\"?",
+    question: "How much does a software project cost?",
     answer:
-      "Normally an AI model answers from what it picked up on the internet. Ours look up the answer in your documents, reviews or records first and answer from what they find. The answers are about your business, and far less likely to be made up. That matters most in compliance, customer support and internal knowledge.",
+      "It depends on what you need, so we'll give you a fixed scope and price before you commit to anything. As a guide, most first projects fall between $2,000 and $25,000: a review of an existing AI feature or app is typically $1,000 to $3,000, one focused assistant or automation $2,000 to $8,000, and a first version of a product $8,000 to $25,000. Larger platforms cost more and are split into stages.",
   },
   {
-    question: "How long does it take?",
+    question: "How long does development usually take?",
     answer:
-      "A focused assistant or automation can go from first call to a working version in a few weeks if we keep the scope tight. Bigger platforms with billing, customer accounts or several connected systems take longer. Either way, you'll see working pieces early, so there's no big reveal at the end.",
+      "It depends on the size of the job. A focused assistant or automation can be working in a few weeks if we keep the scope tight. A first version of a product typically takes two to three months. Either way, you'll see working pieces early, so there's no big reveal at the end, and the timeline is agreed before we start.",
   },
   {
-    question: "Are you a fit for a small business, or only bigger companies?",
+    question: "Can you work with our existing software?",
     answer:
-      "Both. The standard of work is the same. What changes is the size of the job: a small business might need one well-built automation, a larger team a full platform. We'd rather build you something small you'll actually use than sell you something big you won't.",
+      "Yes. A lot of our work connects to or improves systems a business already has: adding AI to an existing app, connecting tools so data flows between them, or fixing what's making an app slow. We'll look at what you have before suggesting anything new.",
   },
   {
-    question: "Do you work with clients in other countries?",
+    question: "Who owns the source code after development?",
     answer:
-      "Yes. We work remotely, with written updates and scheduled calls, so where you are doesn't matter. Our founder's most recent role is with a team based in Dubai.",
+      "You own the custom code, designs and documentation you pay for, as set out in the project agreement. Open-source libraries, third-party services and any reusable components we bring keep their own licences, and we list them for you. We can sign a mutual NDA before you share anything sensitive.",
+  },
+  {
+    question: "Do you provide maintenance and support?",
+    answer:
+      "Yes. After launch we stay on hand while things settle in, and we can agree ongoing maintenance, updates and new features if you want them. If you'd rather your own team takes over, we hand over documentation they can actually use.",
+  },
+  {
+    question: "Do you build healthcare software? Are you HIPAA certified?",
+    answer:
+      "We build software for clinics and health businesses, such as patient intake, scheduling and internal tools, with access controls and activity logs planned from the start. We don't hold HIPAA or other healthcare certifications ourselves, so we work alongside your compliance advisor. We haven't published a healthcare case study yet.",
+  },
+  {
+    question: "Do you work with international clients?",
+    answer:
+      "Yes. We're based in Pakistan and work remotely, with written updates and scheduled calls. Our working hours overlap US Eastern and Central European time, so there's always part of your day when we're both online.",
   },
 ];
 
