@@ -11,6 +11,7 @@ import { mainNav, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -70,7 +71,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
             {mainNav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -79,7 +80,7 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative inline-flex h-10 items-center px-4 text-[0.9375rem] transition-colors duration-300",
+                      "relative inline-flex h-10 items-center px-3.5 text-[0.9375rem] transition-colors duration-300",
                       active ? "text-paper" : "text-paper/65 hover:text-paper",
                     )}
                   >
@@ -87,7 +88,7 @@ export function SiteHeader() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute inset-x-4 bottom-1.5 h-px origin-left bg-lime transition-transform duration-500 ease-[var(--ease-out-expo)]",
+                        "absolute inset-x-3.5 bottom-1.5 h-px origin-left bg-lime transition-transform duration-500 ease-[var(--ease-out-expo)]",
                         active ? "scale-x-100" : "scale-x-0",
                       )}
                     />
@@ -101,7 +102,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           {/* Wrapped: the button's own inline-flex would override `hidden`. */}
           <span className="hidden sm:block">
-            <ButtonLink href="/contact">Start a Project</ButtonLink>
+            <ButtonLink href={site.cta.href}>{site.cta.label}</ButtonLink>
           </span>
           <button
             ref={toggleRef}
@@ -144,8 +145,8 @@ export function SiteHeader() {
           >
             <nav aria-label="Mobile" className="container-site flex min-h-full flex-col pb-10 pt-6">
               <ul className="flex-1 border-t border-white/10">
-                {[{ href: "/", label: "Home" }, ...mainNav].map((item, i) => {
-                  const active = item.href === "/" ? pathname === "/" : isActive(pathname, item.href);
+                {mainNav.map((item, i) => {
+                  const active = isActive(pathname, item.href);
                   return (
                     <motion.li
                       key={item.href}
@@ -175,8 +176,8 @@ export function SiteHeader() {
                 })}
               </ul>
               <div className="mt-10 space-y-3">
-                <ButtonLink href="/contact" size="lg" className="w-full">
-                  Start a Project
+                <ButtonLink href={site.cta.href} size="lg" className="w-full">
+                  {site.cta.label}
                 </ButtonLink>
                 <ButtonLink href={site.booking.url} external size="lg" variant="secondary" className="w-full">
                   {site.booking.label}

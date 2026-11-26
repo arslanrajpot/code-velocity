@@ -23,8 +23,8 @@ export function SiteFooter() {
             <Logo />
           </Link>
           <p className="mt-6 max-w-sm text-pretty text-paper/65">
-            An AI and software development studio. We build custom software, AI automation and
-            digital products for growing businesses.
+            We help businesses work smarter with AI and custom software, from automating
+            repetitive tasks to building complete business applications.
           </p>
           <a
             href={`mailto:${site.contact.email}`}
@@ -32,11 +32,25 @@ export function SiteFooter() {
           >
             {site.contact.email}
           </a>
+          <p className="mt-3 text-sm text-paper/50">Replies {site.contact.replyTime}.</p>
+          <a
+            href={site.booking.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline mt-6 inline-block text-[0.9375rem] text-lime"
+          >
+            {site.booking.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <p className="mt-8 max-w-sm text-sm leading-relaxed text-paper/50">
+            {site.availability.base}.<br />
+            {site.availability.hours}.
+          </p>
         </div>
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7">
           <div>
-            <h2 className="eyebrow mb-5 text-paper/45">Services</h2>
+            <h2 className="eyebrow mb-5 text-paper/55">Services</h2>
             <ul className="space-y-3 text-[0.9375rem]">
               {services.map((service) => (
                 <li key={service.id}>
@@ -48,8 +62,13 @@ export function SiteFooter() {
             </ul>
           </div>
           <div>
-            <h2 className="eyebrow mb-5 text-paper/45">Studio</h2>
+            <h2 className="eyebrow mb-5 text-paper/55">Studio</h2>
             <ul className="space-y-3 text-[0.9375rem]">
+              <li>
+                <Link href="/solutions" className={linkClass}>
+                  Solutions
+                </Link>
+              </li>
               <li>
                 <Link href="/work" className={linkClass}>
                   Our Work
@@ -58,6 +77,16 @@ export function SiteFooter() {
               <li>
                 <Link href={`/work/${projects[0].slug}`} className={linkClass}>
                   Featured case study
+                </Link>
+              </li>
+              <li>
+                <Link href="/services#how-we-work" className={linkClass}>
+                  How we work
+                </Link>
+              </li>
+              <li>
+                <Link href="/services#ways-to-start" className={linkClass}>
+                  Pricing
                 </Link>
               </li>
               <li>
@@ -73,7 +102,7 @@ export function SiteFooter() {
             </ul>
           </div>
           <div>
-            <h2 className="eyebrow mb-5 text-paper/45">Founder</h2>
+            <h2 className="eyebrow mb-5 text-paper/55">Founder</h2>
             <ul className="space-y-3 text-[0.9375rem]">
               <li>
                 <a
@@ -101,7 +130,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-site flex flex-col gap-3 py-6 text-sm text-paper/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-site flex flex-col gap-3 py-6 text-sm text-paper/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <CopyrightYear /> {site.name}. All rights reserved.
           </p>

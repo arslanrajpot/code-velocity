@@ -32,7 +32,8 @@ export function ArtBackground({
         priority={priority}
         sizes="100vw"
         className="object-cover"
-        style={{ objectPosition: position }}
+        // The artwork was drawn green; this shifts it towards the navy palette.
+        style={{ objectPosition: position, filter: "hue-rotate(50deg) saturate(0.9)" }}
       />
     </div>
   );
