@@ -126,3 +126,26 @@ A last review of every page on desktop and on a phone. What changed:
 | 10 | Process steps read like a template ("Engineer the software using technologies appropriate to the project") | Rewritten in plain words |
 | 11 | A few long dashes remained in the AI Security intro and search-result descriptions | Rewritten |
 | 12 | Two light sections ran together on the home page | The promises section has a soft tint and a divider |
+
+## Competitor comparison (December 2026)
+
+Five studio sites were compared: thoughtbot, 10Clouds, Monterail, Lazarev and tkxel. Netguru, Ramotion and Leanware couldn't be loaded.
+
+### Elements most of them have
+
+| Element | Code Velocity |
+|---|---|
+| Named client testimonials | **Missing.** Needs real quotes from clients or former colleagues; none were invented. |
+| Client logos | Partly covered: the trust bar lists employers, not clients. |
+| Case studies with numbers | Present. |
+| Blog / insights | **Missing.** Needs owner decision. |
+| Legal pages in footer | Privacy only; no terms page yet. |
+| Social links | Present (LinkedIn, GitHub). |
+| Industries served | Present. |
+| Location / availability | **Added**: based in Pakistan, hours overlap US Eastern and Central European time. Shown on contact page, footer and FAQ. |
+| Book a call alongside a form | Present. |
+| Awards, Clutch rating, certifications | **Missing.** Create Clutch and GoodFirms profiles and ask past clients for reviews. |
+| Process steps | **Added back** as "How a project runs" on Services (the content existed but wasn't shown). |
+| NDA / IP ownership / data handling | **Added**: four promises on Services and Contact, plus a FAQ entry. These need the owner's confirmation. |
+| Engagement models / pricing | Present (Ways to start). Pricing is now linked from the footer. |
+| Response-time promise | Present. Now also in the footer. |
