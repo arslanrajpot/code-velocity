@@ -37,9 +37,24 @@ export type GalleryImage = {
   caption?: string;
 };
 
+/** The project explained for a non-technical reader, e.g. a business owner. */
+export type PlainSummary = {
+  /** Who the product is for. */
+  audience: string;
+  /** The business problem, in everyday words. */
+  problem: string;
+  /** What was built, without jargon. */
+  built: string;
+  /** What changed as a result. Verified facts only. */
+  result: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
+  plain: PlainSummary;
+  /** A public, working version people can open. */
+  live?: { href: string; label: string; note?: string };
   /** The single category used for the card label. */
   category: Category;
   /** All categories the project can be filtered by. */

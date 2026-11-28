@@ -38,6 +38,11 @@ const ICON_BY_NAME: Record<string, TechIconKey> = {
   Git: "git",
   Postman: "postman",
   Jira: "jira",
+  "Next.js": "nextjs",
+  "Next.js 15": "nextjs",
+  "Node.js": "nodejs",
+  "GitHub Actions": "githubactions",
+  Tailscale: "tailscale",
 };
 
 export function getTechIcon(name: string) {
