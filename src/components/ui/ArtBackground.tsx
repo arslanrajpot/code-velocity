@@ -1,0 +1,39 @@
+import Image from "next/image";
+import { cn } from "@/lib/cn";
+
+const ART = {
+  hero: { src: "/art/hero.webp", width: 2560, height: 1440 },
+  aurora: { src: "/art/aurora.webp", width: 2560, height: 1100 },
+  cta: { src: "/art/cta.webp", width: 2560, height: 1200 },
+} as const;
+
+/**
+ * Full-bleed background artwork for a dark section. The artwork is original,
+ * rendered by scripts/art/generate-art.html. Place inside a `relative` parent.
+ */
+export function ArtBackground({
+  art,
+  priority = false,
+  className,
+  position = "center",
+}: {
+  art: keyof typeof ART;
+  priority?: boolean;
+  className?: string;
+  position?: string;
+}) {
+  const { src } = ART[art];
+  return (
+    <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}>
+      <Image
+        src={src}
+        alt=""
+        fill
+        priority={priority}
+        sizes="100vw"
+        className="object-cover"
+        style={{ objectPosition: position }}
+      />
+    </div>
+  );
+}

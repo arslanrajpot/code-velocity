@@ -1,3 +1,4 @@
+import { ArtBackground } from "@/components/ui/ArtBackground";
 import { cn } from "@/lib/cn";
 
 /** Opening section for inner pages: label, oversized title, and an intro. */
@@ -15,11 +16,13 @@ export function PageHero({
   className?: string;
 }) {
   return (
-    <section className={cn("surface-dark relative overflow-hidden bg-ink", className)}>
+    <section className={cn("surface-dark grain relative isolate overflow-hidden bg-ink", className)}>
+      <ArtBackground art="aurora" priority position="50% 0%" />
       <div
         aria-hidden="true"
-        className="bg-blueprint absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+        className="bg-blueprint absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
       />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
       <div className="container-site relative pb-16 pt-16 sm:pb-20 sm:pt-24 lg:pt-28">
         <p className="eyebrow fade-up mb-8 flex items-center gap-3 text-mute">
           <span aria-hidden="true" className="size-1.5 bg-lime" />
