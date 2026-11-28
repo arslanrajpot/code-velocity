@@ -1,0 +1,158 @@
+<!doctype html>
+<!--
+  Background artwork generator for the site. Open with ?v=<variant>&w=<width>&h=<height>,
+  then screenshot the canvas (scripts/art/render-art.mjs does this with Playwright).
+  Everything is drawn procedurally from a fixed seed, so output is reproducible.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#0b0e11}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const params = new URLSearchParams(location.search);
+const variant = params.get("v") || "hero";
+const W = Number(params.get("w") || 2560);
+const H = Number(params.get("h") || 1440);
+const canvas = document.getElementById("c");
+canvas.width = W; canvas.height = H;
+const ctx = canvas.getContext("2d");
+
+// Deterministic PRNG (mulberry32)
+let seed = { hero: 7, aurora: 21, cta: 42, light: 5, card: 13 }[variant] ?? 1;
+function rand() { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+
+const LIME = [197, 242, 119];
+const TEAL = [56, 214, 196];
+const BLUE = [64, 120, 255];
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+
+function base(dark = true) {
+  if (dark) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#0b0e11"); g.addColorStop(1, "#080a0d");
+    ctx.fillStyle = g;
+  } else {
+    ctx.fillStyle = "#f8f9f7";
+  }
+  ctx.fillRect(0, 0, W, H);
+}
+
+function glow(x, y, r, color, alpha) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, rgba(color, alpha));
+  g.addColorStop(0.45, rgba(color, alpha * 0.35));
+  g.addColorStop(1, rgba(color, 0));
+  ctx.fillStyle = g;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
+
+/** A silk ribbon: many thin curves sharing one flow field, offset in phase. */
+function ribbon({ lines, y0, amp, freq, spread, tilt, colorA, colorB, alpha, width = 1.1, phase = 0, blend = "lighter", twist = 0 }) {
+  ctx.save();
+  ctx.globalCompositeOperation = blend;
+  for (let i = 0; i < lines; i++) {
+    const t = i / (lines - 1);
+    const c = mix(colorA, colorB, t);
+    // Fade the edges of the ribbon so it reads as fabric, not stripes.
+    const edge = Math.sin(Math.PI * t);
+    ctx.strokeStyle = rgba(c, alpha * (0.25 + 0.75 * edge * edge));
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    for (let x = -40; x <= W + 40; x += 8) {
+      const u = x / W;
+      const y =
+        y0 + tilt * (u - 0.5) * H +
+        Math.sin(u * Math.PI * freq + phase + t * 1.6) * amp * (0.6 + 0.4 * Math.sin(u * 3.1 + t)) +
+        Math.cos(u * Math.PI * freq * 0.53 + t * 2.2) * amp * 0.35 +
+        (t - 0.5) * spread * (twist ? Math.cos(u * Math.PI * twist + 0.6) : 0.4 + 0.6 * Math.sin(u * Math.PI));
+      x === -40 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function dust(count, color, maxA, dark = true) {
+  ctx.save();
+  ctx.globalCompositeOperation = dark ? "lighter" : "source-over";
+  for (let i = 0; i < count; i++) {
+    const x = rand() * W, y = rand() * H;
+    const r = rand() < 0.92 ? rand() * 1.2 + 0.3 : rand() * 3 + 1.5;
+    ctx.fillStyle = rgba(color, rand() * maxA);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function grain(strength) {
+  const img = ctx.getImageData(0, 0, W, H);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const n = (rand() - 0.5) * strength;
+    d[i] += n; d[i + 1] += n; d[i + 2] += n;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+function vignette(alpha) {
+  const g = ctx.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.2, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+  g.addColorStop(0, "rgba(8,10,13,0)");
+  g.addColorStop(1, `rgba(8,10,13,${alpha})`);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+
+const variants = {
+  // Home hero: two silk ribbons sweeping up to the right, lime into teal.
+  hero() {
+    base();
+    glow(W * 0.74, H * 0.42, H * 0.95, TEAL, 0.20);
+    glow(W * 0.55, H * 0.62, H * 0.7, LIME, 0.13);
+    glow(W * 0.12, H * 0.0, H * 0.7, BLUE, 0.09);
+    ribbon({ lines: 160, y0: H * 0.6, amp: H * 0.11, freq: 1.5, spread: H * 0.42, tilt: -0.6, colorA: LIME, colorB: TEAL, alpha: 0.16, phase: 0.4, twist: 1.35 });
+    ribbon({ lines: 110, y0: H * 0.74, amp: H * 0.08, freq: 2.0, spread: H * 0.24, tilt: -0.45, colorA: TEAL, colorB: BLUE, alpha: 0.11, phase: 2.1, twist: 1.8 });
+    ribbon({ lines: 50, y0: H * 0.5, amp: H * 0.14, freq: 1.2, spread: H * 0.08, tilt: -0.7, colorA: LIME, colorB: [235, 255, 200], alpha: 0.16, width: 0.8, phase: 1.2 });
+    dust(1600, [230, 245, 235], 0.4);
+    vignette(0.45);
+    grain(14);
+  },
+  // Inner-page heroes: a calmer, lower aurora.
+  aurora() {
+    base();
+    glow(W * 0.2, H * 0.15, H * 0.9, TEAL, 0.12);
+    glow(W * 0.85, H * 0.05, H * 0.8, LIME, 0.08);
+    ribbon({ lines: 120, y0: H * 0.32, amp: H * 0.1, freq: 1.3, spread: H * 0.4, tilt: 0.25, colorA: TEAL, colorB: LIME, alpha: 0.11, phase: 0.9, twist: 1.2 });
+    ribbon({ lines: 60, y0: H * 0.22, amp: H * 0.07, freq: 2.4, spread: H * 0.12, tilt: 0.15, colorA: BLUE, colorB: TEAL, alpha: 0.06, phase: 3 });
+    dust(900, [230, 245, 235], 0.28);
+    vignette(0.6);
+    grain(12);
+  },
+  // Closing call to action: a bright converging flare.
+  cta() {
+    base();
+    glow(W * 0.5, H * 1.05, H * 1.1, LIME, 0.18);
+    glow(W * 0.85, H * 0.9, H * 0.7, TEAL, 0.14);
+    ribbon({ lines: 150, y0: H * 0.74, amp: H * 0.09, freq: 1.8, spread: H * 0.4, tilt: -0.2, colorA: LIME, colorB: TEAL, alpha: 0.12, phase: 1.7, twist: 1.5 });
+    dust(1100, [230, 245, 235], 0.3);
+    vignette(0.5);
+    grain(12);
+  },
+  // Light sections: soft paper with faint tinted light.
+  light() {
+    base(false);
+    glow(W * 0.9, H * 0.1, H * 0.9, [178, 227, 92], 0.10);
+    glow(W * 0.05, H * 0.95, H * 0.8, [56, 214, 196], 0.08);
+    ribbon({ lines: 80, y0: H * 0.5, amp: H * 0.1, freq: 1.4, spread: H * 0.3, tilt: -0.3, colorA: [120, 160, 70], colorB: [40, 150, 140], alpha: 0.10, phase: 0.2, blend: "multiply" });
+    grain(8);
+  },
+};
+
+variants[variant]();
+document.title = "ready";
+</script>
+</body>
+</html>
