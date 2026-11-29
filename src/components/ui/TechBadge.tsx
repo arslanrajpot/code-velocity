@@ -1,5 +1,8 @@
 import {
   Cable,
+  Gauge,
+  LockKeyhole,
+  ShieldAlert,
   GitBranch,
   KeyRound,
   Network,
@@ -22,6 +25,9 @@ const CONCEPT_ICONS: Record<string, LucideIcon> = {
   "OAuth 2.0": KeyRound,
   RBAC: ShieldCheck,
   Microservices: Network,
+  "Rate limiting": Gauge,
+  "AES-256-GCM": LockKeyhole,
+  "Prompt-injection defence": ShieldAlert,
 };
 
 /** Technology chip with its brand icon, a concept glyph, or a monogram. */
