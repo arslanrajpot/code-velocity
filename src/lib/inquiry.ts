@@ -1,19 +1,20 @@
 /** Shared inquiry schema and validation — used by the form and the API route. */
 
 export const SERVICE_OPTIONS = [
-  { value: "ai-automation", label: "AI Development & Automation" },
-  { value: "custom-software", label: "Custom Software Development" },
-  { value: "web-saas", label: "Web Applications & SaaS" },
-  { value: "backend-apis", label: "API Integration & Backend Engineering" },
+  { value: "ai-automation", label: "AI Assistants & Automation" },
+  { value: "ai-security", label: "AI Security & Safe AI" },
+  { value: "custom-software", label: "Custom Business Software" },
+  { value: "web-saas", label: "Web Apps & SaaS Products" },
+  { value: "backend-apis", label: "Integrations & Scaling" },
   { value: "not-sure", label: "Not sure yet" },
 ] as const;
 
+/** Matches the price ranges shown under "Ways to start" on the Services page. */
 export const BUDGET_OPTIONS = [
-  "Under $10k",
-  "$10k – $25k",
-  "$25k – $50k",
-  "$50k – $100k",
-  "$100k+",
+  "Under $3k",
+  "$3k – $8k",
+  "$8k – $25k",
+  "$25k+",
   "Not sure yet",
 ] as const;
 
