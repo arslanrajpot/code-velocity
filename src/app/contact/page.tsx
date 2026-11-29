@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { ArrowLink } from "@/components/ui/Button";
+import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 };
 
 const NEXT_STEPS = [
-  { title: "We read your inquiry", body: "Every message is read by a person, not a sales funnel." },
-  { title: "We reply by email", body: "With any questions and a time to talk through your project." },
-  { title: "We map the way forward", body: "An honest view of approach, scope and whether we're the right fit." },
+  { title: "Arslan reads it", body: "Every message goes to the founder, not a sales team or an auto-responder." },
+  { title: `A reply ${site.contact.replyTime}`, body: "By email, with a few questions and a suggested time to talk it through." },
+  { title: "You get a plan and a price", body: "What we'd build first, what it costs and how long it takes, before you commit to anything. If we're not the right fit, we'll say so." },
 ];
 
 export default function ContactPage() {
@@ -33,9 +33,22 @@ export default function ContactPage() {
             className="fade-up mt-8 max-w-md text-pretty text-lg leading-relaxed text-mute-ink"
             style={{ "--delay": "150ms" } as React.CSSProperties}
           >
-            A new product, an existing system that needs work, or an idea for AI automation — share
-            a few details and we&apos;ll take it from there.
+            A new product, a system that needs fixing, or a job you&apos;d like AI to take over. A few
+            details are enough to get started.
           </p>
+
+          <div
+            className="fade-up mt-8 rounded-2xl border border-charcoal/10 bg-white/70 p-6"
+            style={{ "--delay": "200ms" } as React.CSSProperties}
+          >
+            <p className="font-medium">Rather talk it through?</p>
+            <p className="mt-1 text-sm leading-relaxed text-mute-ink">
+              Pick a time for a free 30-minute call with Arslan. No preparation needed.
+            </p>
+            <ButtonLink href={site.booking.url} external variant="dark" className="mt-5">
+              {site.booking.label}
+            </ButtonLink>
+          </div>
 
           <ol
             className="fade-up mt-12 border-t border-charcoal/15"

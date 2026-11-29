@@ -7,15 +7,22 @@
  */
 export const site = {
   name: "Code Velocity",
-  tagline: "We Build Technology That Builds Your Business.",
+  tagline: "Software that gives your team its hours back.",
   description:
-    "Code Velocity is an AI and software development studio. We design and develop custom software, AI-powered solutions, and digital products that help businesses solve complex challenges, work smarter, and move forward.",
+    "Code Velocity is an AI and software development studio. We build custom software, AI assistants and automation for businesses that are tired of doing the same work by hand.",
   shortDescription:
     "An AI and software development studio building custom software, AI automation, SaaS platforms, and backend systems.",
   /** Set NEXT_PUBLIC_SITE_URL in production; used for canonical URLs, sitemap and social previews. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   contact: {
     email: "contact@thecodevelocity.com",
+    /** A promise shown across the site. Only change it if you can keep the new one. */
+    replyTime: "within one working day",
+  },
+  /** Calendly page for a free first call with the founder. */
+  booking: {
+    url: "https://calendly.com/arslanarshad4ever/30min",
+    label: "Book a 30-minute call",
   },
   founder: {
     name: "Arslan Arshad",
