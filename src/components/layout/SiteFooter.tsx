@@ -24,7 +24,7 @@ export function SiteFooter() {
           </Link>
           <p className="mt-6 max-w-sm text-pretty text-paper/65">
             An AI and software development studio. We build custom software, AI automation and
-            digital products for ambitious businesses.
+            digital products for growing businesses.
           </p>
           <a
             href={`mailto:${site.contact.email}`}

@@ -11,15 +11,15 @@ export function WhatWeDo() {
       <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <Eyebrow index="01" className="mb-6 text-mute-ink">
+            <Eyebrow className="mb-6 text-mute-ink">
               What we do
             </Eyebrow>
             <h2 id="what-we-do" className="type-h2 text-balance">
-              Technology built around your ambitions.
+              What we can build for you.
             </h2>
             <p className="mt-6 max-w-sm text-pretty text-lg leading-relaxed text-mute-ink">
-              Four disciplines, one engineering standard. Most projects draw on more than one — an
-              AI feature still needs a solid backend underneath it.
+              Most projects use more than one of these. An AI assistant is only as good as the
+              software and security underneath it.
             </p>
             <ArrowLink href="/services" className="mt-8 text-charcoal">
               Explore our services
@@ -43,18 +43,11 @@ export function WhatWeDo() {
                   <span className="type-h3 block transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-2">
                     {service.title}
                   </span>
-                  <span className="mt-3 block max-w-xl text-pretty leading-relaxed text-mute-ink">
-                    {service.short}
+                  <span className="mt-3 block max-w-xl text-pretty font-medium leading-relaxed text-charcoal">
+                    {service.problem}
                   </span>
-                  <span className="mt-5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.08em] text-charcoal/60">
-                    {service.capabilities.slice(0, 3).map((capability) => (
-                      <span
-                        key={capability}
-                        className="before:mr-4 before:text-charcoal/30 before:content-['/'] first:before:hidden"
-                      >
-                        {capability}
-                      </span>
-                    ))}
+                  <span className="mt-2 block max-w-xl text-pretty leading-relaxed text-mute-ink">
+                    {service.short}
                   </span>
                 </span>
                 <span className="relative hidden size-12 place-items-center border border-charcoal/15 transition-colors duration-300 group-hover:border-charcoal group-hover:bg-charcoal group-hover:text-lime sm:grid">

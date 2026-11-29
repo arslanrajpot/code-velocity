@@ -12,18 +12,18 @@ export function SelectedWork() {
       <div className="container-site">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
-            <Eyebrow index="02" className="mb-6 text-mute">
+            <Eyebrow className="mb-6 text-mute">
               Selected work
             </Eyebrow>
             <h2 id="selected-work" className="type-h2 text-balance">
-              Ideas engineered into reality.
+              Real problems, solved.
             </h2>
           </Reveal>
           <Reveal delay={80} className="lg:col-span-5">
             <p className="text-pretty text-lg leading-relaxed text-paper/65">
-              Production systems and independent builds from our founder&apos;s engineering
-              background — each labelled clearly, so you always know whose work you&apos;re looking
-              at and where it was built.
+              Each project shows who it was for, what was wrong and what changed.
+              Every one is labelled clearly, so you always know whose work you&apos;re looking at and
+              where it was built.
             </p>
           </Reveal>
         </div>
@@ -34,8 +34,7 @@ export function SelectedWork() {
 
         <Reveal className="mt-20 flex flex-col items-start gap-6 border-t border-white/10 pt-10 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-md text-paper/65">
-            {projects.length} case studies, from multi-agent research systems to microservices
-            platforms and independent AI builds.
+            {projects.length} case studies, from AI research tools and document assistants to subscription products and live business platforms.
           </p>
           <ButtonLink href="/work" size="lg">
             Explore All Projects

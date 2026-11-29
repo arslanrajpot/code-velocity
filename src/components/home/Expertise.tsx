@@ -9,8 +9,8 @@ export function Expertise() {
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <Eyebrow index="04" className="mb-6 text-mute">
-              Technical expertise
+            <Eyebrow className="mb-6 text-mute">
+              For your technical team
             </Eyebrow>
             <h2 id="expertise" className="type-h2 text-balance">
               Built with the right technology.
@@ -18,8 +18,8 @@ export function Expertise() {
           </Reveal>
           <Reveal delay={80} className="lg:col-span-5 lg:pt-12">
             <p className="text-pretty text-lg leading-relaxed text-paper/65">
-              We choose tools for the problem, not the trend. Everything listed here has been used
-              in shipped work or in the projects on this site — nothing more.
+              You don&apos;t need to read this section. If you have a technical team or advisor, this
+              is what we work with. Every tool listed has been used in shipped work.
             </p>
           </Reveal>
         </div>

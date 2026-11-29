@@ -1,6 +1,6 @@
 import { OG_SIZE, renderOgImage } from "@/lib/og";
 
-export const alt = "Code Velocity — We Build Technology That Builds Your Business.";
+export const alt = "Code Velocity: software that gives your team its hours back.";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
