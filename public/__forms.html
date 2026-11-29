@@ -1,0 +1,26 @@
+<!doctype html>
+<!--
+  Netlify Forms registration for the contact form. Netlify reads this static
+  file at deploy time and stores every submission posted to it, as a backup to
+  the email sent by /api/contact. Keep the field names in sync with
+  src/lib/inquiry.ts. Visitors never see this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Contact form</title>
+  </head>
+  <body>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="text" name="website" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="company" />
+      <input type="text" name="service" />
+      <input type="text" name="budget" />
+      <input type="text" name="timeline" />
+      <textarea name="overview"></textarea>
+    </form>
+  </body>
+</html>

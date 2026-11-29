@@ -1,15 +1,82 @@
+import { site } from "@/content/site";
 import { serviceLabel, toInquiry, validateInquiry, type Inquiry } from "@/lib/inquiry";
 
 /**
- * Project inquiry endpoint. Delivers inquiries by email through Resend
- * (https://resend.com). Requires:
- *   RESEND_API_KEY      — API key from Resend
- *   CONTACT_TO_EMAIL    — inbox that receives inquiries
- *   CONTACT_FROM_EMAIL  — verified sender, e.g. "Code Velocity <inquiries@yourdomain.com>"
+ * Project inquiry endpoint. Emails each inquiry to the studio inbox.
  *
- * It only responds `ok: true` after Resend accepts the message, so the form
- * never shows success for an inquiry that wasn't sent.
+ * Provider, in order of preference:
+ *   BREVO_API_KEY   Brevo transactional email (thecodevelocity.com is already
+ *                   authenticated in Brevo: DKIM + DMARC)
+ *   RESEND_API_KEY  Resend, as an alternative
+ * Optional:
+ *   CONTACT_TO_EMAIL    inbox(es), comma-separated. Defaults to site.contact.email
+ *   CONTACT_FROM_EMAIL  sender on the authenticated domain.
+ *                       Defaults to "Code Velocity Website <website@thecodevelocity.com>"
+ *
+ * It only responds `ok: true` after the provider accepts the message. The
+ * contact form also files every inquiry with Netlify Forms in parallel, so an
+ * email outage never loses an inquiry (see public/__forms.html).
  */
+
+const DEFAULT_FROM = "Code Velocity Website <website@thecodevelocity.com>";
+
+/** Splits "Name <email>" into its parts. */
+function parseAddress(value: string) {
+  const match = value.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
+  return match ? { name: match[1] || undefined, email: match[2].trim() } : { name: undefined, email: value.trim() };
+}
+
+type Email = { from: string; to: string[]; replyTo: { email: string; name: string }; subject: string; text: string; html: string };
+
+async function sendWithBrevo(apiKey: string, email: Email) {
+  const sender = parseAddress(email.from);
+  return fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      sender: { email: sender.email, name: sender.name ?? site.name },
+      to: email.to.map((address) => ({ email: address })),
+      replyTo: email.replyTo,
+      subject: email.subject,
+      textContent: email.text,
+      htmlContent: email.html,
+    }),
+    signal: AbortSignal.timeout(10_000),
+  });
+}
+
+async function sendWithResend(apiKey: string, email: Email) {
+  return fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: email.from,
+      to: email.to,
+      reply_to: email.replyTo.email,
+      subject: email.subject,
+      text: email.text,
+      html: email.html,
+    }),
+    signal: AbortSignal.timeout(10_000),
+  });
+}
+
+/** Sends once, retrying a single time on a network error or a 5xx/429 response. */
+async function deliver(send: () => Promise<Response>) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const response = await send();
+      if (response.ok) return true;
+      const retryable = response.status >= 500 || response.status === 429;
+      console.error(`[contact] Email provider rejected the inquiry (attempt ${attempt}):`, response.status, await response.text());
+      if (!retryable) return false;
+    } catch (error) {
+      console.error(`[contact] Could not reach the email provider (attempt ${attempt}):`, error);
+    }
+    if (attempt === 1) await new Promise((resolve) => setTimeout(resolve, 800));
+  }
+  return false;
+}
 
 const RATE_LIMIT = { windowMs: 10 * 60 * 1000, max: 5 };
 // Best-effort, per-instance limiter. Use a shared store (e.g. Redis) if you run several instances.
@@ -72,40 +139,25 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, code: "rate_limited" }, { status: 429 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  if (!apiKey || !to || !from) {
-    console.error(
-      "[contact] Inquiry not sent: set RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL to enable delivery.",
-    );
+  const brevoKey = process.env.BREVO_API_KEY;
+  const resendKey = process.env.RESEND_API_KEY;
+  if (!brevoKey && !resendKey) {
+    console.error("[contact] Inquiry not emailed: set BREVO_API_KEY (or RESEND_API_KEY) to enable delivery.");
     return Response.json({ ok: false, code: "not_configured" }, { status: 503 });
   }
 
   const { text, html } = emailBody(inquiry);
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: to.split(",").map((address) => address.trim()),
-        reply_to: inquiry.email,
-        subject: `New project inquiry — ${inquiry.name}${inquiry.company ? ` (${inquiry.company})` : ""}`,
-        text,
-        html,
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
+  const email: Email = {
+    from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
+    to: (process.env.CONTACT_TO_EMAIL || site.contact.email).split(",").map((address) => address.trim()).filter(Boolean),
+    replyTo: { email: inquiry.email, name: inquiry.name },
+    subject: `New project inquiry: ${inquiry.name}${inquiry.company ? ` (${inquiry.company})` : ""}`,
+    text,
+    html,
+  };
 
-    if (!response.ok) {
-      console.error("[contact] Resend rejected the inquiry:", response.status, await response.text());
-      return Response.json({ ok: false, code: "send_failed" }, { status: 502 });
-    }
-  } catch (error) {
-    console.error("[contact] Could not reach Resend:", error);
-    return Response.json({ ok: false, code: "send_failed" }, { status: 502 });
-  }
+  const sent = await deliver(() => (brevoKey ? sendWithBrevo(brevoKey, email) : sendWithResend(resendKey!, email)));
+  if (!sent) return Response.json({ ok: false, code: "send_failed" }, { status: 502 });
 
   return Response.json({ ok: true });
 }

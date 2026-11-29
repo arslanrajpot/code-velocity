@@ -99,31 +99,46 @@ export function ContactForm() {
     }
 
     setStatus({ state: "submitting" });
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...trimmed, website: honeypot }),
-      });
-      const data = (await response.json().catch(() => ({}))) as {
+
+    // Two independent routes, so one outage never loses an inquiry:
+    // 1. /api/contact emails the inbox (Brevo or Resend).
+    // 2. Netlify Forms stores the submission and can email a copy (public/__forms.html).
+    const emailRoute = fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...trimmed, website: honeypot }),
+    }).then(async (response) => ({
+      response,
+      data: (await response.json().catch(() => ({}))) as {
         ok?: boolean;
         code?: string;
         errors?: InquiryErrors;
-      };
+      },
+    }));
+    const netlifyRoute = fetch("/__forms.html", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ "form-name": "contact", ...trimmed, website: honeypot }).toString(),
+    });
 
-      if (response.ok && data.ok) {
-        setStatus({ state: "success", inquiry: trimmed });
-        return;
-      }
-      if (data.code === "invalid" && data.errors) {
-        setErrors(data.errors);
-        setStatus({ state: "idle" });
-        return;
-      }
-      setStatus({ state: "error", code: data.code ?? "send_failed" });
-    } catch {
-      setStatus({ state: "error", code: "network" });
+    const [email, netlify] = await Promise.allSettled([emailRoute, netlifyRoute]);
+    const emailed = email.status === "fulfilled" && email.value.response.ok && email.value.data.ok;
+    const filed = netlify.status === "fulfilled" && netlify.value.ok;
+
+    // The server re-validates; show its field errors rather than a false success.
+    if (email.status === "fulfilled" && email.value.data.code === "invalid" && email.value.data.errors) {
+      setErrors(email.value.data.errors);
+      setStatus({ state: "idle" });
+      return;
     }
+    if (emailed || filed) {
+      setStatus({ state: "success", inquiry: trimmed });
+      return;
+    }
+    setStatus({
+      state: "error",
+      code: email.status === "fulfilled" ? (email.value.data.code ?? "send_failed") : "network",
+    });
   }
 
   if (status.state === "success") {
@@ -142,8 +157,8 @@ export function ContactForm() {
         <p className="mt-4 max-w-lg text-pretty leading-relaxed text-mute-ink">
           We&apos;ve received your message about{" "}
           <strong className="font-medium text-charcoal">{serviceLabel(inquiry.service)}</strong> and
-          will reply to <strong className="font-medium text-charcoal">{inquiry.email}</strong> to
-          arrange a conversation.
+          will reply to <strong className="font-medium text-charcoal">{inquiry.email}</strong>{" "}
+          {site.contact.replyTime} to arrange a conversation.
         </p>
         <button
           type="button"
