@@ -60,7 +60,7 @@ export function SiteHeader() {
       <div
         className={cn(
           "border-b transition-colors duration-300",
-          open ? "bg-ink" : "bg-ink/85 backdrop-blur-md",
+          open ? "bg-ink" : scrolled ? "bg-ink/85 backdrop-blur-md" : "bg-ink/30 backdrop-blur-md",
           scrolled || open ? "border-white/10" : "border-transparent",
         )}
       >
@@ -99,9 +99,10 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <ButtonLink href="/contact" className="hidden sm:inline-flex">
-            Start a Project
-          </ButtonLink>
+          {/* Wrapped: the button's own inline-flex would override `hidden`. */}
+          <span className="hidden sm:block">
+            <ButtonLink href="/contact">Start a Project</ButtonLink>
+          </span>
           <button
             ref={toggleRef}
             type="button"
@@ -173,13 +174,16 @@ export function SiteHeader() {
                   );
                 })}
               </ul>
-              <div className="mt-10 space-y-6">
+              <div className="mt-10 space-y-3">
                 <ButtonLink href="/contact" size="lg" className="w-full">
                   Start a Project
                 </ButtonLink>
+                <ButtonLink href={site.booking.url} external size="lg" variant="secondary" className="w-full">
+                  {site.booking.label}
+                </ButtonLink>
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="block text-center font-mono text-sm text-paper/60"
+                  className="block pt-3 text-center font-mono text-sm text-paper/60"
                 >
                   {site.contact.email}
                 </a>

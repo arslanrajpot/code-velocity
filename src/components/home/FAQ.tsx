@@ -1,37 +1,54 @@
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionIntro";
+import { site } from "@/content/site";
 
 const faqs = [
   {
-    question: "What does an AI and software development studio actually build?",
+    question: "I'm not technical. Will I understand what you're building?",
     answer:
-      "Custom AI agents, retrieval-augmented (RAG) assistants grounded in your own data, AI chatbots and automation, and the full-stack software — backends, APIs, dashboards and SaaS platforms — those systems run on. Most projects combine more than one of these, since an AI feature still needs a solid backend underneath it.",
+      "Yes. Explaining it is part of the job. You'll see working screens as they're built, not technical documents, and every decision is put to you in terms of cost, time and risk. If you ever don't follow something, that's our problem to fix, not yours.",
   },
   {
-    question: "How much does custom AI development cost?",
+    question: "Can I see work that's actually running?",
     answer:
-      "It depends on scope — a focused RAG assistant is a different project from a multi-agent platform with billing and multi-tenant access control. We scope cost and timeline together during the Discover stage, before any commitment, based on your actual requirements rather than a generic package price.",
+      "Yes. Candor and ReviewPulse are live products you can open from their case studies, and most projects link to their full source code. Where something was built for a previous employer, the case study says so and explains exactly what our founder did.",
   },
   {
-    question: "What is RAG (retrieval-augmented generation), and why does it matter?",
+    question: "What kind of problems do you solve?",
     answer:
-      "RAG grounds an AI system's answers in your own documents or data instead of the model's general training, so it can cite real information rather than guess. It matters most anywhere a confident-sounding wrong answer is worse than no answer — compliance, customer support, internal knowledge bases — which is why several of our case studies use it with added confidence scoring.",
+      "Mostly three kinds. Work that eats your team's week, like research, reading documents, answering the same questions or sorting through incoming requests. Software that no longer fits how you run things, like spreadsheets, tools that don't talk to each other or an app that's getting slow. And AI you'd like to use without putting customer data or your budget at risk.",
   },
   {
-    question: "How long does it take to build an AI chatbot or automation system?",
+    question: "Is it safe to connect AI to our customer data?",
     answer:
-      "A focused assistant or automation can move from Discover to a working first version in weeks, not months, when the scope is kept tight. Larger platforms with multiple services, billing or multi-tenant access take longer. We sequence milestones so you see and can test working software early rather than waiting for one big reveal.",
+      "It can be, if it's built for it from the start. We limit what the AI can see and do, keep each customer's data apart, encrypt keys and passwords, cap usage so costs can't spiral, and make the AI flag answers it isn't sure about. If you already run AI features, we can review them for these risks.",
   },
   {
-    question: "Is Code Velocity a fit for a small business or startup, or only larger companies?",
+    question: "How much does it cost?",
     answer:
-      "Both — the same engineering standard applies regardless of size. What changes is scope: a small business might need one well-built AI feature or automation, while a larger team might need a full platform with multiple services. We'd rather scope something you'll actually use than oversell a bigger build.",
+      "Most first projects cost between $2,000 and $25,000. A review of your existing AI or app is $1,000 to $3,000, one focused assistant or automation is $2,000 to $8,000, and a first version of a product is $8,000 to $25,000. Bigger platforms start from $25,000. We agree the exact price and timeline with you before you commit to anything.",
   },
   {
-    question: "Do you work with international or remote clients?",
+    question: "What does it mean for AI to answer \"from our own data\"?",
     answer:
-      "Yes — we work remotely with clients across the US, Europe and elsewhere, and our process (Discover, Design, Develop, Deliver) is built around async, written updates and scheduled calls rather than requiring co-location.",
+      "Normally an AI model answers from what it picked up on the internet. Ours look up the answer in your documents, reviews or records first and answer from what they find. The answers are about your business, and far less likely to be made up. That matters most in compliance, customer support and internal knowledge.",
+  },
+  {
+    question: "How long does it take?",
+    answer:
+      "A focused assistant or automation can go from first call to a working version in a few weeks if we keep the scope tight. Bigger platforms with billing, customer accounts or several connected systems take longer. Either way, you'll see working pieces early, so there's no big reveal at the end.",
+  },
+  {
+    question: "Are you a fit for a small business, or only bigger companies?",
+    answer:
+      "Both. The standard of work is the same. What changes is the size of the job: a small business might need one well-built automation, a larger team a full platform. We'd rather build you something small you'll actually use than sell you something big you won't.",
+  },
+  {
+    question: "Do you work with clients in other countries?",
+    answer:
+      "Yes. We work remotely, with written updates and scheduled calls, so where you are doesn't matter. Our founder's most recent role is with a team based in Dubai.",
   },
 ];
 
@@ -48,17 +65,26 @@ const faqJsonLd = {
 export function FAQ() {
   return (
     <section aria-labelledby="faq" className="surface-light py-24 sm:py-32">
-      <div className="container-site">
-        <Reveal className="max-w-3xl">
-          <Eyebrow index="07" className="mb-6 text-mute-ink">
-            Frequently asked
-          </Eyebrow>
-          <h2 id="faq" className="type-h2 text-balance">
-            Questions we hear before the first call.
-          </h2>
+      <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <Reveal className="lg:col-span-4">
+          <div className="lg:sticky lg:top-32">
+            <Eyebrow className="mb-6 text-mute-ink">Frequently asked</Eyebrow>
+            <h2 id="faq" className="type-h2 text-balance">
+              Questions people ask before the first call.
+            </h2>
+            <div className="mt-10 rounded-2xl bg-charcoal p-6 text-paper">
+              <p className="font-medium">Something we haven&apos;t answered?</p>
+              <p className="mt-1 text-sm leading-relaxed text-paper/65">
+                Ask it on a free 30-minute call. No preparation, no obligation.
+              </p>
+              <ButtonLink href={site.booking.url} external className="mt-5">
+                {site.booking.label}
+              </ButtonLink>
+            </div>
+          </div>
         </Reveal>
 
-        <div className="mt-14 max-w-3xl divide-y divide-charcoal/15 border-t border-charcoal/15">
+        <div className="divide-y divide-charcoal/15 border-y border-charcoal/15 lg:col-span-7 lg:col-start-6">
           {faqs.map((faq, i) => (
             <Reveal key={faq.question} delay={(i % 3) * 80}>
               <details className="group py-6">

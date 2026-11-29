@@ -6,14 +6,14 @@ import { principles } from "@/content/company";
 
 export function WhyUs() {
   return (
-    <section aria-labelledby="why-us" className="surface-light py-24 sm:py-32">
+    <section aria-labelledby="why-us" className="surface-light bg-paper-art border-t border-charcoal/10 py-24 sm:py-32">
       <div className="container-site">
         <Reveal className="max-w-5xl">
-          <Eyebrow index="05" className="mb-6 text-mute-ink">
-            Why Code Velocity
+          <Eyebrow className="mb-6 text-mute-ink">
+            What you can expect
           </Eyebrow>
           <h2 id="why-us" className="type-h2 text-balance">
-            More than code. <span className="text-charcoal/50">A partner in progress.</span>
+            Four promises you can hold us to.
           </h2>
         </Reveal>
 
@@ -29,13 +29,13 @@ export function WhyUs() {
               <h3 className="type-h3 mt-8">{principle.title}</h3>
               <p className="mt-3 text-pretty text-lg leading-relaxed">{principle.statement}</p>
               <div className="mt-auto pt-10">
-                <p className="eyebrow text-mute-ink">In practice</p>
+                <p className="eyebrow text-mute-ink">How we know</p>
                 <p className="mt-3 text-pretty leading-relaxed text-mute-ink">{principle.evidence}</p>
                 <Link
                   href={principle.evidenceHref}
                   className="group mt-4 inline-flex items-center gap-2 text-sm font-medium"
                 >
-                  <span className="link-underline pb-0.5">See the work</span>
+                  <span className="link-underline pb-0.5">See for yourself</span>
                   <ArrowRight
                     aria-hidden="true"
                     className="size-3.5 transition-transform duration-500 group-hover:translate-x-1"

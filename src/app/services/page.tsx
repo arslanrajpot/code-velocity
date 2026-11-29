@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { TechBadge } from "@/components/ui/TechBadge";
+import { WaysToStart } from "@/components/services/WaysToStart";
 import { AttributionBadge } from "@/components/work/AttributionBadge";
 import { getProject } from "@/content/projects";
 import { services } from "@/content/services";
@@ -16,7 +17,7 @@ import { cn } from "@/lib/cn";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "AI development and automation, custom software, web applications and SaaS, and API and backend engineering — built around your business.",
+    "AI assistants and automation, AI security, custom business software, web apps and SaaS, and integrations, each built around a real business problem.",
   alternates: { canonical: "/services" },
   openGraph: { url: "/services" },
 };
@@ -42,16 +43,17 @@ export default function ServicesPage() {
     <>
       <PageHero
         label="Services"
-        title="Engineering for the problems that matter to your business."
+        title="Start with the problem. We'll build the fix."
         intro={
           <p>
-            Four disciplines, one standard: software that solves a real problem, holds up in
-            production, and can grow with you. Most projects combine more than one.
+            Each service below starts with a problem business owners tell us about. You don&apos;t
+            need to know which one you need. Describe the problem and we&apos;ll work it out
+            together. Most projects combine more than one.
           </p>
         }
       >
         <nav aria-label="Services on this page">
-          <ul className="grid border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid border-t border-white/10 sm:grid-cols-2 lg:grid-cols-5">
             {services.map((service) => (
               <li key={service.id} className="border-b border-white/10 lg:border-b-0 lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:pl-6 sm:odd:pr-6">
                 <a
@@ -92,11 +94,19 @@ export default function ServicesPage() {
             <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
               <Reveal className="lg:col-span-5">
                 <p className={cn("font-mono text-sm", light ? "text-mute-ink" : "text-lime")}>
-                  {service.index} / 04
+                  {service.index} / {String(services.length).padStart(2, "0")}
                 </p>
                 <h2 id={`${service.id}-title`} className="type-h2 mt-6 text-balance">
                   {service.title}
                 </h2>
+                <p
+                  className={cn(
+                    "mt-6 border-l-2 pl-4 font-display text-xl leading-snug tracking-[-0.015em] text-pretty",
+                    light ? "border-lime-deep text-charcoal" : "border-lime text-paper",
+                  )}
+                >
+                  {service.problem}
+                </p>
                 <p
                   className={cn(
                     "mt-6 text-pretty text-lg leading-relaxed",
@@ -110,14 +120,14 @@ export default function ServicesPage() {
                   variant={light ? "dark" : "primary"}
                   className="mt-9"
                 >
-                  Discuss this service
+                  Ask about this service
                 </ButtonLink>
               </Reveal>
 
               <div className="space-y-14 lg:col-span-6 lg:col-start-7">
                 <Reveal delay={60}>
                   <h3 className={cn("eyebrow mb-5", light ? "text-mute-ink" : "text-mute")}>
-                    What we build
+                    What you get
                   </h3>
                   <ul className={cn("border-t", light ? "border-charcoal/15" : "border-white/10")}>
                     {service.capabilities.map((capability) => (
@@ -153,7 +163,7 @@ export default function ServicesPage() {
 
                 <Reveal delay={120}>
                   <h3 className={cn("eyebrow mb-5", light ? "text-mute-ink" : "text-mute")}>
-                    Typical technologies
+                    For your technical team
                   </h3>
                   <ul className="flex flex-wrap gap-2">
                     {service.stack.map((tech) => (
@@ -167,7 +177,7 @@ export default function ServicesPage() {
                 {related.length > 0 && (
                   <Reveal delay={150}>
                     <h3 className={cn("eyebrow mb-5", light ? "text-mute-ink" : "text-mute")}>
-                      Related work
+                      Proof: work we&apos;ve done
                     </h3>
                     <ul className={cn("border-t", light ? "border-charcoal/15" : "border-white/10")}>
                       {related.map((project) => (
@@ -204,13 +214,14 @@ export default function ServicesPage() {
         );
       })}
 
+      <WaysToStart />
       <CtaSection
         title={
           <>
-            Not sure which service fits? <span className="text-lime">Start with the problem.</span>
+            Not sure which one you need? <span className="text-gradient-lime">Just describe the problem.</span>
           </>
         }
-        description="Tell us what you're trying to achieve. We'll help you work out what to build — and what not to."
+        description="Tell us what you're trying to fix. We'll work out what to build with you, and tell you what isn't worth building."
       />
       <JsonLd data={servicesJsonLd} />
     </>

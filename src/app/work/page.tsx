@@ -7,7 +7,7 @@ import { ATTRIBUTION_LABELS, getActiveCategories, projects } from "@/content/pro
 export const metadata: Metadata = {
   title: "Our Work",
   description:
-    "Case studies in AI automation, multi-agent systems, RAG pipelines and backend platforms — with clear attribution for every project.",
+    "Case studies in AI automation, multi-agent systems, RAG pipelines and backend platforms, with clear attribution for every project.",
   alternates: { canonical: "/work" },
   openGraph: { url: "/work" },
 };
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const LEGEND = [
   {
     label: ATTRIBUTION_LABELS["founder-experience"],
-    body: "Systems our founder engineered while working at other companies. Shown to demonstrate capability — not as Code Velocity client work.",
+    body: "Systems our founder built while working at other companies. Shown so you can judge the experience. They aren't Code Velocity client work.",
     marker: "bg-lime",
   },
   {
@@ -25,7 +25,7 @@ const LEGEND = [
   },
   {
     label: ATTRIBUTION_LABELS.client,
-    body: "Code Velocity client engagements will be added here as they are completed and cleared for publication.",
+    body: "Work for Code Velocity clients. Each one goes up once it is finished and the client has agreed to it being shown.",
     marker: "bg-paper/25",
   },
 ];
@@ -35,12 +35,12 @@ export default function WorkPage() {
     <>
       <PageHero
         label="Our Work"
-        title="Selected engineering work."
+        title="Work that solved real problems."
         intro={
           <p>
-            Multi-agent research systems, self-grading RAG, microservices platforms and AI tools —
-            the technical foundation Code Velocity is built on. Every project is labelled with
-            exactly where it came from.
+            AI research tools, document assistants, subscription products and business platforms.
+            Each one tells you who it was for, what was wrong and what changed. Every project is
+            labelled with exactly where it came from.
           </p>
         }
       >

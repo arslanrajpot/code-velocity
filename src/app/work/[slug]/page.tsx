@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Hammer, TrendingUp, TriangleAlert, Users } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ArtBackground } from "@/components/ui/ArtBackground";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionIntro";
 import { TechBadge } from "@/components/ui/TechBadge";
 import { AttributionBadge } from "@/components/work/AttributionBadge";
+import { BrowserFrame } from "@/components/work/BrowserFrame";
 import { ProjectPreview } from "@/components/work/ProjectPreview";
 import { SystemExplorer } from "@/components/work/SystemExplorer";
 import { ATTRIBUTION_LABELS, getNextProject, getProject, projects } from "@/content/projects";
@@ -36,9 +37,9 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   };
 }
 
-function SectionLabel({ index, children }: { index: string; children: React.ReactNode }) {
+function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <Eyebrow index={index} className="mb-6 opacity-80">
+    <Eyebrow className="mb-6 opacity-80">
       {children}
     </Eyebrow>
   );
@@ -68,7 +69,9 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   return (
     <article>
       {/* Header */}
-      <header className="surface-dark relative overflow-hidden bg-ink">
+      <header className="surface-dark grain relative isolate overflow-hidden bg-ink">
+        <ArtBackground art="aurora" priority position="50% 0%" className="opacity-90" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent" />
         <div className="container-site relative pb-16 pt-10 sm:pt-14">
           <nav aria-label="Breadcrumb" className="fade-up">
             <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-mute">
@@ -108,19 +111,48 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               >
                 {project.overview}
               </p>
+              <div
+                className="fade-up mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+                style={{ "--delay": "260ms" } as React.CSSProperties}
+              >
+                {project.live && (
+                  <ButtonLink href={project.live.href} external size="lg">
+                    {project.live.label}
+                  </ButtonLink>
+                )}
+                {project.repo && (
+                  <ButtonLink href={project.repo} external size="lg" variant="secondary" className="bg-ink/30 backdrop-blur-sm">
+                    View the Code
+                  </ButtonLink>
+                )}
+                {project.live?.note && <span className="text-sm text-paper/50 sm:ml-2">{project.live.note}</span>}
+              </div>
             </div>
 
             <dl
               className="fade-up grid grid-cols-2 content-start gap-px self-end border border-white/10 bg-white/10 lg:col-span-4 lg:col-start-9"
               style={{ "--delay": "300ms" } as React.CSSProperties}
             >
+              {/* The headline result comes first: it's what a buyer is looking for. */}
+              <div className="col-span-2 flex flex-col-reverse bg-ink/85 p-6 backdrop-blur-sm">
+                <dt className="mt-2 text-pretty text-sm leading-snug text-paper/70">
+                  {project.outcomes[0].label}
+                </dt>
+                <dd className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-medium leading-none tracking-[-0.04em] text-lime">
+                  {project.outcomes[0].value}
+                </dd>
+              </div>
               {[
+                ["Who it's for", project.plain.audience],
                 ["Attribution", attributionLabel],
                 ["Period", project.period],
                 ["Category", project.category],
                 ["Source", project.repo ? "GitHub" : "Proprietary"],
               ].map(([term, value]) => (
-                <div key={term} className="bg-ink p-5">
+                <div
+                  key={term}
+                  className={term === "Who it's for" ? "col-span-2 bg-ink/85 p-5 backdrop-blur-sm" : "bg-ink/85 p-5 backdrop-blur-sm"}
+                >
                   <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-mute">{term}</dt>
                   <dd className="mt-2 text-paper">
                     {term === "Source" && project.repo ? (
@@ -149,22 +181,75 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </div>
       </header>
 
+      {/* The short version, for non-technical readers */}
+      <section aria-labelledby="plain" className="surface-light bg-paper-art py-24 sm:py-28">
+        <div className="container-site">
+          <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <SectionLabel>In plain English</SectionLabel>
+              <h2 id="plain" className="type-h2 text-balance">
+                The short version.
+              </h2>
+            </div>
+            <p className="text-pretty text-lg leading-relaxed text-mute-ink lg:col-span-5">
+              No technical background needed. The detail for engineers follows further down.
+            </p>
+          </Reveal>
+          <dl className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {(
+              [
+                ["Who it's for", project.plain.audience, Users],
+                ["The problem", project.plain.problem, TriangleAlert],
+                ["What we built", project.plain.built, Hammer],
+                ["The result", project.plain.result, TrendingUp],
+              ] as const
+            ).map(([term, body, Icon], i) => (
+              <Reveal
+                key={term}
+                delay={i * 70}
+                className={
+                  i === 3
+                    ? "flex flex-col rounded-2xl bg-charcoal p-7 text-paper shadow-[0_30px_60px_-30px_rgb(16_20_24/0.6)]"
+                    : "flex flex-col rounded-2xl border border-charcoal/10 bg-white/75 p-7 shadow-[0_20px_40px_-28px_rgb(16_20_24/0.35)] backdrop-blur-sm"
+                }
+              >
+                <span
+                  className={
+                    i === 3
+                      ? "grid size-10 place-items-center rounded-full bg-lime text-ink"
+                      : "grid size-10 place-items-center rounded-full bg-charcoal text-lime"
+                  }
+                >
+                  <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
+                </span>
+                <dt className={i === 3 ? "mt-6 font-medium text-lime" : "mt-6 font-medium"}>{term}</dt>
+                <dd className={i === 3 ? "mt-2 text-pretty leading-relaxed text-paper/85" : "mt-2 text-pretty leading-relaxed text-mute-ink"}>
+                  {body}
+                </dd>
+              </Reveal>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* Challenge & solution */}
       <section aria-label="Challenge and solution" className="surface-light py-24 sm:py-32">
         <div className="container-site grid gap-16 lg:grid-cols-2 lg:gap-10">
           <Reveal>
-            <SectionLabel index="01">The challenge</SectionLabel>
-            <p className="type-h3 max-w-xl text-pretty">{project.challenge}</p>
+            <SectionLabel>The challenge</SectionLabel>
+            <p className="max-w-xl text-pretty font-display text-[clamp(1.35rem,2vw,1.75rem)] leading-snug tracking-[-0.015em]">
+              {project.challenge}
+            </p>
           </Reveal>
           <Reveal delay={100} className="lg:pt-40">
-            <SectionLabel index="02">The solution</SectionLabel>
+            <SectionLabel>The solution</SectionLabel>
             <p className="max-w-xl text-pretty text-xl leading-relaxed text-mute-ink">{project.solution}</p>
           </Reveal>
         </div>
 
         <div className="container-site mt-24">
           <Reveal>
-            <SectionLabel index="03">Key features</SectionLabel>
+            <SectionLabel>Key features</SectionLabel>
           </Reveal>
           <ul className="grid border-l border-t border-charcoal/15 sm:grid-cols-2 lg:grid-cols-3">
             {project.features.map((feature, i) => (
@@ -186,7 +271,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       <section aria-labelledby="approach" className="surface-dark bg-charcoal py-24 sm:py-32">
         <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-4">
-            <SectionLabel index="04">Engineering approach</SectionLabel>
+            <SectionLabel>For technical readers</SectionLabel>
             <h2 id="approach" className="type-h2 text-balance">
               How it&apos;s built.
             </h2>
@@ -214,7 +299,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         <div className="container-site">
           <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <SectionLabel index="05">Project gallery</SectionLabel>
+              <SectionLabel>Project gallery</SectionLabel>
               <h2 id="gallery" className="type-h2 text-balance">
                 Inside the system.
               </h2>
@@ -227,33 +312,31 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             </p>
           </Reveal>
 
-          <Reveal className="mt-12">
-            <SystemExplorer systems={project.systems} />
-          </Reveal>
-
           {project.gallery.length > 0 && (
-            <ul className="mt-6 grid gap-6 md:grid-cols-2">
-              {project.gallery.map((image) => (
-                <li key={image.src}>
-                  <figure className="border border-white/10 bg-charcoal">
-                    <Image
+            <ul className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
+              {project.gallery.map((image, i) => (
+                <li key={image.src} className={i === 0 ? "min-w-0 md:col-span-2" : "min-w-0"}>
+                  <figure>
+                    <BrowserFrame
                       src={image.src}
                       alt={image.alt}
                       width={image.width}
                       height={image.height}
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      className="h-auto w-full"
+                      url={i === 0 && project.live ? `${project.name} · live` : undefined}
+                      sizes={i === 0 ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
                     />
                     {image.caption && (
-                      <figcaption className="border-t border-white/10 px-5 py-3 text-sm text-paper/60">
-                        {image.caption}
-                      </figcaption>
+                      <figcaption className="mt-3 text-sm text-paper/60">{image.caption}</figcaption>
                     )}
                   </figure>
                 </li>
               ))}
             </ul>
           )}
+
+          <Reveal className="mt-12">
+            <SystemExplorer systems={project.systems} />
+          </Reveal>
 
           {project.repoTree && (
             <Reveal className="mt-6">
@@ -286,7 +369,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       <section aria-labelledby="outcome" className="surface-light py-24 sm:py-32">
         <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-5">
-            <SectionLabel index="06">Outcome</SectionLabel>
+            <SectionLabel>Outcome</SectionLabel>
             <h2 id="outcome" className="type-h2 text-balance">
               What it delivered.
             </h2>
@@ -307,8 +390,8 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               ))}
             </dl>
             <p className="mt-4 font-mono text-xs text-mute-ink">
-              As published in the founder&apos;s portfolio. No figures on this page are estimates or
-              projections.
+              Figures come from the founder&apos;s published portfolio or the project&apos;s own
+              records. None are estimates or projections.
             </p>
           </Reveal>
         </div>
@@ -317,7 +400,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         <div className="container-site mt-24">
           <Reveal className="grid gap-8 border border-charcoal/15 bg-paper-dim p-6 sm:p-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <SectionLabel index="07">Project attribution</SectionLabel>
+              <SectionLabel>Project attribution</SectionLabel>
               <AttributionBadge type={project.attribution.type} tone="light" />
             </div>
             <div className="lg:col-span-8">
@@ -365,10 +448,10 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/contact" size="lg">
-              Start Your Project
+              Start a Project
             </ButtonLink>
-            <ButtonLink href="/work" size="lg" variant="secondary">
-              All Projects
+            <ButtonLink href={site.booking.url} external size="lg" variant="secondary">
+              {site.booking.label}
             </ButtonLink>
           </div>
         </div>

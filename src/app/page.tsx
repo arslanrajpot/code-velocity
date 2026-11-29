@@ -1,32 +1,33 @@
 import type { Metadata } from "next";
 import { CtaSection } from "@/components/CtaSection";
-import { AboutTeaser } from "@/components/home/AboutTeaser";
-import { Expertise } from "@/components/home/Expertise";
 import { FAQ } from "@/components/home/FAQ";
+import { FounderNote } from "@/components/home/FounderNote";
 import { Hero } from "@/components/home/Hero";
-import { HowWeBuild } from "@/components/home/HowWeBuild";
+import { ProblemsWeSolve } from "@/components/home/ProblemsWeSolve";
 import { SelectedWork } from "@/components/home/SelectedWork";
+import { TrustBar } from "@/components/home/TrustBar";
 import { WhatWeDo } from "@/components/home/WhatWeDo";
 import { WhyUs } from "@/components/home/WhyUs";
 
 export const metadata: Metadata = {
   title: "AI Development & Custom Software Studio",
   description:
-    "Code Velocity designs and builds custom AI agents, RAG systems, and software platforms for startups and businesses — multi-agent automation, AI chatbots, and full-stack SaaS development.",
+    "Code Velocity designs and builds custom AI agents, RAG systems, and software platforms for startups and businesses: AI assistants, automation, AI security and full-stack SaaS development.",
   alternates: { canonical: "/" },
   openGraph: { url: "/" },
 };
 
+/** Ordered for a business reader: proof and problems first, technology detail later. */
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <WhatWeDo />
+      <TrustBar />
+      <ProblemsWeSolve />
       <SelectedWork />
-      <HowWeBuild />
-      <Expertise />
+      <WhatWeDo />
       <WhyUs />
-      <AboutTeaser />
+      <FounderNote />
       <FAQ />
       <CtaSection />
     </>

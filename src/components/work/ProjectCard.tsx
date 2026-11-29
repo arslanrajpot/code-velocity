@@ -36,6 +36,12 @@ export function ProjectCard({
               {project.category}
             </span>
             <AttributionBadge type={project.attribution.type} />
+            {project.live && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-lime/10 px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-lime">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-lime" />
+                Live
+              </span>
+            )}
           </div>
 
           <Heading
@@ -46,22 +52,21 @@ export function ProjectCard({
           >
             {project.name}
           </Heading>
-          <p className="mt-4 max-w-xl text-pretty leading-relaxed text-paper/65">{project.summary}</p>
+          <p className="mt-4 max-w-xl text-pretty leading-relaxed text-paper/70">{project.plain.built}</p>
 
-          {feature && (
-            <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-white/10 pt-6">
-              {project.outcomes.map((outcome) => (
-                <div key={outcome.label} className="flex flex-col-reverse">
-                  <dt className="mt-2 text-sm leading-snug text-paper/55">{outcome.label}</dt>
-                  <dd className="font-display text-3xl font-medium tracking-[-0.03em] text-lime">
-                    {outcome.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )}
+          <dl className="mt-6 grid max-w-xl gap-3 border-l-2 border-lime/60 pl-4 text-sm leading-relaxed">
+            <div>
+              <dt className="inline font-medium text-paper">Who it&apos;s for: </dt>
+              <dd className="inline text-paper/65">{project.plain.audience}</dd>
+            </div>
+            <div>
+              <dt className="inline font-medium text-paper">Result: </dt>
+              <dd className="inline text-paper/65">{project.plain.result}</dd>
+            </div>
+          </dl>
 
-          <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-paper/50">
+
+          <ul aria-label="Built with" className="mt-6 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-paper/40">
             {project.stack.slice(0, feature ? 7 : 4).map((tech) => (
               <li key={tech}>{tech}</li>
             ))}
