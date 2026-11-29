@@ -5,7 +5,7 @@ export const processSteps = [
     id: "discover",
     index: "01",
     title: "Discover",
-    summary: "Understand your business, challenges, objectives, and technical requirements.",
+    summary: "We learn how your business runs, what's going wrong and what a good result looks like.",
     activities: [
       "Conversations with the people who own the problem",
       "Review of existing systems, data and constraints",
@@ -17,7 +17,7 @@ export const processSteps = [
     id: "design",
     index: "02",
     title: "Design",
-    summary: "Define the solution architecture, experience, and implementation plan.",
+    summary: "We plan what to build, how it will look and in what order, and agree it with you.",
     activities: [
       "System architecture, data model and integrations",
       "User flows and interface direction",
@@ -29,7 +29,7 @@ export const processSteps = [
     id: "develop",
     index: "03",
     title: "Develop",
-    summary: "Engineer the software using technologies appropriate to the project.",
+    summary: "We build it in small steps, so you can try each piece as it's ready.",
     activities: [
       "Iterative builds you can see and try along the way",
       "Code review and automated checks on every change",
@@ -41,13 +41,13 @@ export const processSteps = [
     id: "deliver",
     index: "04",
     title: "Deliver",
-    summary: "Test, deploy, document, and support the solution.",
+    summary: "We test it, launch it, write down how it works and stay on hand while it settles in.",
     activities: [
       "Testing against the agreed success criteria",
       "Production deployment and handover",
       "Documentation your team can actually use",
     ],
-    output: "A deployed, documented system — and support while it settles in.",
+    output: "A live, documented system, and support while it settles in.",
   },
 ] as const;
 
@@ -57,62 +57,62 @@ export const processSteps = [
  */
 export const principles = [
   {
-    title: "Business-First Thinking",
-    statement: "We approach technology through the problems it needs to solve.",
+    title: "You'll know the price before we start",
+    statement: "Scope, cost and timeline are agreed with you before any work begins.",
     evidence:
-      "The AI Market Research Platform was built around one measurable workflow — and took it from four hours to under ten minutes.",
-    evidenceHref: "/work/ai-market-research-platform",
+      "Every project opens with a short discovery stage where we decide what to build first and, just as important, what to leave out.",
+    evidenceHref: "/about#working-together",
   },
   {
-    title: "Purposeful Engineering",
-    statement: "We build practical solutions around real requirements.",
+    title: "You'll see it working early",
+    statement: "You get something you can click and try at every stage, not one big reveal at the end.",
     evidence:
-      "A production connection-pool exhaustion incident was solved by separating API, worker and scheduler processes — not by buying more hardware.",
-    evidenceHref: "/work/ballogy-platform",
+      "Each stage of our process ends with something you can review, so you can change direction before it gets expensive.",
+    evidenceHref: "/about#working-together",
   },
   {
-    title: "Clear Collaboration",
-    statement: "Transparent communication throughout planning and development.",
+    title: "We'll tell you when AI is the wrong tool",
+    statement: "Sometimes a simple rule does the job better and cheaper. We'll use whichever works best for you.",
     evidence:
-      "You see the architecture and its trade-offs before code is written — the same kind of design decisions documented in every case study on this site.",
-    evidenceHref: "/work",
+      "In Candor, plain rules sorted out 27% of the incoming work before any AI was used, at no AI cost.",
+    evidenceHref: "/work/candor",
   },
   {
-    title: "Built for Growth",
-    statement: "Solutions designed with maintainability and future expansion in mind.",
+    title: "Built to keep working after launch",
+    statement: "Logins, payments and customer data are planned properly from day one, so what you launch can grow.",
     evidence:
-      "Single-responsibility agents, independently deployed services, and access control designed in from day one — so systems can grow without rewrites.",
-    evidenceHref: "/work/insightrag",
+      "ReviewPulse's billing stays correct when a customer upgrades, misses a payment or cancels.",
+    evidenceHref: "/work/reviewpulse",
   },
 ] as const;
 
 export const engineeringPrinciples = [
   {
-    title: "Own the whole system",
-    body: "From database schema and API design through to production deployment — no hand-offs where context gets lost.",
+    title: "One team, start to finish",
+    body: "The same people plan, build and launch your system, so nothing gets lost in a hand-off.",
   },
   {
-    title: "Keep workloads separate",
-    body: "API traffic and background work run in separate processes, so one never degrades the other.",
+    title: "Fast for your users, always",
+    body: "Heavy behind-the-scenes work is kept apart from what your customers use, so the app stays quick even when it's busy.",
   },
   {
-    title: "Design access in from the start",
-    body: "Token trust models, role-based access and tenant isolation are architecture decisions, not afterthoughts.",
+    title: "Security from day one",
+    body: "Who can see and change what, and how customer data is kept apart, gets decided at the start. It's much harder to patch on later.",
   },
   {
-    title: "Measure AI systems",
-    body: "Confidence scoring and evaluation, not just a working demo — so you know when an answer can be trusted.",
+    title: "AI you can check",
+    body: "Confidence scores and proper testing, so you know when an AI answer can be trusted. A good demo isn't enough.",
   },
 ] as const;
 
 /** The founder's verified background, from the published portfolio. */
 export const founderBackground = {
   summary:
-    "Code Velocity's engineering foundation comes from its founder, Arslan Arshad — a backend and AI engineer with more than six years of experience architecting and shipping production Python systems, from Django and FastAPI backends to multi-agent LangGraph pipelines and RAG systems.",
+    "Code Velocity's engineering foundation comes from its founder, Arslan Arshad, a senior engineer with more than six years of experience building software that real businesses run on, from customer platforms and subscription products to AI research tools and assistants.",
   facts: [
-    { value: "6+", label: "Years shipping production backend and AI systems" },
+    { value: "6+", label: "Years building software businesses run on" },
     { value: "3", label: "Engineering teams, from contributor to technical lead" },
-    { value: "4", label: "Independently deployed microservices led on one platform" },
+    { value: "4", label: "Connected systems led on one live sports platform" },
   ],
   roles: [
     {
@@ -120,22 +120,22 @@ export const founderBackground = {
       org: "Kinetic Intelligence",
       place: "Remote · Dubai, UAE",
       role: "Senior Software Engineer, Backend & AI Architecture",
-      note: "Leads backend and AI-integration engineering for a four-service microservices platform on AWS EKS, including its identity trust model and AI-coaching bridge.",
+      note: "Leads the engineering behind an athlete training platform: four connected systems sharing one login, plus its AI coaching feature.",
     },
     {
       period: "Jan 2023 – Dec 2024",
       org: "Inovaqo",
       place: "Lahore, Pakistan",
       role: "Full-Stack Software Engineer, AI & Data Systems",
-      note: "Built a production multi-agent research system, RAG pipelines on Pinecone, and multi-tenant SaaS backends with Stripe, Plaid and Twilio integrations.",
+      note: "Built an AI market research platform used by enterprise clients, AI assistants that answer from company data, and subscription products with payments, bank verification and messaging.",
     },
     {
       period: "Nov 2019 – Dec 2022",
       org: "CodingCops",
       place: "Lahore, Pakistan",
       role: "Software Engineer",
-      note: "Built and shipped full-stack web and mobile applications with Django REST Framework and React across e-commerce, SaaS and marketplace domains.",
+      note: "Built and shipped web and mobile apps for e-commerce, subscription and marketplace businesses.",
     },
   ],
-  education: "BS Software Engineering — Punjab University College of Information Technology (PUCIT)",
+  education: "BS Software Engineering, Punjab University College of Information Technology (PUCIT)",
 } as const;
