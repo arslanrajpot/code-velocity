@@ -65,6 +65,7 @@ const organizationJsonLd = {
   founder: {
     "@type": "Person",
     name: site.founder.name,
+    image: `${site.url}/team/arslan-arshad.webp`,
     sameAs: [site.founder.linkedin, site.founder.github],
   },
   areaServed: ["United States", "Europe", "Worldwide"],
