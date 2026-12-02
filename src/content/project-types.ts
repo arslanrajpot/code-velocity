@@ -59,7 +59,17 @@ export type Project = {
   name: string;
   plain: PlainSummary;
   /** A public, working version people can open. */
-  live?: { href: string; label: string; note?: string };
+  live?: {
+    href: string;
+    label: string;
+    note?: string;
+    /**
+     * Health endpoint of a free-hosted backend that sleeps when idle. When set,
+     * the "live" button opens /work/[slug]/live first, which wakes the server
+     * and shows progress before redirecting, instead of a blank loading tab.
+     */
+    wakeUrl?: string;
+  };
   /** The single category used for the card label. */
   category: Category;
   /** All categories the project can be filtered by. */

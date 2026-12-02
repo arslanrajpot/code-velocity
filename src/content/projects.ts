@@ -282,7 +282,8 @@ web/src/
     live: {
       href: "https://career-ops-dashboard-sp0o.onrender.com/welcome",
       label: "Visit Candor",
-      note: "Free-hosted demo: if nobody has used it recently, the first load can take about a minute while the server wakes. The dashboard is password-protected.",
+      note: "Free-hosted demo: if nobody has used it recently, it takes about a minute to wake, and we show progress while it does. The dashboard is password-protected.",
+      wakeUrl: "https://career-ops-dashboard-sp0o.onrender.com/api/health",
     },
     sources: [
       { label: "Repository", href: "https://github.com/arslanrajpot/candor" },
@@ -421,7 +422,7 @@ FE/src/
     live: {
       href: "https://restaurant-reviews-zeta.vercel.app",
       label: "Open ReviewPulse",
-      note: "Sign-up required. Free-hosted demo: the first search can take about a minute while the server wakes.",
+      note: "One-click demo, no sign-up. Free-hosted: if nobody has used it recently, the server takes about a minute to wake, and the app shows progress while it does.",
     },
     sources: [
       { label: "Live app", href: "https://restaurant-reviews-zeta.vercel.app" },

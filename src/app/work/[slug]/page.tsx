@@ -114,7 +114,11 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 style={{ "--delay": "260ms" } as React.CSSProperties}
               >
                 {project.live && (
-                  <ButtonLink href={project.live.href} external size="lg">
+                  <ButtonLink
+                    href={project.live.wakeUrl ? `/work/${project.slug}/live` : project.live.href}
+                    external={!project.live.wakeUrl}
+                    size="lg"
+                  >
                     {project.live.label}
                   </ButtonLink>
                 )}
