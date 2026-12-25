@@ -34,8 +34,8 @@ const allProjects: Project[] = [
       result:
         "A report that took four hours now takes under ten minutes. The platform went out to more than eight enterprise clients.",
     },
-    category: "AI & Automation",
-    categories: ["AI & Automation", "Web Applications"],
+    category: "AI & Generative AI",
+    categories: ["AI & Generative AI", "AI Automation"],
     attribution: {
       type: "founder-experience",
       context:
@@ -120,6 +120,12 @@ frontend/src/
 ├── context/       auth and research state
 ├── pages/         dashboard · generator · reports · profile
 └── services/      API client`,
+    securityLens: [
+      { area: "Untrusted web content", check: "The agents read pages from the open web. A page could hide instructions meant for the AI. We would check that fetched text is treated as data, never as instructions." },
+      { area: "Source trust", check: "Reports are only as reliable as their sources. We would check how sources are chosen and how citations are verified." },
+      { area: "Sign-in and report access", check: "The platform has team accounts and Google login. We would check session handling and that one team can never open another team's reports." },
+      { area: "Data sent to outside services", check: "Queries go to model and search providers. We would map what data leaves the system and whether any of it is sensitive." },
+    ],
     gallery: [],
     sources: [
       PORTFOLIO,
@@ -139,8 +145,8 @@ frontend/src/
       result:
         "Over a quarter of the backlog (186 of 692 postings) was cleared automatically at zero AI cost, and a hand check found no wrong rejections. What's left is a short daily list worth reading.",
     },
-    category: "AI & Automation",
-    categories: ["AI & Automation", "Web Applications"],
+    category: "AI & Generative AI",
+    categories: ["AI & Generative AI", "AI Automation"],
     attribution: {
       type: "independent",
       context:
@@ -249,6 +255,12 @@ web/src/
 ├── app/dashboard-login/     password gate
 └── lib/login-throttle.mjs   brute-force protection
 .github/workflows/sweeps.yml cloud schedule, private data overlay`,
+    securityLens: [
+      { area: "Job-posting text sent to the AI", check: "Posting text comes from the open web and is read by a language model. We would test whether a posting can steer the scoring or the drafted applications." },
+      { area: "Personal data", check: "The tool handles a CV and application drafts. We would check where they are stored, who can read them and what is sent to the model provider." },
+      { area: "Dashboard access", check: "The dashboard is password-protected and locks out repeated guessing. We would check how the secret is stored and how remote access is protected." },
+      { area: "Automation limits", check: "By design, it never submits an application on its own. We would confirm that limit is enforced in the code, not just in the interface." },
+    ],
     gallery: [
       {
         src: "/work/candor/welcome.webp",
@@ -302,8 +314,8 @@ web/src/
       result:
         "Answers based on real customer reviews, not AI guesswork. Plans, billing and usage limits stay correct when customers upgrade or cancel.",
     },
-    category: "AI & Automation",
-    categories: ["AI & Automation", "Web Applications", "Backend Systems"],
+    category: "AI & Generative AI",
+    categories: ["AI & Generative AI"],
     attribution: {
       type: "independent",
       context:
@@ -418,6 +430,12 @@ FE/src/
 ├── service/         API client
 ├── hooks/           data & auth hooks
 └── shared/          shared UI components`,
+    securityLens: [
+      { area: "Owner data separation", check: "Many restaurant owners share one system. We would check that each owner's reviews and answers are only ever retrieved for that owner." },
+      { area: "Reviews as untrusted text", check: "Customer reviews are written by strangers and read by the model. We would test whether a review can steer an answer." },
+      { area: "Payments and plan limits", check: "Card handling sits with the payment provider. We would check that billing events are verified and that plan allowances cannot be bypassed." },
+      { area: "Keys and outside providers", check: "The product uses several outside services. We would check how keys are stored and what customer data each provider receives." },
+    ],
     gallery: [],
     live: {
       href: "https://restaurant-reviews-zeta.vercel.app",
@@ -428,116 +446,6 @@ FE/src/
       { label: "Live app", href: "https://restaurant-reviews-zeta.vercel.app" },
       { label: "Repository", href: "https://github.com/arslanrajpot/restaurant-reviews" },
     ],
-  },
-  {
-    slug: "ballogy-platform",
-    unpublished:
-      "Built for the founder's current employer. Hidden so the site doesn't name or expose that employer.",
-    name: "Ballogy Training Platform",
-    plain: {
-      audience: "A sports-technology company whose training app serves athletes.",
-      problem:
-        "The app was growing into several systems that had to share one login, stay fast under heavy use, and offer an AI coach without costs running away.",
-      built:
-        "The engine behind the app: four connected services with a single sign-in, heavy background work kept away from the part users touch, and a fair-use AI coaching feature.",
-      result:
-        "Each part of the platform can be updated on its own, and a production slowdown was fixed by reorganising the system, not by paying for bigger servers.",
-    },
-    category: "Backend Systems",
-    categories: ["Backend Systems", "AI & Automation"],
-    attribution: {
-      type: "founder-experience",
-      context:
-        "Backend and AI-integration engineering led by our founder in an employed engineering role. Shown as founder experience, not as a Code Velocity client engagement. The system is proprietary, so no source code or screenshots are published.",
-    },
-    period: "2024 – present",
-    tagline: "One login, four connected systems, an AI coach.",
-    summary:
-      "The engine behind an athlete training app: four connected parts with one login, plus a fair-use AI coach.",
-    overview:
-      "The engine behind Ballogy, an athlete training platform: four connected parts (accounts, training and notifications) plus the layer that connects athletes to an AI coaching assistant.",
-    challenge:
-      "As the app grew, it split into several systems that all had to recognise the same athlete without slowing down. Heavy background work began competing with the app itself. And athletes needed an AI coach with fair limits for each person.",
-    solution:
-      "One central login that every part of the app trusts, heavy background work moved away from what athletes interact with, and a layer that manages each athlete's AI coaching allowance, chat history and the training data the coach sees.",
-    features: [
-      "One account and login across the whole platform",
-      "Drills, assessments and shot-tracking",
-      "Push and in-app notifications",
-      "A free AI coaching allowance per athlete and per sport",
-      "Chat history for the mobile app",
-      "Each part of the platform updated and released on its own",
-    ],
-    approach: [
-      "Identity sits in one service: ballogy-users issues the JWT and the other three services decode it with shared-secret middleware, removing a callback on every request.",
-      "API and background work never share a pod: Celery and django-q workers and beat schedulers run as separate Kubernetes deployments from the web API.",
-      "A production database connection-pool exhaustion incident on the training service was resolved by splitting API, worker and beat processes into separate deployments with tuned pool sizes, without adding hardware.",
-      "The platform doesn't generate AI responses itself. It owns identity, quota, history and context assembly, and bridges to a separate generative AI service over HTTP.",
-      "Coaching quota is scoped per profile and per sport rather than pooled across an account. That fixed a real bug where limits leaked across profiles.",
-      "Context sent to the AI agent is capped at the last ten days of reports, so grounding stays relevant without an unbounded payload.",
-    ],
-    stack: [
-      "Django",
-      "FastAPI",
-      "Celery",
-      "Redis",
-      "PostgreSQL",
-      "MongoDB",
-      "JWT",
-      "Kubernetes",
-      "AWS EKS",
-    ],
-    outcomes: [
-      { value: "4", label: "Parts of the platform, each updated and released on its own" },
-      { value: "0", label: "New servers needed to fix a production slowdown" },
-    ],
-    outcomeSummary:
-      "A platform where each part can be updated on its own, athletes sign in once for everything, and heavy background work no longer slows down the app people use.",
-    signal: { value: "1 login", label: "Across four connected parts of the app" },
-    systems: [
-      {
-        id: "microservices",
-        label: "Microservices",
-        title: "Four services, one identity.",
-        summary:
-          "Independently deployed services trust a single identity provider instead of re-authenticating on every call, with background work isolated into its own pods.",
-        steps: [
-          { title: "ballogy-users", detail: "Django: identity, auth & profiles" },
-          { title: "JWT middleware", detail: "Shared secret, no callback per request" },
-          { title: "training / tests", detail: "FastAPI: drills, assessments, shot-tracking" },
-          { title: "notification", detail: "Django: push and in-app notifications" },
-          { title: "Celery · Redis · django-q", detail: "Workers in separate pods from the API" },
-          { title: "AWS EKS", detail: "Bitbucket → ECR → kubectl, per service" },
-        ],
-        decisions: [
-          "One service issues identity; the rest verify tokens locally.",
-          "API, workers and schedulers run as separate Kubernetes deployments.",
-          "A pool-exhaustion incident was fixed by process separation and tuned pool sizes.",
-        ],
-      },
-      {
-        id: "ai-coaching-bridge",
-        label: "AI coaching bridge",
-        title: "Auth and context, not just a chat window.",
-        summary:
-          "The platform owns the identity, quota and context assembly around a separate generative AI service.",
-        steps: [
-          { title: "Athlete opens chat", detail: "From the daily training-report screen" },
-          { title: "Freemium gate", detail: "Per-profile, per-sport monthly quota" },
-          { title: "Context assembly", detail: "Last 10 days of reports + history" },
-          { title: "External AI agent", detail: "Generates the grounded response" },
-          { title: "Response bridge", detail: "Saved to MongoDB via a wrapper service" },
-          { title: "Chat history API", detail: "Session and history endpoints for mobile" },
-        ],
-        decisions: [
-          "Quota scoped per profile and sport, never pooled across an account.",
-          "Context capped at ten days of reports to keep grounding relevant.",
-          "The LLM call lives in a separate service the platform bridges to over HTTP.",
-        ],
-      },
-    ],
-    gallery: [],
-    sources: [PORTFOLIO],
   },
   {
     slug: "insightrag",
@@ -551,8 +459,8 @@ FE/src/
       result:
         "Every answer carries a confidence score, so the shaky ones can go to a person to check.",
     },
-    category: "AI & Automation",
-    categories: ["AI & Automation", "Backend Systems"],
+    category: "AI & Generative AI",
+    categories: ["AI & Generative AI", "Backend & Software Engineering"],
     attribution: {
       type: "independent",
       context:
@@ -619,6 +527,12 @@ FE/src/
 ├── services/rag_service.py  LangGraph RAG pipeline
 ├── services/memory_service.py  conversation memory
 └── utils/pdf_utils.py       PDF text extraction`,
+    securityLens: [
+      { area: "Uploaded documents", check: "Anyone can upload a PDF. We would check file validation and whether a document can carry hidden instructions to the assistant." },
+      { area: "Who can search what", check: "Answers come from uploaded documents. We would check that one person's documents cannot appear in another person's answers." },
+      { area: "Low-confidence answers", check: "The system already scores its own confidence. We would check what happens to low-scoring answers and what is logged about document content." },
+      { area: "Data sent to outside services", check: "Questions and passages go to a model provider. We would map exactly what leaves the system." },
+    ],
     gallery: [],
     sources: [
       PORTFOLIO,
@@ -635,8 +549,8 @@ FE/src/
         "Paste a video link and ask questions in your own words. Answers come from what was actually said in the video.",
       result: "Finding an answer drops from roughly 45 minutes of searching to about 30 seconds.",
     },
-    category: "AI & Automation",
-    categories: ["AI & Automation", "Web Applications"],
+    category: "AI & Generative AI",
+    categories: ["AI & Generative AI"],
     attribution: {
       type: "independent",
       context:
@@ -711,6 +625,12 @@ services/
 └── rag_service.py                  chunking, FAISS, LLM failover
 templates/index.html                web interface
 Dockerfile · render.yaml · railway.json · vercel.json`,
+    securityLens: [
+      { area: "Transcripts as untrusted text", check: "What a video's speaker says becomes input to the model. We would test whether spoken or captioned text can steer answers." },
+      { area: "User-supplied links", check: "The tool fetches content from links people paste. We would check that only real video links are accepted and nothing internal can be reached." },
+      { area: "Several AI providers", check: "The system switches provider if one fails. We would check that every provider is handled the same way for data and keys." },
+      { area: "Abuse and cost limits", check: "Public tools can be used heavily. We would check rate limits and cost controls." },
+    ],
     gallery: [],
     sources: [
       PORTFOLIO,
@@ -727,8 +647,8 @@ Dockerfile · render.yaml · railway.json · vercel.json`,
         "Upload a CV and a job description and get the questions most likely to come up in that interview.",
       result: "A targeted shortlist of questions, matched to the role and the candidate's seniority.",
     },
-    category: "AI & Automation",
-    categories: ["AI & Automation", "Web Applications"],
+    category: "AI & Generative AI",
+    categories: ["AI & Generative AI"],
     attribution: {
       type: "independent",
       context:
@@ -793,6 +713,12 @@ vector_store.py      stores and searches question embeddings
 question_matcher.py  matches CV + job description to questions
 questions/           intern · associate · experienced × MERN · Python
 templates/           web interface`,
+    securityLens: [
+      { area: "CVs are personal data", check: "A CV holds names, contact details and work history. We would check retention, access and what is sent to the model provider." },
+      { area: "PDF uploads", check: "We would check file type and size validation and how the PDF is parsed." },
+      { area: "CV text as untrusted input", check: "A CV could contain text written to steer the model. We would test for it." },
+      { area: "Logging", check: "We would check that logs do not keep full CV contents longer than needed." },
+    ],
     gallery: [],
     sources: [
       PORTFOLIO,

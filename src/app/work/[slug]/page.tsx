@@ -296,6 +296,40 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </div>
       </section>
 
+      {/* Security lens */}
+      {project.securityLens && (
+        <section aria-labelledby="security-lens" className="surface-light py-24 sm:py-32">
+          <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
+            <Reveal className="lg:col-span-4">
+              <SectionLabel>Security lens</SectionLabel>
+              <h2 id="security-lens" className="type-h2 text-balance">
+                How we would review its security.
+              </h2>
+              <p className="mt-6 text-pretty leading-relaxed text-mute-ink">
+                This shows how we approach security for this kind of system. It is not a record of a
+                completed assessment, and it makes no claim about the system&apos;s current security.
+              </p>
+              <div className="mt-8">
+                <ButtonLink href="/services/ai-security" variant="secondary">
+                  About our AI security reviews
+                </ButtonLink>
+              </div>
+            </Reveal>
+            <ul className="border-t border-charcoal/15 lg:col-span-7 lg:col-start-6">
+              {project.securityLens.map((item, i) => (
+                <Reveal as="li" key={item.area} delay={i * 50} className="grid gap-4 border-b border-charcoal/15 py-7 sm:grid-cols-[3rem_1fr]">
+                  <span className="font-mono text-sm text-mute-ink">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="font-display text-xl font-medium tracking-[-0.02em]">{item.area}</h3>
+                    <p className="mt-2 text-pretty leading-relaxed text-mute-ink">{item.check}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* System views (gallery) */}
       <section aria-labelledby="gallery" className="surface-dark bg-ink py-24 sm:py-32">
         <div className="container-site">

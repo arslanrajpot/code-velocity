@@ -11,27 +11,27 @@
  *   have the compliance specialist review this file before editing figures.
  */
 
-export type FrameworkCategory = "security" | "privacy" | "assurance" | "saudi";
+export type FrameworkCategory = "security" | "privacy" | "cloud" | "payments";
 
 export const FRAMEWORK_CATEGORIES: Record<
   FrameworkCategory,
   { title: string; summary: string }
 > = {
   security: {
-    title: "Information security & resilience",
-    summary: "Management-system standards for securing information, keeping the business running and securing the cloud.",
+    title: "Information security & governance",
+    summary: "How an organization manages security, controls and risk, and the assurance reports and regulations that ask for it.",
   },
   privacy: {
     title: "Privacy & data protection",
     summary: "Laws and standards on how personal and health data is collected, used, shared and protected.",
   },
-  assurance: {
-    title: "Assurance reports & payments",
-    summary: "Independent reports and standards that customers and card networks ask suppliers to show.",
+  cloud: {
+    title: "Cloud & business continuity",
+    summary: "Securing cloud services and keeping the business running through disruption.",
   },
-  saudi: {
-    title: "Saudi regulatory frameworks",
-    summary: "Requirements set by Saudi regulators for financial institutions, critical sectors and licensed lenders.",
+  payments: {
+    title: "Payment security & regulatory advisory",
+    summary: "Card-payment security requirements and licensing guidance for regulated lenders.",
   },
 };
 
@@ -113,7 +113,7 @@ export const frameworks: Framework[] = [
     slug: "iso-22301",
     name: "ISO 22301",
     fullName: "ISO 22301: Business Continuity Management Systems",
-    category: "security",
+    category: "cloud",
     kind: "Framework",
     issuer: "International Organization for Standardization (ISO)",
     summary:
@@ -202,7 +202,7 @@ export const frameworks: Framework[] = [
     slug: "iso-27017",
     name: "ISO 27017",
     fullName: "ISO/IEC 27017: Cloud Security Controls",
-    category: "security",
+    category: "cloud",
     kind: "Framework",
     issuer: "International Organization for Standardization (ISO) and IEC",
     summary:
@@ -286,7 +286,7 @@ export const frameworks: Framework[] = [
     slug: "soc-2",
     name: "SOC 2",
     fullName: "SOC 2: Trust Services Criteria Report",
-    category: "assurance",
+    category: "security",
     kind: "Assurance report",
     issuer: "American Institute of CPAs (AICPA)",
     summary:
@@ -332,7 +332,7 @@ export const frameworks: Framework[] = [
     slug: "soc-1",
     name: "SOC 1",
     fullName: "SOC 1: Controls Relevant to Financial Reporting",
-    category: "assurance",
+    category: "security",
     kind: "Assurance report",
     issuer: "American Institute of CPAs (AICPA)",
     summary:
@@ -374,7 +374,7 @@ export const frameworks: Framework[] = [
     slug: "pci-dss",
     name: "PCI DSS",
     fullName: "PCI DSS: Payment Card Industry Data Security Standard",
-    category: "assurance",
+    category: "payments",
     kind: "Standard",
     issuer: "PCI Security Standards Council",
     summary:
@@ -421,7 +421,7 @@ export const frameworks: Framework[] = [
     slug: "csa-star",
     name: "CSA STAR",
     fullName: "CSA STAR: Security, Trust, Assurance and Risk Registry",
-    category: "assurance",
+    category: "cloud",
     kind: "Program",
     issuer: "Cloud Security Alliance (CSA)",
     summary:
@@ -602,7 +602,7 @@ export const frameworks: Framework[] = [
     slug: "sama-csf",
     name: "SAMA CSF",
     fullName: "SAMA Cyber Security Framework",
-    category: "saudi",
+    category: "security",
     kind: "Regulatory framework",
     issuer: "Saudi Central Bank (SAMA)",
     summary:
@@ -647,7 +647,7 @@ export const frameworks: Framework[] = [
     slug: "nca-ecc",
     name: "NCA ECC",
     fullName: "NCA Essential Cybersecurity Controls (ECC)",
-    category: "saudi",
+    category: "security",
     kind: "Regulatory framework",
     issuer: "Saudi National Cybersecurity Authority (NCA)",
     summary:
@@ -693,7 +693,7 @@ export const frameworks: Framework[] = [
     slug: "sama-microfinance-licensing",
     name: "SAMA Microfinance Licensing",
     fullName: "SAMA Microfinance Licensing: Regulatory Advisory",
-    category: "saudi",
+    category: "payments",
     kind: "Regulatory advisory",
     issuer: "Saudi Central Bank (SAMA)",
     summary:
@@ -743,4 +743,4 @@ export function frameworksInCategory(category: FrameworkCategory) {
   return frameworks.filter((framework) => framework.category === category);
 }
 
-export const FRAMEWORK_CATEGORY_ORDER: FrameworkCategory[] = ["security", "privacy", "assurance", "saudi"];
+export const FRAMEWORK_CATEGORY_ORDER: FrameworkCategory[] = ["security", "privacy", "cloud", "payments"];

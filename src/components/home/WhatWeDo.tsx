@@ -34,14 +34,16 @@ export function WhatWeDo() {
                 <span className="font-mono text-sm text-lime">{division.index}</span>
                 <h3 className="type-h3 mt-6">{division.title}</h3>
                 <p className="mt-3 text-pretty leading-relaxed text-paper/65">{division.tagline}</p>
-                <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-[0.9375rem] text-paper/75">
-                  {division.offerings.slice(0, 4).map((offering) => (
-                    <li key={offering.title} className="flex gap-3">
-                      <span aria-hidden="true" className="mt-2.5 size-1 shrink-0 bg-lime" />
-                      {offering.title}
-                    </li>
-                  ))}
-                </ul>
+                <dl className="mt-6 space-y-4 border-t border-white/10 pt-5 text-[0.9375rem] leading-relaxed">
+                  <div>
+                    <dt className="eyebrow mb-1 text-mute">The problem</dt>
+                    <dd className="text-pretty text-paper/75">{division.solves}</dd>
+                  </div>
+                  <div>
+                    <dt className="eyebrow mb-1 text-lime">What we deliver</dt>
+                    <dd className="text-pretty text-paper/90">{division.delivers}</dd>
+                  </div>
+                </dl>
                 <span className="mt-auto inline-flex items-center gap-2 pt-7 font-medium text-paper">
                   <span className="link-underline pb-0.5">Explore {division.shortTitle}</span>
                   <ArrowRight

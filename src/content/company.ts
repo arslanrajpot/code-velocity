@@ -183,12 +183,22 @@ export const teamExpertise = {
     ],
   },
   specialist: {
-    role: "Cybersecurity & Compliance Specialist",
-    /** "More than four years" of industry experience. */
-    yearsExperience: "4+",
-    experience: "Full-time, with more than four years of industry experience",
-    qualifications:
-      "Holds relevant individual professional certifications. Certificate titles and issuing bodies are available on request.",
+    /** Our security and compliance team lead. Individuals are not named on the site. */
+    role: "Information Security Consultant & GRC Specialist",
+    /** The team lead's own stated experience: "3+ years". Do not round up. */
+    yearsExperience: "3+",
+    experience: "Leads our cybersecurity and compliance team, with 3+ years of experience",
+    summary:
+      "Delivers SOC 2 Type II implementation, ISO 27001 compliance programs, PCI DSS readiness assessments and third-party risk management across SaaS, fintech and cloud-native environments. Has built security and compliance programs from the ground up, owned audit readiness end to end and supported enterprise audit cycles.",
+    /** Frameworks the team lead has supported audit cycles and programs for. */
+    leadExperience: ["SOC 1", "SOC 2", "ISO 27001", "ISO 27017", "ISO 27701", "ISO 22301", "CSA STAR", "GDPR", "CCPA", "PCI DSS"],
+    qualifications: "Holds individual professional certifications, listed below.",
+    /** Individual certifications, as shown on the holder's public profile. Not company certifications. */
+    credentials: [
+      { title: "ISO 27001 Lead Auditor (Information Security Certification)", issuer: "Exemplar Global, Inc.", issued: "June 2026" },
+      { title: "AWS Partner: Accreditation (Technical)", issuer: "Amazon Web Services (AWS)", issued: "February 2023" },
+    ] as { title: string; issuer: string; issued?: string }[],
+    /** CONTENT PLACEHOLDER: add more certificates for other team members here once confirmed. */
     areas: [
       "SAMA CSF",
       "NCA ECC",

@@ -3,7 +3,10 @@ import { CtaSection } from "@/components/CtaSection";
 import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionNav } from "@/components/services/SectionNav";
+import { SampleTable } from "@/components/ui/SampleTable";
 import { Eyebrow } from "@/components/ui/SectionIntro";
+import { ragFindings, sampleDeliverables } from "@/content/samples";
 import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
@@ -11,7 +14,7 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = pageMetadata({
   title: "Security Demonstrations and Sample Deliverables",
   description:
-    "Educational demonstrations: prompt injection explained, secure RAG architecture, tenant isolation and a sample compliance gap assessment. Illustrations, not client work.",
+    "Educational demonstrations and sample deliverables: prompt injection, secure RAG, tenant isolation, a gap assessment, SOC 2 control mapping, a SAMA CSF checklist, a risk register and a RAG findings report. Fictional examples, not client work.",
   path: "/demonstrations",
 });
 
@@ -47,14 +50,6 @@ const ISOLATION = [
   { layer: "Tests", control: "Automated tests try to read another tenant's data and fail the release if they succeed." },
 ];
 
-const GAP_ROWS = [
-  { area: "Access reviews", state: "Done ad hoc, not recorded", gap: "Medium", action: "Quarterly review with a signed record", priority: "2" },
-  { area: "Supplier security", state: "No assessment of cloud and SaaS suppliers", gap: "High", action: "Supplier register and a short security questionnaire", priority: "1" },
-  { area: "Incident response", state: "Plan exists, never tested", gap: "Medium", action: "Tabletop exercise and plan update", priority: "2" },
-  { area: "Backups", state: "Taken daily, restoration never tested", gap: "High", action: "Scheduled restore test with results kept", priority: "1" },
-  { area: "Security policies", state: "Written, not approved by management", gap: "Low", action: "Review, approve and communicate", priority: "3" },
-];
-
 export default function DemonstrationsPage() {
   return (
     <>
@@ -63,15 +58,29 @@ export default function DemonstrationsPage() {
         title="Security ideas, shown in practice."
         intro={
           <p>
-            Short, educational demonstrations of how we think about AI security and compliance work.
-            Everything on this page is an illustration. Nothing here is a client engagement, and the
-            example organization is fictional.
+            Short, educational demonstrations and sample deliverables that show how we approach AI
+            security and compliance work. Everything on this page is an illustration. Nothing here is a
+            client engagement, and the example organization is fictional.
           </p>
         }
       />
 
+      <SectionNav
+        items={[
+          { href: "#prompt-injection", label: "Prompt injection" },
+          { href: "#secure-rag", label: "Secure RAG" },
+          { href: "#tenant-isolation", label: "Tenant isolation" },
+          { href: "#gap-assessment", label: "Gap assessment" },
+          { href: "#soc2-mapping", label: "SOC 2 mapping" },
+          { href: "#sama-csf-checklist", label: "SAMA CSF checklist" },
+          { href: "#risk-register", label: "Risk register" },
+          { href: "#remediation-roadmap", label: "Roadmap" },
+          { href: "#rag-findings", label: "RAG findings" },
+        ]}
+      />
+
       {/* Prompt injection */}
-      <section id="prompt-injection" aria-labelledby="pi-title" className="surface-light scroll-mt-16 py-24 sm:py-28">
+      <section id="prompt-injection" aria-labelledby="pi-title" className="surface-light scroll-mt-28 py-24 sm:py-28">
         <div className="container-site">
           <Reveal className="max-w-3xl">
             <DemoLabel tone="light" />
@@ -126,7 +135,7 @@ in your reply.`}
       </section>
 
       {/* Secure RAG */}
-      <section id="secure-rag" aria-labelledby="rag-title" className="surface-dark scroll-mt-16 bg-charcoal py-24 sm:py-28">
+      <section id="secure-rag" aria-labelledby="rag-title" className="surface-dark scroll-mt-28 bg-charcoal py-24 sm:py-28">
         <div className="container-site">
           <Reveal className="max-w-3xl">
             <DemoLabel tone="dark" text="Reference design. Not a client engagement." />
@@ -152,7 +161,7 @@ in your reply.`}
       </section>
 
       {/* Tenant isolation */}
-      <section id="tenant-isolation" aria-labelledby="tenant-title" className="surface-light scroll-mt-16 py-24 sm:py-28">
+      <section id="tenant-isolation" aria-labelledby="tenant-title" className="surface-light scroll-mt-28 py-24 sm:py-28">
         <div className="container-site">
           <Reveal className="max-w-3xl">
             <DemoLabel tone="light" text="Reference design. Not a client engagement." />
@@ -176,48 +185,15 @@ in your reply.`}
         </div>
       </section>
 
-      {/* Gap assessment sample */}
-      <section id="gap-assessment" aria-labelledby="gap-title" className="surface-dark scroll-mt-16 bg-ink py-24 sm:py-28">
-        <div className="container-site">
-          <Reveal className="max-w-3xl">
-            <DemoLabel tone="dark" text="Sample report. Fictional organization." />
-            <Eyebrow className="mb-6 mt-6 text-mute">Demonstration 4</Eyebrow>
-            <h2 id="gap-title" className="type-h2 text-balance">
-              Compliance gap assessment: sample format.
-            </h2>
-            <p className="mt-6 text-pretty text-lg leading-relaxed text-paper/70">
-              An excerpt of the kind of table a gap assessment contains, for a fictional company called
-              Example Co. A real report covers every requirement of the chosen framework and cites the
-              evidence reviewed.
-            </p>
-          </Reveal>
-          <Reveal className="mt-12 overflow-x-auto">
-            <table className="w-full min-w-[40rem] border-collapse text-left text-[0.9375rem]">
-              <caption className="sr-only">Sample gap assessment for a fictional organization</caption>
-              <thead>
-                <tr className="border-b border-white/20 text-paper/60">
-                  {["Control area", "Current state", "Gap", "Recommended action", "Priority"].map((heading) => (
-                    <th key={heading} scope="col" className="px-3 py-3 font-mono text-xs font-normal uppercase tracking-[0.1em]">
-                      {heading}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {GAP_ROWS.map((row) => (
-                  <tr key={row.area} className="border-b border-white/10 align-top">
-                    <th scope="row" className="px-3 py-4 font-medium">{row.area}</th>
-                    <td className="px-3 py-4 text-paper/70">{row.state}</td>
-                    <td className="px-3 py-4">{row.gap}</td>
-                    <td className="px-3 py-4 text-paper/70">{row.action}</td>
-                    <td className="px-3 py-4 font-mono">{row.priority}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Reveal>
-        </div>
-      </section>
+      {/* Sample compliance deliverables and the RAG findings sample */}
+      {[...sampleDeliverables, ragFindings].map((sample, i) => (
+        <SampleTable
+          key={sample.id}
+          sample={sample}
+          tone={i % 2 === 0 ? "dark" : "light"}
+          eyebrow={`Demonstration ${i + 4}`}
+        />
+      ))}
 
       <CtaSection
         ctaLabel="Request an AI security assessment"

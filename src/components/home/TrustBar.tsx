@@ -12,7 +12,7 @@ export function TrustBar() {
   const stats = [
     { value: String(divisions.length), label: "Service divisions under one team" },
     { value: String(frameworks.length), label: "Frameworks and regulations we support" },
-    { value: teamExpertise.specialist.yearsExperience, label: "Years of cybersecurity and compliance experience (our specialist)" },
+    { value: teamExpertise.specialist.yearsExperience, label: "Years of cybersecurity and compliance experience (our security team lead)" },
     { value: String(liveCount), label: "Live engineering demos you can open today" },
   ];
 

@@ -28,9 +28,9 @@ export default function AboutPage() {
         title="A technology consultancy built on two kinds of expertise."
         intro={
           <p>
-            Code Velocity is new. The people behind it each bring around four years or more of
-            professional experience: one in AI and software engineering, the other in cybersecurity and
-            compliance.
+            Code Velocity is new. The people behind it bring professional experience in two areas:
+            AI and software engineering, led by our founder, and cybersecurity and compliance, led by
+            our security team lead.
           </p>
         }
       />
