@@ -183,7 +183,7 @@ export const teamExpertise = {
     ],
   },
   specialist: {
-    /** Our security and compliance team lead. Individuals are not named on the site. */
+    /** Our security and compliance team lead. */
     role: "Information Security Consultant & GRC Specialist",
     /** The team lead's own stated experience: "3+ years". Do not round up. */
     yearsExperience: "3+",
@@ -198,6 +198,8 @@ export const teamExpertise = {
       { title: "ISO 27001 Lead Auditor (Information Security Certification)", issuer: "Exemplar Global, Inc.", issued: "June 2026" },
       { title: "AWS Partner: Accreditation (Technical)", issuer: "Amazon Web Services (AWS)", issued: "February 2023" },
     ] as { title: string; issuer: string; issued?: string }[],
+    /** Name and photo supplied by the owner. CONTENT PLACEHOLDER: add a short biography when ready (leave empty to hide). */
+    profile: { name: "Zakariya Shahid", photo: "/team/zakariya-shahid-square.webp", biography: "" },
     /** CONTENT PLACEHOLDER: add more certificates for other team members here once confirmed. */
     areas: [
       "SAMA CSF",
