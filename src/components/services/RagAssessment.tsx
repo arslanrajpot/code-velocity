@@ -70,9 +70,8 @@ export function RagAssessment({ tone }: { tone: "light" | "dark" }) {
               ))}
             </ul>
             <p className={cn("mt-6 text-pretty text-sm leading-relaxed", muted)}>
-              This is a security review of how your system is designed and configured. It is not an
-              independent penetration test or red-team exercise. If you need one, we will say so and help
-              you find a specialist firm.
+              This is a security review of how your system is designed and configured. If you also want an
+              independent penetration test, we can help you brief a specialist firm.
             </p>
           </div>
         </div>
@@ -119,8 +118,7 @@ export function SamplesTeaser({ tone, items }: { tone: "light" | "dark"; items: 
             See what a deliverable looks like.
           </h2>
           <p className={cn("mt-6 text-pretty text-lg leading-relaxed", light ? "text-mute-ink" : "text-paper/70")}>
-            These are illustrative formats using a fictional company. They are not client work, and no
-            real engagement is shown.
+            These are illustrative formats using a fictional company.
           </p>
         </Reveal>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

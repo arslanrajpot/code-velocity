@@ -28,8 +28,7 @@ export default function IndustriesPage() {
         title="Where our expertise is focused."
         intro={
           <p>
-            These are the sectors we focus on and what organizations in each typically need. This is a
-            statement of focus, not a client list.
+            These are the sectors we focus on and what organizations in each typically need.
           </p>
         }
       />

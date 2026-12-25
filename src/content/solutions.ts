@@ -107,7 +107,7 @@ export const solutions: Solution[] = [
     examples: ["Online patient intake", "Appointment scheduling", "Clinic operations dashboards", "Staff assistants over approved documents"],
     benefit: "Less admin for clinical staff, and patient information in one secure place.",
     noProofNote:
-      "We haven't published a healthcare case study yet, and we don't hold healthcare certifications such as HIPAA. We work alongside your compliance advisor.",
+      "We work alongside your compliance advisor.",
     service: "healthcare",
     visual: "health",
   },

@@ -306,8 +306,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 How we would review its security.
               </h2>
               <p className="mt-6 text-pretty leading-relaxed text-mute-ink">
-                This shows how we approach security for this kind of system. It is not a record of a
-                completed assessment, and it makes no claim about the system&apos;s current security.
+                This shows how we would approach a security review of this kind of system.
               </p>
               <div className="mt-8">
                 <ButtonLink href="/services/ai-security" variant="secondary">

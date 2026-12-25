@@ -68,8 +68,7 @@ export function ClientCommitments({
         })}
       </ul>
       <p className={cn("mt-4 text-sm", light ? "text-mute-ink" : "text-paper/55")}>
-        The exact terms for your project are set out in our agreement with you. Code Velocity is a
-        consultancy, not a certification or audit body.
+        The exact terms for your project are set out in our agreement with you.
       </p>
     </div>
   );

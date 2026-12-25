@@ -11,14 +11,14 @@ const faqs = [
       "We are an AI security, cybersecurity and technology consultancy with four divisions: cybersecurity and compliance readiness, AI security and governance, AI solutions and automation, and custom software development. Our security and compliance specialist and our software and AI engineer work together, so recommendations turn into working changes.",
   },
   {
-    question: "Is Code Velocity ISO 27001 or SOC 2 certified?",
+    question: "Who performs the ISO 27001 or SOC 2 audit?",
     answer:
-      "No, and we don't claim to be. Code Velocity is a consultancy, not a certification body, an accredited auditor or a CPA firm. Our specialist holds individual professional certifications, which describe that person's knowledge and are different from an organizational certification. We help you prepare, and an independent body performs the formal audit.",
+      "An independent body: an accredited certification body for ISO 27001 and a licensed CPA firm for SOC 2. We prepare you for it. Our team lead holds an ISO 27001 Lead Auditor certification, so we know what auditors look for.",
   },
   {
-    question: "Can you get us certified or issue a SOC 2 report?",
+    question: "How do you help us get certified or ready for a SOC 2 report?",
     answer:
-      "We can't issue certificates, attestations or audit opinions. ISO certificates come from accredited certification bodies, and SOC 1 and SOC 2 reports come from licensed CPA firms. What we do is gap assessments, risk assessments, control mapping, policies and documentation, implementation support and audit preparation, so the audit goes smoothly.",
+      "We run the gap assessment and risk assessment, map your controls, write the policies and documentation, support implementation and prepare you for the audit. You then engage the independent auditor, and the audit goes more smoothly because everything they ask for is ready.",
   },
   {
     question: "Which frameworks and regulations do you support?",
@@ -28,12 +28,12 @@ const faqs = [
   {
     question: "What does an AI security assessment involve?",
     answer:
-      "We map how your AI application handles data, who can reach what, and where untrusted text enters. We then review it against the OWASP Top 10 for LLM Applications and give you a written, ranked list of risks with fixes. It is assessment and remediation guidance by engineers who build these systems. We don't offer independent red teaming or advanced penetration testing.",
+      "We map how your AI application handles data, who can reach what, and where untrusted text enters. We then review it against the OWASP Top 10 for LLM Applications and give you a written, ranked list of risks with fixes. It is assessment and remediation guidance by engineers who build these systems. If you also want an independent penetration test, we can help you brief a specialist firm.",
   },
   {
-    question: "Do you build healthcare software? Are you HIPAA certified?",
+    question: "Do you build healthcare software and support HIPAA readiness?",
     answer:
-      "We build software for clinics and health businesses and support HIPAA readiness, for example risk analysis, policies and secure design. There is no official HIPAA certification, so nobody can honestly claim one. We work alongside your compliance advisor and don't give legal advice.",
+      "Yes. We build software for clinics and health businesses and support HIPAA readiness, for example risk analysis, policies and secure design. There is no official HIPAA certification, so readiness means showing documented controls. We work alongside your compliance advisor.",
   },
   {
     question: "Do you work with organizations outside Pakistan?",

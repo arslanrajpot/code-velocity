@@ -42,8 +42,8 @@ export function FrameworksOverview({
           </Reveal>
           <Reveal delay={80} className="lg:col-span-5">
             <p className={cn("text-pretty text-lg leading-relaxed", light ? "text-mute-ink" : "text-paper/70")}>
-              We support readiness and implementation. The audit, attestation or certificate comes from
-              an independent body, and Code Velocity does not hold or issue any of them.
+              We support readiness and implementation, and work alongside the independent auditors and
+              regulators who make the formal decision.
             </p>
           </Reveal>
         </div>

@@ -175,9 +175,9 @@ export const services: Service[] = [
     useCases: ["Patient intake and appointment tools", "Dashboards for clinic operations", "AI assistants for staff, limited to approved documents"],
     expect: [
       "Access controls and activity logs planned from the start.",
-      "We work alongside your compliance advisor. There is no official HIPAA certification, and Code Velocity does not claim one. Our compliance division can support HIPAA readiness.",
+      "We work alongside your compliance advisor, and our compliance division can support HIPAA readiness.",
     ],
-    note: "We haven't published a healthcare case study yet. Ask about relevant experience on a call.",
+    note: "Ask us about relevant experience on a call.",
     stack: ["Django", "FastAPI", "PostgreSQL", "React", "RBAC"],
     relatedProjects: [],
   },

@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 /** Who delivers cybersecurity and compliance work. Individual credentials, never company ones. */
 export function WhoDelivers({ tone }: { tone: "light" | "dark" }) {
   const light = tone === "light";
-  const { specialist, credentialsNote } = teamExpertise;
+  const { specialist } = teamExpertise;
   const muted = light ? "text-mute-ink" : "text-paper/70";
   return (
     <section
@@ -105,14 +105,6 @@ export function WhoDelivers({ tone }: { tone: "light" | "dark" }) {
             </>
           )}
 
-          <p
-            className={cn(
-              "mt-8 border-t pt-5 text-sm leading-relaxed",
-              light ? "border-charcoal/10 text-mute-ink" : "border-white/10 text-paper/55",
-            )}
-          >
-            {credentialsNote}
-          </p>
         </Reveal>
       </div>
     </section>

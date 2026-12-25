@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
  */
 export function TeamExpertise({ tone = "light" }: { tone?: "light" | "dark" }) {
   const light = tone === "light";
-  const { founder, specialist, credentialsNote } = teamExpertise;
+  const { founder, specialist } = teamExpertise;
   const card = cn(
     "flex flex-col rounded-2xl border p-7 sm:p-9",
     light ? "border-charcoal/10 bg-white/80" : "border-white/10 bg-charcoal",
@@ -94,9 +94,6 @@ export function TeamExpertise({ tone = "light" }: { tone?: "light" | "dark" }) {
                 </li>
               ))}
             </ul>
-            <p className={cn("mt-auto border-t pt-5 text-sm leading-relaxed", light ? "border-charcoal/10 text-mute-ink" : "border-white/10 text-paper/55", "mt-7")}>
-              {credentialsNote}
-            </p>
           </Reveal>
         </div>
       </div>
