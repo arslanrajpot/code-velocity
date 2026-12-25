@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, FileCheck2, ShieldAlert } from "lucide-react";
+import { ArrowRight, FileCheck2 } from "lucide-react";
 import { CtaSection } from "@/components/CtaSection";
 import { PageHero } from "@/components/PageHero";
 import { AiSecurityRisks } from "@/components/home/AiSecurityRisks";
@@ -126,7 +126,6 @@ function OfferingsSection({ division, tone }: { division: Division; tone: Tone }
 
 function DeliverablesSection({ division, tone }: { division: Division; tone: Tone }) {
   const light = tone === "light";
-  const muted = light ? "text-mute-ink" : "text-paper/65";
   return (
     <section
       id="deliverables"
@@ -159,15 +158,6 @@ function DeliverablesSection({ division, tone }: { division: Division; tone: Ton
             </Reveal>
           ))}
         </ul>
-        <Reveal delay={80} className="mt-10 max-w-3xl">
-          <div className={cn("rounded-2xl border p-6", light ? "border-charcoal/15 bg-white/60" : "border-white/10 bg-ink/60")}>
-            <p className="flex items-center gap-2.5 font-medium">
-              <ShieldAlert aria-hidden="true" className="size-4 text-lime-deep" />
-              {division.boundary.title}
-            </p>
-            <p className={cn("mt-2 text-pretty text-sm leading-relaxed", muted)}>{division.boundary.body}</p>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
@@ -209,10 +199,6 @@ function ReferencesSection({ division, tone }: { division: Division; tone: Tone 
             </Reveal>
           ))}
         </ul>
-        <p className={cn("mt-8 max-w-2xl text-sm leading-relaxed", light ? "text-mute-ink" : "text-paper/55")}>
-          Referencing these resources does not mean they endorse Code Velocity or that our work is
-          certified against them.
-        </p>
       </div>
     </section>
   );
@@ -264,8 +250,7 @@ function WorkSection({ division, tone }: { division: Division; tone: Tone }) {
             See how we build.
           </h2>
           <p className={cn("mt-6 text-pretty text-lg leading-relaxed", light ? "text-mute-ink" : "text-paper/70")}>
-            Every project is labelled with where it came from. Demonstrations and sample deliverables are
-            educational, and are never presented as client engagements.
+            Every project is labelled with where it came from.
           </p>
         </Reveal>
 

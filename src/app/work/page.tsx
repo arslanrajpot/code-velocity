@@ -51,7 +51,7 @@ export default function WorkPage() {
             <Link href="/demonstrations" className="link-underline text-paper">
               demonstrations and sample deliverables
             </Link>
-            , which are labelled as illustrations, not client work.
+            , which use a fictional company.
           </p>
         }
       >
@@ -82,8 +82,7 @@ export default function WorkPage() {
               Security and compliance demonstrations.
             </h2>
             <p className="mt-6 text-pretty text-lg leading-relaxed text-mute-ink">
-              We are a new consultancy, so we show our thinking through labelled illustrations. They use
-              a fictional company and are not client work.
+              We are a new consultancy, so we show our thinking through labelled illustrations. They use a fictional company.
             </p>
           </Reveal>
           <div className="mt-12 grid gap-5 md:grid-cols-2">

@@ -138,7 +138,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col gap-3 py-6 text-sm text-paper/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <CopyrightYear /> {site.name}. All rights reserved. Code Velocity is a consultancy, not a certification body or audit firm.
+            © <CopyrightYear /> {site.name}. All rights reserved.
           </p>
           <Link href="/privacy" className={linkClass}>
             Privacy Policy

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionIntro";
 import { founderBackground, teamExpertise } from "@/content/company";
@@ -12,7 +11,7 @@ import { cn } from "@/lib/cn";
  */
 export function TeamExpertise({ tone = "light" }: { tone?: "light" | "dark" }) {
   const light = tone === "light";
-  const { founder, specialist, credentialsNote } = teamExpertise;
+  const { founder, specialist } = teamExpertise;
   const card = cn(
     "flex flex-col rounded-2xl border p-7 sm:p-9",
     light ? "border-charcoal/10 bg-white/80" : "border-white/10 bg-charcoal",
@@ -70,18 +69,16 @@ export function TeamExpertise({ tone = "light" }: { tone?: "light" | "dark" }) {
 
           <Reveal delay={80} className={card}>
             <div className="flex items-center gap-5">
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "grid size-20 shrink-0 place-items-center rounded-full border",
-                  light ? "border-charcoal/10 bg-charcoal text-lime" : "border-white/10 bg-ink text-lime",
-                )}
-              >
-                <ShieldCheck className="size-9" strokeWidth={1.5} />
-              </span>
+              <Image
+                src={specialist.profile.photo}
+                alt={`${specialist.profile.name}, ${specialist.role} at Code Velocity`}
+                width={160}
+                height={160}
+                className="size-20 shrink-0 rounded-full border border-white/10 object-cover object-top"
+              />
               <div>
                 <p className="eyebrow text-lime-deep">{specialist.role}</p>
-                <p className="mt-1 font-display text-2xl tracking-[-0.02em]">Security &amp; compliance team lead</p>
+                <p className="mt-1 font-display text-2xl tracking-[-0.02em]">{specialist.profile.name}</p>
               </div>
             </div>
             <p className={cn("mt-6 text-pretty leading-relaxed", muted)}>
@@ -97,9 +94,6 @@ export function TeamExpertise({ tone = "light" }: { tone?: "light" | "dark" }) {
                 </li>
               ))}
             </ul>
-            <p className={cn("mt-auto border-t pt-5 text-sm leading-relaxed", light ? "border-charcoal/10 text-mute-ink" : "border-white/10 text-paper/55", "mt-7")}>
-              {credentialsNote}
-            </p>
           </Reveal>
         </div>
       </div>

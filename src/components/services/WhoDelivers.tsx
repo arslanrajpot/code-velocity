@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionIntro";
 import { teamExpertise } from "@/content/company";
@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 /** Who delivers cybersecurity and compliance work. Individual credentials, never company ones. */
 export function WhoDelivers({ tone }: { tone: "light" | "dark" }) {
   const light = tone === "light";
-  const { specialist, credentialsNote } = teamExpertise;
+  const { specialist } = teamExpertise;
   const muted = light ? "text-mute-ink" : "text-paper/70";
   return (
     <section
@@ -23,7 +23,7 @@ export function WhoDelivers({ tone }: { tone: "light" | "dark" }) {
           </h2>
           <p className={cn("mt-6 text-pretty text-lg leading-relaxed", muted)}>
             Code Velocity has its own cybersecurity and compliance team. It is led by an Information
-            Security Consultant and GRC Specialist who leads the assessments and readiness work on this
+            Security Consultant and GRC Specialist, {specialist.profile.name}, who leads the assessments and readiness work on this
             page and works alongside the engineers who build your systems.
           </p>
           <p className={cn("mt-4 text-pretty leading-relaxed", muted)}>
@@ -39,17 +39,16 @@ export function WhoDelivers({ tone }: { tone: "light" | "dark" }) {
           )}
         >
           <div className="flex items-center gap-5">
-            <span
-              aria-hidden="true"
-              className={cn(
-                "grid size-16 shrink-0 place-items-center rounded-full border",
-                light ? "border-charcoal/10 bg-charcoal text-lime" : "border-white/10 bg-charcoal text-lime",
-              )}
-            >
-              <ShieldCheck className="size-8" strokeWidth={1.5} />
-            </span>
+            <Image
+              src={specialist.profile.photo}
+              alt={`${specialist.profile.name}, ${specialist.role} at Code Velocity`}
+              width={160}
+              height={160}
+              className="size-20 shrink-0 rounded-full border border-white/10 object-cover object-top"
+            />
             <div>
               <p className="eyebrow text-lime-deep">{specialist.role}</p>
+              <p className="mt-1 font-display text-2xl tracking-[-0.02em]">{specialist.profile.name}</p>
               <p className="mt-1 text-sm text-mute-ink">
                 <span className={light ? "text-mute-ink" : "text-paper/60"}>{specialist.experience}</span>
               </p>
@@ -106,14 +105,6 @@ export function WhoDelivers({ tone }: { tone: "light" | "dark" }) {
             </>
           )}
 
-          <p
-            className={cn(
-              "mt-8 border-t pt-5 text-sm leading-relaxed",
-              light ? "border-charcoal/10 text-mute-ink" : "border-white/10 text-paper/55",
-            )}
-          >
-            {credentialsNote}
-          </p>
         </Reveal>
       </div>
     </section>

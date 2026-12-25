@@ -103,7 +103,7 @@ export const frameworks: Framework[] = [
       "Implementation roadmap and audit readiness summary",
     ],
     formalStep:
-      "Certification is awarded to your organization by an accredited certification body after a two-stage audit, with surveillance audits in later years. Code Velocity is not a certification body and cannot certify you. We help you prepare.",
+      "Certification is awarded to your organization by an accredited certification body after a two-stage audit, with surveillance audits in later years. We prepare you for each stage.",
     related: ["iso-27701", "iso-27017", "iso-22301", "soc-2"],
     metaTitle: "ISO 27001 Consulting and Readiness Support",
     metaDescription:
@@ -149,7 +149,7 @@ export const frameworks: Framework[] = [
       "Improvement roadmap",
     ],
     formalStep:
-      "Certification to ISO 22301 is carried out by an accredited certification body. We prepare your documentation, plans and testing, but we do not certify.",
+      "Certification to ISO 22301 is carried out by an accredited certification body. We prepare your documentation, plans and testing.",
     related: ["iso-27001", "sama-csf", "nca-ecc"],
     metaTitle: "ISO 22301 Business Continuity Consulting",
     metaDescription:
@@ -192,7 +192,7 @@ export const frameworks: Framework[] = [
       "Mapping to applicable privacy laws",
     ],
     formalStep:
-      "Certification is awarded by an accredited certification body. We help you prepare and do not issue certificates. Legal advice on whether you meet a specific law should come from qualified counsel.",
+      "Certification is awarded by an accredited certification body, and we prepare you for it. For legal questions about a specific law, qualified counsel should confirm the answer.",
     related: ["iso-27001", "gdpr", "pdpl", "iso-27018"],
     metaTitle: "ISO 27701 Privacy Information Management Consulting",
     metaDescription:
@@ -235,7 +235,7 @@ export const frameworks: Framework[] = [
       "Control implementation notes for your engineers",
     ],
     formalStep:
-      "ISO 27017 controls are normally assessed as part of an ISO 27001 certification audit by an accredited certification body. We prepare the work and do not certify.",
+      "ISO 27017 controls are normally assessed as part of an ISO 27001 certification audit by an accredited certification body. We prepare the work.",
     related: ["iso-27001", "iso-27018", "csa-star", "soc-2"],
     metaTitle: "ISO 27017 Cloud Security Controls Support",
     metaDescription:
@@ -276,7 +276,7 @@ export const frameworks: Framework[] = [
       "Evidence checklist",
     ],
     formalStep:
-      "ISO 27018 is typically assessed with an ISO 27001 audit by an accredited certification body. We prepare, we do not certify.",
+      "ISO 27018 is typically assessed with an ISO 27001 audit by an accredited certification body. We prepare you for it.",
     related: ["iso-27017", "iso-27701", "gdpr", "pdpl"],
     metaTitle: "ISO 27018 Cloud Privacy Controls Support",
     metaDescription:
@@ -322,7 +322,7 @@ export const frameworks: Framework[] = [
       "Remediation roadmap before the audit window opens",
     ],
     formalStep:
-      "Only a licensed CPA firm can issue a SOC 2 report. Code Velocity is not a CPA firm and cannot issue SOC 2 reports, attestations or opinions. We prepare you and work alongside the auditor you choose.",
+      "SOC 2 reports are issued by a licensed CPA firm. We prepare you and work alongside the auditor you choose.",
     related: ["iso-27001", "soc-1", "csa-star", "iso-27017"],
     metaTitle: "SOC 2 Readiness and Implementation Support",
     metaDescription:
@@ -364,7 +364,7 @@ export const frameworks: Framework[] = [
       "Readiness gap assessment and roadmap",
     ],
     formalStep:
-      "SOC 1 reports are issued only by licensed CPA firms. Code Velocity does not issue SOC reports or opinions. We help you get ready.",
+      "SOC 1 reports are issued by licensed CPA firms. We help you get ready.",
     related: ["soc-2", "iso-27001", "pci-dss"],
     metaTitle: "SOC 1 Readiness Support for Service Organizations",
     metaDescription:
@@ -411,7 +411,7 @@ export const frameworks: Framework[] = [
       "Evidence checklist for your validation route",
     ],
     formalStep:
-      "Validation is done by you through a self-assessment questionnaire, or by a Qualified Security Assessor for larger scopes. Code Velocity is not a QSA and does not issue a Report on Compliance or Attestation of Compliance. We help you prepare.",
+      "Validation is done by you through a self-assessment questionnaire, or by a Qualified Security Assessor for larger scopes. We help you prepare.",
     related: ["iso-27001", "soc-1", "soc-2"],
     metaTitle: "PCI DSS Readiness and Scope Reduction Support",
     metaDescription:
@@ -450,7 +450,7 @@ export const frameworks: Framework[] = [
       "Gap list and roadmap",
     ],
     formalStep:
-      "Level 2 assessments are performed by qualified third-party auditors, not by Code Velocity. Level 1 is a self-assessment published by you. We help you prepare accurate answers.",
+      "Level 2 assessments are performed by qualified third-party auditors. Level 1 is a self-assessment published by you. We help you prepare accurate answers.",
     related: ["iso-27017", "iso-27001", "soc-2"],
     metaTitle: "CSA STAR and Cloud Controls Matrix Support",
     metaDescription:
@@ -497,7 +497,7 @@ export const frameworks: Framework[] = [
       "Remediation roadmap",
     ],
     formalStep:
-      "There is no GDPR certificate that proves you comply, and supervisory authorities decide on enforcement. Code Velocity provides readiness and implementation support, not legal advice. Questions on legal interpretation should go to qualified counsel.",
+      "There is no GDPR certificate that proves compliance, and supervisory authorities decide on enforcement. We provide readiness and implementation support. Questions on legal interpretation should go to qualified counsel.",
     related: ["pdpl", "iso-27701", "iso-27018", "hipaa"],
     metaTitle: "GDPR Compliance Consulting and Readiness Support",
     metaDescription:
@@ -544,7 +544,7 @@ export const frameworks: Framework[] = [
       "Vendor and BAA checklist",
     ],
     formalStep:
-      "HHS does not certify organizations as HIPAA compliant, and there is no official HIPAA certification. Anyone claiming otherwise is selling something else. Code Velocity provides readiness and implementation support and does not give legal advice.",
+      "There is no official HIPAA certification, and HHS does not certify organizations. We provide readiness and implementation support.",
     related: ["gdpr", "iso-27001", "soc-2"],
     metaTitle: "HIPAA Compliance Consulting and Readiness Support",
     metaDescription:
@@ -592,7 +592,7 @@ export const frameworks: Framework[] = [
       "Remediation roadmap",
     ],
     formalStep:
-      "Compliance with the PDPL is determined by SDAIA, not by a certificate. Code Velocity provides readiness and implementation support, not legal advice. Confirm current legal requirements and interpretations with qualified Saudi counsel.",
+      "Compliance with the PDPL is determined by SDAIA, not by a certificate. We provide readiness and implementation support. Confirm current legal requirements with qualified Saudi counsel.",
     related: ["gdpr", "iso-27701", "sama-csf", "nca-ecc"],
     metaTitle: "Saudi PDPL Compliance Consulting and Readiness",
     metaDescription:
@@ -637,7 +637,7 @@ export const frameworks: Framework[] = [
       "Remediation roadmap and evidence checklist",
     ],
     formalStep:
-      "SAMA sets the framework and reviews compliance. Code Velocity is not affiliated with SAMA, is not a SAMA-approved assessor and cannot provide a compliance opinion on SAMA's behalf. We provide readiness support. Confirm the current framework version and your obligations with SAMA.",
+      "SAMA sets the framework and reviews compliance. We provide readiness support. Confirm the current framework version and your obligations with SAMA.",
     related: ["nca-ecc", "iso-27001", "pdpl", "sama-microfinance-licensing"],
     metaTitle: "SAMA CSF Compliance Readiness and Gap Assessment",
     metaDescription:
@@ -683,7 +683,7 @@ export const frameworks: Framework[] = [
       "Remediation roadmap and evidence checklist",
     ],
     formalStep:
-      "NCA defines the controls and evaluates organizations. Code Velocity is not affiliated with NCA and is not an NCA-accredited assessor. We provide readiness support only. Confirm the current version and scope with NCA.",
+      "NCA defines the controls and evaluates organizations. We provide readiness support. Confirm the current version and scope with NCA.",
     related: ["sama-csf", "iso-27001", "pdpl", "iso-22301"],
     metaTitle: "NCA ECC Compliance Readiness Support",
     metaDescription:
@@ -727,7 +727,7 @@ export const frameworks: Framework[] = [
       "Checklist of information to prepare for the application",
     ],
     formalStep:
-      "Licensing decisions are made by SAMA alone. Code Velocity is not affiliated with SAMA, cannot guarantee approval and does not give legal advice. Licensing requirements change, so we confirm current rules with SAMA and your legal counsel before you rely on any advice.",
+      "Licensing decisions are made by SAMA. Requirements change, so we confirm current rules with SAMA and your legal counsel before you rely on any advice.",
     related: ["sama-csf", "pdpl", "nca-ecc", "iso-27001"],
     metaTitle: "SAMA Microfinance Licensing Regulatory Advisory",
     metaDescription:

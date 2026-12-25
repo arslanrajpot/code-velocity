@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/demonstrations",
 });
 
-const LABEL = "Educational demonstration. Not a client engagement.";
+const LABEL = "Educational demonstration";
 
 function DemoLabel({ tone, text = LABEL }: { tone: "light" | "dark"; text?: string }) {
   return (
@@ -59,8 +59,7 @@ export default function DemonstrationsPage() {
         intro={
           <p>
             Short, educational demonstrations and sample deliverables that show how we approach AI
-            security and compliance work. Everything on this page is an illustration. Nothing here is a
-            client engagement, and the example organization is fictional.
+            security and compliance work. Everything on this page is an illustration, and the example organization is fictional.
           </p>
         }
       />
@@ -138,7 +137,7 @@ in your reply.`}
       <section id="secure-rag" aria-labelledby="rag-title" className="surface-dark scroll-mt-28 bg-charcoal py-24 sm:py-28">
         <div className="container-site">
           <Reveal className="max-w-3xl">
-            <DemoLabel tone="dark" text="Reference design. Not a client engagement." />
+            <DemoLabel tone="dark" text="Reference design" />
             <Eyebrow className="mb-6 mt-6 text-mute">Demonstration 2</Eyebrow>
             <h2 id="rag-title" className="type-h2 text-balance">
               Secure RAG architecture.
@@ -164,7 +163,7 @@ in your reply.`}
       <section id="tenant-isolation" aria-labelledby="tenant-title" className="surface-light scroll-mt-28 py-24 sm:py-28">
         <div className="container-site">
           <Reveal className="max-w-3xl">
-            <DemoLabel tone="light" text="Reference design. Not a client engagement." />
+            <DemoLabel tone="light" text="Reference design" />
             <Eyebrow className="mb-6 mt-6 text-mute-ink">Demonstration 3</Eyebrow>
             <h2 id="tenant-title" className="type-h2 text-balance">
               Tenant isolation and data access controls.

@@ -98,10 +98,6 @@ export function Hero() {
                 ))}
               </ul>
             </nav>
-            <p className="mt-4 text-pretty text-sm leading-relaxed text-paper/55">
-              Code Velocity is a consultancy. We prepare you for audits and certifications, which are
-              carried out by independent bodies.
-            </p>
           </div>
         </div>
       </div>
