@@ -2,6 +2,9 @@
 
 /** "What are you looking to build?" Plain-language project types. */
 export const SERVICE_OPTIONS = [
+  { value: "cybersecurity", label: "Cybersecurity consultation" },
+  { value: "compliance", label: "Compliance readiness (ISO 27001, SOC 2, GDPR, PDPL, SAMA, NCA, HIPAA, PCI DSS)" },
+  { value: "ai-security", label: "AI security assessment" },
   { value: "ai-assistant", label: "AI chatbot or knowledge assistant" },
   { value: "automation", label: "Business automation or AI agents" },
   { value: "custom-software", label: "Custom business software" },
@@ -9,7 +12,6 @@ export const SERVICE_OPTIONS = [
   { value: "saas", label: "SaaS product" },
   { value: "healthcare", label: "Healthcare software" },
   { value: "integration", label: "Backend, API or integration work" },
-  { value: "ai-security", label: "AI security review" },
   { value: "other", label: "Something else / not sure yet" },
 ] as const;
 
@@ -18,6 +20,10 @@ export const SERVICE_OPTIONS = [
  * project type they preselect. Old ids are kept so earlier links still work.
  */
 const SERVICE_ALIASES: Record<string, string> = {
+  // divisions and new service pages
+  "cybersecurity-compliance": "compliance",
+  "ai-solutions": "ai-assistant",
+  "custom-software-development": "custom-software",
   // services
   "ai-automation": "automation",
   "generative-ai": "ai-assistant",

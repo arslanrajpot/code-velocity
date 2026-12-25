@@ -5,6 +5,8 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaSection } from "@/components/CtaSection";
 import { PageHero } from "@/components/PageHero";
+import { TeamExpertise } from "@/components/home/TeamExpertise";
+import { CredentialsExplained } from "@/components/ui/CredentialsExplained";
 import { ArrowLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionIntro";
@@ -12,9 +14,9 @@ import { engineeringPrinciples, founderBackground } from "@/content/company";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About",
+  title: "About Us",
   description:
-    "Code Velocity is a founder-led AI and software company. Meet Arslan Arshad and the engineering experience behind the studio.",
+    "Code Velocity is an AI security, cybersecurity and technology consultancy. Meet the founder and the cybersecurity and compliance specialist behind it.",
   path: "/about",
 });
 
@@ -23,11 +25,12 @@ export default function AboutPage() {
     <>
       <PageHero
         label="About Code Velocity"
-        title="A founder-led software company."
+        title="A technology consultancy built on two kinds of expertise."
         intro={
           <p>
-            Code Velocity is new. The experience behind it isn&apos;t: six years of building
-            business platforms, AI research tools and AI assistants that real companies use today.
+            Code Velocity is new. The people behind it each bring around four years or more of
+            professional experience: one in AI and software engineering, the other in cybersecurity and
+            compliance.
           </p>
         }
       />
@@ -42,14 +45,14 @@ export default function AboutPage() {
           </Reveal>
           <Reveal delay={60} className="lg:col-span-8">
             <h2 id="mission" className="type-h2 text-balance">
-              Take the slow, repetitive parts of running a business and hand them to software that
-              works. Use AI where it actually helps, and say so when it doesn&apos;t.
+              Help organizations adopt technology securely and confidently. Build software that works,
+              use AI where it actually helps, and say so when it doesn&apos;t.
             </h2>
             <div className="mt-10 grid gap-8 text-pretty text-lg leading-relaxed text-mute-ink md:grid-cols-2">
               <p>
-                Plenty of software gets built. Less of it solves the problem it was meant to, keeps
-                working as the business grows, and can be changed without fear. That&apos;s the bar
-                we hold ourselves to.
+                Security and compliance advice that never reaches the code doesn&apos;t protect anyone,
+                and software built without security in mind creates the problems audits find later.
+                Having both skills in one team is how we avoid both.
               </p>
               <p>
                 With AI the bar is higher still. A convincing demo is easy. A system you can trust
@@ -60,6 +63,9 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
+
+      <TeamExpertise tone="dark" />
+      <CredentialsExplained tone="light" />
 
       {/* Philosophy */}
       <section aria-labelledby="philosophy" className="surface-dark bg-charcoal py-24 sm:py-32">
@@ -106,15 +112,16 @@ export default function AboutPage() {
             <div className="mt-8 max-w-2xl space-y-5 text-pretty text-lg leading-relaxed text-mute-ink">
               <p className="text-charcoal">&ldquo;{founderBackground.summary}&rdquo;</p>
               <p>
-                Code Velocity is deliberately small. You work directly with the engineer who designs
-                and builds your system, from the first call to launch. When a project needs skills
-                beyond ours, we&apos;ll say so before you commit.
+                Code Velocity is deliberately small. You work directly with the founder on AI and
+                software engineering, and with our compliance specialist on security and regulatory
+                work. When a project needs skills beyond ours, such as an independent penetration test
+                or a formal audit, we&apos;ll say so and help you find the right firm.
               </p>
             </div>
             <dl className="mt-10 grid max-w-2xl gap-6 border-y border-charcoal/10 py-6 sm:grid-cols-2">
               <div>
                 <dt className="eyebrow text-mute-ink">Experience</dt>
-                <dd className="mt-2">{founderBackground.yearsExperience} years building production software</dd>
+                <dd className="mt-2">About {founderBackground.yearsExperience} years of professional software engineering</dd>
               </div>
               <div>
                 <dt className="eyebrow text-mute-ink">Education</dt>

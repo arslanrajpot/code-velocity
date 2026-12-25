@@ -7,11 +7,13 @@
  */
 export const site = {
   name: "Code Velocity",
-  tagline: "AI and custom software that make your business run smarter.",
+  tagline: "Secure. Intelligent. Engineered.",
+  /** What the company is, in one line. */
+  positioning: "AI Security, Cybersecurity & Technology Consultancy",
   description:
-    "Code Velocity is a founder-led software development company. We help businesses reduce manual work, connect their systems, and build AI and custom software that solves real operational problems.",
+    "Code Velocity helps organizations strengthen cybersecurity, navigate complex compliance requirements, secure AI systems, and build intelligent software solutions. We combine cybersecurity and compliance expertise with AI and software engineering capabilities to help businesses adopt technology securely and confidently.",
   shortDescription:
-    "Founder-led AI and software development: automation, RAG and AI agents, custom web apps, SaaS and backend systems built around real business problems.",
+    "AI security, cybersecurity and technology consultancy: compliance readiness, secure AI, AI engineering and custom software for organizations in the US, UK, Europe and the Middle East.",
   /** Set NEXT_PUBLIC_SITE_URL in production; used for canonical URLs, sitemap and social previews. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   contact: {
@@ -22,10 +24,10 @@ export const site = {
   /** Where we work from and when we're reachable. From the founder's CV. */
   availability: {
     base: "Based in Pakistan, working remotely",
-    hours: "Hours overlap US Eastern and Central European time",
+    hours: "Hours overlap Gulf, Central European and US Eastern time",
   },
   /** The main call to action, used on every page. */
-  cta: { label: "Discuss Your Project", href: "/contact" },
+  cta: { label: "Book a Consultation", href: "/contact" },
   /** Calendly page for a free first call with the founder. */
   booking: {
     url: "https://calendly.com/arslanarshad4ever/30min",
@@ -40,11 +42,28 @@ export const site = {
   },
 } as const;
 
-export const mainNav = [
+export type NavItem = {
+  href: string;
+  label: string;
+  children?: readonly { href: string; label: string }[];
+};
+
+export const mainNav: readonly NavItem[] = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/solutions", label: "Solutions" },
+  {
+    href: "/services",
+    label: "Services",
+    children: [
+      { href: "/services/cybersecurity-compliance", label: "Cybersecurity & Compliance" },
+      { href: "/services/ai-security", label: "AI Security" },
+      { href: "/services/ai-solutions", label: "AI Solutions" },
+      { href: "/services/custom-software-development", label: "Custom Software" },
+    ],
+  },
+  { href: "/frameworks", label: "Frameworks" },
+  { href: "/industries", label: "Industries" },
   { href: "/work", label: "Our Work" },
-  { href: "/about", label: "About" },
+  { href: "/insights", label: "Insights" },
+  { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
-] as const;
+];

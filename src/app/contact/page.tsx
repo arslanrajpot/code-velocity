@@ -8,14 +8,14 @@ import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Discuss Your Project",
+  title: "Book a Consultation",
   description:
-    "Tell us what you'd like to build or fix. No technical knowledge needed. Arslan replies within one working day with questions or a first idea.",
+    "Book a consultation on cybersecurity, compliance readiness, AI security, AI solutions or custom software. No technical knowledge needed. We reply within one working day.",
   path: "/contact",
 });
 
 const NEXT_STEPS = [
-  { title: "Arslan reads it", body: "Every message goes to the founder, not a sales team or an auto-responder." },
+  { title: "A person reads it", body: "Every message goes to the founder, who brings in our cybersecurity and compliance specialist where needed. There is no sales team or auto-responder." },
   { title: `A reply ${site.contact.replyTime}`, body: "By email, with a few questions and a suggested time to talk it through." },
   { title: "You get a plan and a price", body: "What we'd build first, what it costs and how long it takes, before you commit to anything. If we're not the right fit, we'll say so." },
 ];
@@ -28,17 +28,17 @@ export default function ContactPage() {
         <div className="lg:col-span-5">
           <p className="eyebrow fade-up mb-8 flex items-center gap-3 text-mute-ink">
             <span aria-hidden="true" className="size-1.5 bg-lime" />
-            Discuss your project
+            Book a consultation
           </p>
           <h1 id="contact-title" className="type-h1 line-mask text-balance">
-            <span>Tell us what you&apos;re building.</span>
+            <span>Tell us what you need to secure, prepare or build.</span>
           </h1>
           <p
             className="fade-up mt-8 max-w-md text-pretty text-lg leading-relaxed text-mute-ink"
             style={{ "--delay": "150ms" } as React.CSSProperties}
           >
-            A new product, a system that needs fixing, or a job you&apos;d like AI to take over. A few
-            details are enough to get started.
+            A cybersecurity or compliance requirement, an AI system you want reviewed or built, or a
+            software project. A few details are enough to get started.
           </p>
 
           <div
@@ -47,7 +47,7 @@ export default function ContactPage() {
           >
             <p className="font-medium">Rather talk it through?</p>
             <p className="mt-1 text-sm leading-relaxed text-mute-ink">
-              Pick a time for a free 30-minute call with Arslan. No preparation needed.
+              Pick a time for a free 30-minute call with the founder. No preparation needed.
             </p>
             <ButtonLink href={site.booking.url} external variant="dark" className="mt-5">
               {site.booking.label}

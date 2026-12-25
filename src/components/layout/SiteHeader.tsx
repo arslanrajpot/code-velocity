@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { mainNav, site } from "@/content/site";
@@ -44,7 +44,7 @@ export function SiteHeader() {
         toggleRef.current?.focus();
       }
     };
-    const closeOnDesktop = () => window.innerWidth >= 1024 && setOpen(false);
+    const closeOnDesktop = () => window.innerWidth >= 1280 && setOpen(false);
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", closeOnDesktop);
     document.documentElement.style.overflow = "hidden";
@@ -65,37 +65,63 @@ export function SiteHeader() {
           scrolled || open ? "border-white/10" : "border-transparent",
         )}
       >
-      <div className="container-site flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
+      <div className="container-site flex h-16 items-center justify-between gap-6 xl:h-[4.5rem]">
         <Link href="/" aria-label={`${site.name} — home`} className="relative z-10">
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-0.5">
-            {mainNav.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <li key={item.href}>
+            {mainNav
+              .filter((item) => item.href !== "/contact")
+              .map((item) => {
+                const active = isActive(pathname, item.href);
+                const link = (
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative inline-flex h-10 items-center px-3.5 text-[0.9375rem] transition-colors duration-300",
+                      "relative inline-flex h-10 items-center gap-1 px-3 text-[0.9375rem] transition-colors duration-300",
                       active ? "text-paper" : "text-paper/65 hover:text-paper",
                     )}
                   >
                     {item.label}
+                    {item.children && <ChevronDown aria-hidden="true" className="size-3.5 opacity-60" />}
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute inset-x-3.5 bottom-1.5 h-px origin-left bg-lime transition-transform duration-500 ease-[var(--ease-out-expo)]",
+                        "absolute inset-x-3 bottom-1.5 h-px origin-left bg-lime transition-transform duration-500 ease-[var(--ease-out-expo)]",
                         active ? "scale-x-100" : "scale-x-0",
                       )}
                     />
                   </Link>
-                </li>
-              );
-            })}
+                );
+                if (!item.children) return <li key={item.href}>{link}</li>;
+                return (
+                  <li key={item.href} className="group relative">
+                    {link}
+                    {/* Opens on hover and on keyboard focus, so it needs no script. */}
+                    <div className="invisible absolute left-0 top-full z-20 w-72 pt-2 opacity-0 transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                      <ul className="border border-white/10 bg-ink p-2 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)]">
+                        {item.children.map((child) => (
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              aria-current={pathname === child.href ? "page" : undefined}
+                              className={cn(
+                                "block px-3 py-2.5 text-[0.9375rem] transition-colors hover:bg-white/[0.05] hover:text-paper",
+                                pathname === child.href ? "text-lime" : "text-paper/75",
+                              )}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </li>
+                );
+              })}
           </ul>
         </nav>
 
@@ -107,7 +133,7 @@ export function SiteHeader() {
           <button
             ref={toggleRef}
             type="button"
-            className="relative z-10 grid size-11 place-items-center border border-white/15 lg:hidden"
+            className="relative z-10 grid size-11 place-items-center border border-white/15 xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((value) => !value)}
@@ -141,7 +167,7 @@ export function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={reduceMotion ? undefined : { opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-ink lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-ink xl:hidden"
           >
             <nav aria-label="Mobile" className="container-site flex min-h-full flex-col pb-10 pt-6">
               <ul className="flex-1 border-t border-white/10">
@@ -159,11 +185,11 @@ export function SiteHeader() {
                         href={item.href}
                         aria-current={active ? "page" : undefined}
                         onClick={() => setOpen(false)}
-                        className="group flex items-center justify-between py-5"
+                        className="group flex items-center justify-between py-4"
                       >
                         <span
                           className={cn(
-                            "font-display text-[2.1rem] font-medium leading-none tracking-[-0.03em]",
+                            "font-display text-[1.75rem] font-medium leading-none tracking-[-0.03em]",
                             active ? "text-lime" : "text-paper",
                           )}
                         >
@@ -171,6 +197,25 @@ export function SiteHeader() {
                         </span>
                         <ArrowRight aria-hidden="true" className="size-5 text-paper/40" />
                       </Link>
+                      {item.children && (
+                        <ul className="mb-4 space-y-1 border-l border-white/10 pl-4">
+                          {item.children.map((child) => (
+                            <li key={child.href}>
+                              <Link
+                                href={child.href}
+                                onClick={() => setOpen(false)}
+                                aria-current={pathname === child.href ? "page" : undefined}
+                                className={cn(
+                                  "block py-2 text-base",
+                                  pathname === child.href ? "text-lime" : "text-paper/70",
+                                )}
+                              >
+                                {child.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </motion.li>
                   );
                 })}

@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — AI & Custom Software Solutions`,
+    default: `${site.name} — ${site.positioning}`,
     template: `%s — ${site.name}`,
   },
   description: site.shortDescription,
@@ -56,7 +56,7 @@ export const viewport: Viewport = {
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "ProfessionalService"],
   name: site.name,
   url: site.url,
   email: site.contact.email,
@@ -68,7 +68,7 @@ const organizationJsonLd = {
     image: `${site.url}/team/arslan-arshad.webp`,
     sameAs: [site.founder.linkedin, site.founder.github],
   },
-  areaServed: ["United States", "Europe", "Worldwide"],
+  areaServed: ["United States", "United Kingdom", "Europe", "Saudi Arabia", "Middle East"],
   contactPoint: {
     "@type": "ContactPoint",
     email: site.contact.email,
@@ -76,19 +76,24 @@ const organizationJsonLd = {
     areaServed: "Worldwide",
   },
   knowsAbout: [
-    "AI development",
-    "AI agents",
-    "Retrieval-augmented generation",
-    "AI chatbots",
-    "AI customer support",
-    "Business process automation",
-    "CRM development",
-    "Workflow automation",
+    "Cybersecurity consulting",
+    "Security gap assessments",
+    "ISO 27001 readiness",
+    "SOC 2 readiness",
+    "GDPR compliance support",
+    "HIPAA readiness",
+    "Saudi PDPL compliance support",
+    "SAMA Cyber Security Framework readiness",
+    "NCA Essential Cybersecurity Controls readiness",
+    "PCI DSS readiness",
+    "AI security assessment",
+    "LLM application security",
+    "RAG security",
+    "AI governance",
+    "Enterprise AI development",
+    "AI automation",
     "Custom software development",
-    "Web applications",
     "SaaS development",
-    "Backend engineering",
-    "API integration",
   ],
 };
 

@@ -448,7 +448,7 @@ FE/src/
     attribution: {
       type: "founder-experience",
       context:
-        "Backend and AI-integration engineering led by our founder as Senior Software Engineer (Backend & AI Architecture) at Kinetic Intelligence, Dubai, UAE. Shown as founder experience, not as a Code Velocity client engagement. The system is proprietary, so no source code or screenshots are published.",
+        "Backend and AI-integration engineering led by our founder in an employed engineering role. Shown as founder experience, not as a Code Velocity client engagement. The system is proprietary, so no source code or screenshots are published.",
     },
     period: "2024 – present",
     tagline: "One login, four connected systems, an AI coach.",

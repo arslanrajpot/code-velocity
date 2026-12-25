@@ -105,14 +105,14 @@ export const principles = [
     statement: "Scope, cost and timeline are agreed with you before any work begins.",
     evidence:
       "Every project opens with a short discovery stage where we agree what to build first, and the price, in writing.",
-    evidenceHref: "/services#how-we-work",
+    evidenceHref: "/services/custom-software-development#approach",
   },
   {
     title: "You'll see it working early",
     statement: "You get something you can click and try at every stage, not one big reveal at the end.",
     evidence:
       "Each stage of our process ends with something you can review, so you can change direction before it gets expensive.",
-    evidenceHref: "/services#how-we-work",
+    evidenceHref: "/services/custom-software-development#approach",
   },
   {
     title: "We'll tell you when AI is the wrong tool",
@@ -141,7 +141,7 @@ export const engineeringPrinciples = [
   },
   {
     title: "Security from day one",
-    body: "Who can see and change what, and how customer data is kept apart, gets decided at the start. It's much harder to patch on later.",
+    body: "Who can see and change what, and how customer data is kept apart, gets decided at the start. It's much harder to patch on later, and our compliance specialist reviews the design with the engineers.",
   },
   {
     title: "AI you can check",
@@ -155,7 +155,59 @@ export const engineeringPrinciples = [
  */
 export const founderBackground = {
   summary:
-    "I'm a software engineer specialising in AI-powered applications, backend engineering and custom software. I founded Code Velocity to help businesses solve practical problems through thoughtful engineering and modern technology.",
-  yearsExperience: "6+",
+    "I'm a software engineer specialising in AI-powered applications, backend engineering and custom software. I founded Code Velocity to help businesses adopt AI and technology securely, and to solve practical problems through thoughtful engineering.",
+  /** Approximately four years of professional software engineering experience. Do not round up. */
+  yearsExperience: "4",
   education: "BS Software Engineering, Punjab University College of Information Technology (PUCIT)",
+} as const;
+
+/**
+ * The two areas of expertise behind Code Velocity. The specialist is shown by
+ * role only: add a name, photo and specific certificates here once the person
+ * has approved them. Do not invent any of those details.
+ */
+export const teamExpertise = {
+  founder: {
+    role: "Founder: AI & Software Engineering",
+    experience: "About four years of professional software engineering experience",
+    areas: [
+      "Python and backend engineering",
+      "Django, Flask and FastAPI",
+      "React and Next.js",
+      "Generative AI and LLM applications",
+      "RAG architectures",
+      "AI agents and multi-agent systems",
+      "Vector databases and retrieval systems",
+      "API architecture and microservices",
+      "Enterprise AI application development",
+    ],
+  },
+  specialist: {
+    role: "Cybersecurity & Compliance Specialist",
+    /** "More than four years" of industry experience. */
+    yearsExperience: "4+",
+    experience: "Full-time, with more than four years of industry experience",
+    qualifications:
+      "Holds relevant individual professional certifications. Certificate titles and issuing bodies are available on request.",
+    areas: [
+      "SAMA CSF",
+      "NCA ECC",
+      "PDPL",
+      "GDPR",
+      "HIPAA",
+      "SAMA Microfinance Licensing",
+      "ISO 27001",
+      "ISO 22301",
+      "ISO 27701",
+      "ISO 27018",
+      "ISO 27017",
+      "SOC 2",
+      "SOC 1",
+      "PCI DSS",
+      "CSA STAR",
+    ],
+  },
+  /** Shown wherever the specialist's expertise is listed. */
+  credentialsNote:
+    "These are the specialist's individual qualifications and areas of experience. They are not certifications held by Code Velocity, which is a consultancy and not a certification or audit body.",
 } as const;

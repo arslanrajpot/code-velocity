@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/components/ui/Button";
+import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionIntro";
 import { ProjectGrid } from "@/components/work/ProjectGrid";
@@ -14,17 +14,17 @@ export function SelectedWork() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
             <Eyebrow className="mb-6 text-mute">
-              Featured work
+              Engineering work
             </Eyebrow>
             <h2 id="selected-work" className="type-h2 text-balance">
-              Recent projects, and what changed.
+              Our AI and software engineering work.
             </h2>
           </Reveal>
           <Reveal delay={80} className="lg:col-span-5">
             <p className="text-pretty text-lg leading-relaxed text-paper/65">
-              Each project shows who it was for, what was wrong and what changed.
-              Every one is labelled clearly, so you always know whose work you&apos;re looking at and
-              where it was built.
+              Working AI and software projects, each showing who it was for, what was wrong and what
+              changed. Every one is labelled clearly, so you always know whose work you&apos;re looking
+              at. Security demonstrations are labelled as demonstrations, never as client work.
             </p>
           </Reveal>
         </div>
@@ -37,9 +37,14 @@ export function SelectedWork() {
           <p className="max-w-md text-paper/65">
             {projects.length} case studies, from AI research tools and document assistants to subscription products and live business platforms.
           </p>
-          <ButtonLink href="/work" size="lg">
-            Explore All Projects
-          </ButtonLink>
+          <div className="flex flex-col items-start gap-4 sm:items-end">
+            <ButtonLink href="/work" size="lg">
+              Explore All Projects
+            </ButtonLink>
+            <ArrowLink href="/demonstrations" className="text-paper">
+              Security demonstrations and sample deliverables
+            </ArrowLink>
+          </div>
         </Reveal>
       </div>
     </section>

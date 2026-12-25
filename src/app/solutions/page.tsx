@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { AttributionBadge } from "@/components/work/AttributionBadge";
 import { getProject } from "@/content/projects";
-import { services } from "@/content/services";
+import { serviceHref, services } from "@/content/services";
 import { site } from "@/content/site";
 import { solutions } from "@/content/solutions";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
@@ -201,7 +201,7 @@ export default function SolutionsPage() {
                       <p className={cn("mt-5 text-sm", light ? "text-mute-ink" : "text-paper/55")}>
                         Part of our{" "}
                         <Link
-                          href={`/services#${service.id}`}
+                          href={serviceHref(service)}
                           className={cn("underline underline-offset-4", light ? "text-charcoal" : "text-paper")}
                         >
                           {service.title}

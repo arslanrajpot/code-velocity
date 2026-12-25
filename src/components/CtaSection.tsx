@@ -7,13 +7,17 @@ import { site } from "@/content/site";
 export function CtaSection({
   title = (
     <>
-      Have an idea? <span className="text-gradient-lime">Let&apos;s turn it into something real.</span>
+      Let&apos;s build <span className="text-gradient-lime">technology you can trust.</span>
     </>
   ),
-  description = "Whether you want to automate part of your business, build a custom application or bring an AI-powered product to life, we'd like to hear what you're working on.",
+  ctaLabel = "Talk to Our Team",
+  ctaHref = site.cta.href,
+  description = "Whether you need to strengthen your security posture, prepare for compliance, secure an AI application, or build a new software solution, let's discuss how we can help.",
 }: {
   title?: React.ReactNode;
   description?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
 }) {
   return (
     <section
@@ -33,15 +37,15 @@ export function CtaSection({
             {description}
           </p>
           <div className="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
-            <ButtonLink href={site.cta.href} size="lg">
-              {site.cta.label}
+            <ButtonLink href={ctaHref} size="lg">
+              {ctaLabel}
             </ButtonLink>
-            <ButtonLink href="/work" size="lg" variant="secondary">
-              Explore Our Work
+            <ButtonLink href="/services" size="lg" variant="secondary">
+              Explore Our Services
             </ButtonLink>
           </div>
           <p className="text-sm leading-relaxed text-paper/55 lg:col-span-12 lg:text-right">
-            Start with a conversation. No technical knowledge required.{" "}
+            Start with a conversation. No technical knowledge required, and no obligation.{" "}
             <span className="whitespace-nowrap">
               <a
                 href={site.booking.url}

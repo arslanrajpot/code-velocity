@@ -1,39 +1,45 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { CtaSection } from "@/components/CtaSection";
+import { AiSecurityRisks } from "@/components/home/AiSecurityRisks";
 import { FAQ } from "@/components/home/FAQ";
-import { FounderNote } from "@/components/home/FounderNote";
+import { FrameworksOverview } from "@/components/home/FrameworksOverview";
 import { Hero } from "@/components/home/Hero";
-import { ProblemsWeSolve } from "@/components/home/ProblemsWeSolve";
+import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { SelectedWork } from "@/components/home/SelectedWork";
+import { TeamExpertise } from "@/components/home/TeamExpertise";
 import { TrustBar } from "@/components/home/TrustBar";
 import { WhatWeDo } from "@/components/home/WhatWeDo";
+import { WhyCombined } from "@/components/home/WhyCombined";
 import { WhyUs } from "@/components/home/WhyUs";
-import { HowWeWork } from "@/components/services/HowWeWork";
+import { Approach } from "@/components/services/Approach";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Code Velocity — AI Development & Custom Software Company",
+  title: "Code Velocity — AI Security, Cybersecurity & Technology Consultancy",
   description:
-    "Founder-led AI development and custom software company. AI automation, RAG and AI agents, web apps, SaaS and backend systems that cut manual work.",
+    "Code Velocity helps organizations strengthen cybersecurity, navigate compliance, secure AI systems and build intelligent software. ISO 27001, SOC 2, GDPR, PDPL, SAMA CSF and NCA ECC readiness.",
   path: "/",
   absoluteTitle: true,
 });
 
 /**
- * Ordered for a business reader: what we do and the problems we solve first,
- * then how we work, proof, the founder and our terms. Sections alternate
- * light and dark.
+ * Ordered for a buyer: what we do, the standards we support, why one team,
+ * who we serve, how we work, the AI security story, proof, the people and our
+ * terms. Sections alternate dark and light.
  */
 export default function HomePage() {
   return (
     <>
       <Hero />
       <TrustBar />
-      <ProblemsWeSolve />
       <WhatWeDo />
-      <HowWeWork tone="light" />
+      <FrameworksOverview tone="light" />
+      <WhyCombined />
+      <IndustriesSection />
+      <Approach tone="dark" />
+      <AiSecurityRisks tone="light" compact />
       <SelectedWork />
-      <FounderNote />
+      <TeamExpertise tone="light" />
       <WhyUs />
       <FAQ />
       <CtaSection />

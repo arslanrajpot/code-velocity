@@ -307,7 +307,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor={`${id}-service`} className="mb-2 block text-sm font-medium">
-            What are you looking to build? <span aria-hidden="true">*</span>
+            What do you need help with? <span aria-hidden="true">*</span>
           </label>
           <select
             id={`${id}-service`}
@@ -334,12 +334,13 @@ export function ContactForm() {
 
       <div>
         <label htmlFor={`${id}-overview`} className="mb-2 block text-sm font-medium">
-          Tell us about your project <span aria-hidden="true">*</span>
+          Tell us about your situation <span aria-hidden="true">*</span>
         </label>
         <p id={`${id}-overview-hint`} className="mb-3 text-sm leading-relaxed text-mute-ink">
-          What should it do, and what problem should it solve? Plain words are perfect. For example:
-          &ldquo;Our support team answers the same 30 questions every day&rdquo; or &ldquo;We track
-          orders in three spreadsheets and things get missed.&rdquo;
+          What are you trying to achieve or fix, and what is driving it? Plain words are perfect. For
+          example: &ldquo;A customer asked for our SOC 2 report&rdquo;, &ldquo;We&apos;re adding an AI
+          assistant that reads customer documents&rdquo; or &ldquo;We track orders in three
+          spreadsheets and things get missed.&rdquo;
         </p>
         <textarea
           id={`${id}-overview`}
@@ -470,7 +471,7 @@ export function ContactForm() {
             </>
           ) : (
             <>
-              Send my project details
+              Send my details
               <ArrowRight
                 aria-hidden="true"
                 className="size-4 text-lime transition-transform duration-500 group-hover:translate-x-1"

@@ -5,22 +5,10 @@
  * `relatedProjects` must point at published case studies; leave it empty
  * rather than stretch one to fit.
  */
-export type ServiceGroup = "ai" | "products" | "engineering";
+import type { DivisionSlug } from "./divisions";
 
-export const SERVICE_GROUPS: Record<ServiceGroup, { title: string; summary: string }> = {
-  ai: {
-    title: "AI & automation",
-    summary: "Take repetitive work off your team and put your own information to work.",
-  },
-  products: {
-    title: "Software products",
-    summary: "Web apps, SaaS products and industry software built around how you work.",
-  },
-  engineering: {
-    title: "Engineering & integration",
-    summary: "The systems underneath: APIs, data and the connections between your tools.",
-  },
-};
+/** Each detailed service belongs to one of the four divisions. */
+export type ServiceGroup = DivisionSlug;
 
 export type Service = {
   id: string;
@@ -42,7 +30,7 @@ export type Service = {
 export const services: Service[] = [
   {
     id: "ai-automation",
-    group: "ai",
+    group: "ai-solutions",
     title: "AI Development & Automation",
     summary:
       "We find the repetitive work in your business and hand the routine part to software and AI, while people keep the decisions that matter.",
@@ -61,7 +49,7 @@ export const services: Service[] = [
   },
   {
     id: "generative-ai",
-    group: "ai",
+    group: "ai-solutions",
     title: "Generative AI & LLM Applications",
     summary:
       "Applications built on large language models, the technology behind ChatGPT, Claude and Gemini, that draft, summarise and answer using your own data and rules.",
@@ -80,7 +68,7 @@ export const services: Service[] = [
   },
   {
     id: "rag-systems",
-    group: "ai",
+    group: "ai-solutions",
     title: "RAG Knowledge Systems",
     summary:
       "AI assistants that look up your documents first and answer from what they find, with the source shown. RAG stands for retrieval-augmented generation.",
@@ -99,7 +87,7 @@ export const services: Service[] = [
   },
   {
     id: "ai-agents",
-    group: "ai",
+    group: "ai-solutions",
     title: "AI Agents & Workflow Automation",
     summary:
       "Multi-step workflows where AI carries out a sequence of tasks (research, check, decide, draft) and hands over to a person at the points you choose.",
@@ -118,7 +106,7 @@ export const services: Service[] = [
   },
   {
     id: "ai-security",
-    group: "ai",
+    group: "ai-security",
     title: "AI Security & Safe AI",
     summary:
       "AI features designed so customer data stays private, answers stay honest and costs stay under control. We also review AI features you already run.",
@@ -137,7 +125,7 @@ export const services: Service[] = [
   },
   {
     id: "custom-software",
-    group: "products",
+    group: "custom-software-development",
     title: "Custom Web Application Development",
     summary:
       "Web applications built around how your business works: internal tools, dashboards, CRMs and customer portals.",
@@ -156,7 +144,7 @@ export const services: Service[] = [
   },
   {
     id: "web-saas",
-    group: "products",
+    group: "custom-software-development",
     title: "SaaS Development",
     summary:
       "Subscription software that customers sign up for, pay for and use, from a first version (MVP) to a product that grows with you.",
@@ -175,7 +163,7 @@ export const services: Service[] = [
   },
   {
     id: "healthcare",
-    group: "products",
+    group: "custom-software-development",
     title: "Healthcare Software Development",
     summary:
       "Software for clinics and health businesses, such as patient intake, scheduling, internal tools and staff assistants, with privacy planned in from the first day.",
@@ -187,7 +175,7 @@ export const services: Service[] = [
     useCases: ["Patient intake and appointment tools", "Dashboards for clinic operations", "AI assistants for staff, limited to approved documents"],
     expect: [
       "Access controls and activity logs planned from the start.",
-      "We work alongside your compliance advisor. We don't hold healthcare certifications, such as HIPAA, ourselves.",
+      "We work alongside your compliance advisor. There is no official HIPAA certification, and Code Velocity does not claim one. Our compliance division can support HIPAA readiness.",
     ],
     note: "We haven't published a healthcare case study yet. Ask about relevant experience on a call.",
     stack: ["Django", "FastAPI", "PostgreSQL", "React", "RBAC"],
@@ -195,7 +183,7 @@ export const services: Service[] = [
   },
   {
     id: "backend-apis",
-    group: "engineering",
+    group: "custom-software-development",
     title: "Backend & API Development",
     summary:
       "The behind-the-scenes systems your apps run on: APIs, databases, background jobs, and keeping them fast as you grow.",
@@ -214,7 +202,7 @@ export const services: Service[] = [
   },
   {
     id: "integrations",
-    group: "engineering",
+    group: "custom-software-development",
     title: "System Integrations",
     summary:
       "Connecting the tools you already use, such as payments, CRM, email, SMS and spreadsheets, so data moves between them without copying by hand.",
@@ -232,6 +220,10 @@ export const services: Service[] = [
     relatedProjects: ["reviewpulse", "candor"],
   },
 ];
+
+export function serviceHref(service: Service) {
+  return `/services/${service.group}#${service.id}`;
+}
 
 export function servicesInGroup(group: ServiceGroup) {
   return services.filter((service) => service.group === group);
