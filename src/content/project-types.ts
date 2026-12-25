@@ -1,10 +1,9 @@
 /** Project types and labels — safe to import from client components. */
 
 export const CATEGORIES = [
-  "AI & Automation",
-  "Web Applications",
-  "Backend Systems",
-  "Other",
+  "AI & Generative AI",
+  "AI Automation",
+  "Backend & Software Engineering",
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
@@ -92,6 +91,13 @@ export type Project = {
   signal: Outcome;
   repo?: string;
   repoTree?: string;
+  /**
+   * How we would review this system's security today. A retrospective lens, not
+   * a record of a completed assessment. Keep items grounded in what the project
+   * actually does, and never state that a control exists unless it is in the
+   * source material.
+   */
+  securityLens?: { area: string; check: string }[];
   /** Real screenshots or recordings. Leave empty rather than using mock-ups. */
   gallery: GalleryImage[];
   sources: { label: string; href: string }[];

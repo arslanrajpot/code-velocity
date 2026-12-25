@@ -1,18 +1,14 @@
 /** Shared inquiry schema and validation — used by the form and the API route. */
 
-/** "What are you looking to build?" Plain-language project types. */
+/** "What do you need help with?" Plain-language inquiry types. */
 export const SERVICE_OPTIONS = [
   { value: "cybersecurity", label: "Cybersecurity consultation" },
   { value: "compliance", label: "Compliance readiness (ISO 27001, SOC 2, GDPR, PDPL, SAMA, NCA, HIPAA, PCI DSS)" },
   { value: "ai-security", label: "AI security assessment" },
-  { value: "ai-assistant", label: "AI chatbot or knowledge assistant" },
-  { value: "automation", label: "Business automation or AI agents" },
-  { value: "custom-software", label: "Custom business software" },
-  { value: "web-app", label: "Website or web application" },
-  { value: "saas", label: "SaaS product" },
-  { value: "healthcare", label: "Healthcare software" },
-  { value: "integration", label: "Backend, API or integration work" },
-  { value: "other", label: "Something else / not sure yet" },
+  { value: "ai-assistant", label: "AI solutions: assistant or knowledge base (RAG)" },
+  { value: "automation", label: "AI solutions: workflow automation or AI agents" },
+  { value: "custom-software", label: "Custom software development" },
+  { value: "other", label: "Other / not sure yet" },
 ] as const;
 
 /**
@@ -29,18 +25,22 @@ const SERVICE_ALIASES: Record<string, string> = {
   "generative-ai": "ai-assistant",
   "rag-systems": "ai-assistant",
   "ai-agents": "automation",
-  "web-saas": "saas",
-  "backend-apis": "integration",
-  integrations: "integration",
+  "web-saas": "custom-software",
+  "backend-apis": "custom-software",
+  integrations: "custom-software",
   // solutions
   "process-automation": "automation",
   "ai-knowledge-assistants": "ai-assistant",
   "document-intelligence": "automation",
   "ai-customer-support": "ai-assistant",
   "internal-tools": "custom-software",
-  "saas-products": "saas",
-  "healthcare-software": "healthcare",
+  "saas-products": "custom-software",
+  "healthcare-software": "custom-software",
   // older links
+  saas: "custom-software",
+  "web-app": "custom-software",
+  healthcare: "custom-software",
+  integration: "custom-software",
   "ai-development": "ai-assistant",
   "business-systems": "custom-software",
   "ai-research": "automation",

@@ -40,9 +40,8 @@ export function Hero() {
             <div className="fade-up" style={{ "--delay": "350ms" } as React.CSSProperties}>
               <p className="mt-6 font-mono text-sm uppercase tracking-[0.16em] text-lime">{site.tagline}</p>
               <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-paper/80 sm:text-xl">
-                Code Velocity helps organizations strengthen cybersecurity, navigate compliance
-                requirements, secure AI systems, and build intelligent software solutions tailored to
-                their needs.
+                Cybersecurity, compliance, and secure AI solutions for organizations that need to
+                protect their business and adopt technology with confidence.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <ButtonLink href={site.cta.href} size="lg">

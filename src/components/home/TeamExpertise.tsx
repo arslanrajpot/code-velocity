@@ -81,14 +81,14 @@ export function TeamExpertise({ tone = "light" }: { tone?: "light" | "dark" }) {
               </span>
               <div>
                 <p className="eyebrow text-lime-deep">{specialist.role}</p>
-                <p className="mt-1 font-display text-2xl tracking-[-0.02em]">Full-time specialist</p>
+                <p className="mt-1 font-display text-2xl tracking-[-0.02em]">Security &amp; compliance team lead</p>
               </div>
             </div>
             <p className={cn("mt-6 text-pretty leading-relaxed", muted)}>
-              {specialist.experience}. {specialist.qualifications}
+              {specialist.experience}. {specialist.summary}
             </p>
             <h3 className={cn("eyebrow mb-3 mt-7", light ? "text-mute-ink" : "text-mute")}>
-              Knowledge and experience across
+              Team knowledge and experience across
             </h3>
             <ul className="flex flex-wrap gap-2">
               {specialist.areas.map((area) => (

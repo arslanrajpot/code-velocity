@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaSection } from "@/components/CtaSection";
 import { PageHero } from "@/components/PageHero";
+import { Reveal } from "@/components/ui/Reveal";
+import { Eyebrow } from "@/components/ui/SectionIntro";
 import { ProjectGrid } from "@/components/work/ProjectGrid";
 import { toCardData } from "@/content/project-types";
 import { ATTRIBUTION_LABELS, getActiveCategories, projects } from "@/content/projects";
@@ -68,6 +71,58 @@ export default function WorkPage() {
       <section aria-label="Projects" className="surface-dark bg-charcoal py-20 sm:py-28">
         <div className="container-site">
           <ProjectGrid projects={projects.map(toCardData)} categories={getActiveCategories()} headingLevel="h2" />
+        </div>
+      </section>
+
+      <section aria-labelledby="demos-title" className="surface-light py-24 sm:py-28">
+        <div className="container-site">
+          <Reveal className="max-w-3xl">
+            <Eyebrow className="mb-6 text-mute-ink">Demonstrations</Eyebrow>
+            <h2 id="demos-title" className="type-h2 text-balance">
+              Security and compliance demonstrations.
+            </h2>
+            <p className="mt-6 text-pretty text-lg leading-relaxed text-mute-ink">
+              We are a new consultancy, so we show our thinking through labelled illustrations. They use
+              a fictional company and are not client work.
+            </p>
+          </Reveal>
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {[
+              {
+                title: "AI security demonstrations",
+                links: [
+                  ["Prompt injection, explained", "/demonstrations#prompt-injection"],
+                  ["Secure RAG architecture", "/demonstrations#secure-rag"],
+                  ["Tenant isolation", "/demonstrations#tenant-isolation"],
+                  ["RAG assessment sample findings", "/demonstrations#rag-findings"],
+                ],
+              },
+              {
+                title: "Cybersecurity and compliance demonstrations",
+                links: [
+                  ["ISO 27001 gap assessment", "/demonstrations#gap-assessment"],
+                  ["SOC 2 control mapping", "/demonstrations#soc2-mapping"],
+                  ["SAMA CSF readiness checklist", "/demonstrations#sama-csf-checklist"],
+                  ["Security risk register", "/demonstrations#risk-register"],
+                  ["Compliance remediation roadmap", "/demonstrations#remediation-roadmap"],
+                ],
+              },
+            ].map((group, i) => (
+              <Reveal key={group.title} delay={i * 70} className="rounded-2xl border border-charcoal/10 bg-white/70 p-7 sm:p-8">
+                <h3 className="font-display text-2xl font-medium tracking-[-0.02em]">{group.title}</h3>
+                <ul className="mt-6 divide-y divide-charcoal/10">
+                  {group.links.map(([label, href]) => (
+                    <li key={href}>
+                      <Link href={href} className="group flex items-center justify-between gap-4 py-3.5">
+                        <span className="link-underline">{label}</span>
+                        <ArrowRight aria-hidden="true" className="size-4 text-mute-ink transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

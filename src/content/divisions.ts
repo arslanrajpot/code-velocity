@@ -23,8 +23,14 @@ export type Division = {
   /** Short name for navigation and cards. */
   shortTitle: string;
   title: string;
+  /** Used in "How ___ works." headings, with the correct article. */
+  engagementPhrase: string;
   /** One line for cards. */
   tagline: string;
+  /** Home page card: the business problem, in one sentence. */
+  solves: string;
+  /** Home page card: what Code Velocity delivers, in one sentence. */
+  delivers: string;
   /** Opening paragraph(s) on the division page. */
   intro: string[];
   metaTitle: string;
@@ -57,7 +63,10 @@ export const divisions: Division[] = [
     index: "01",
     shortTitle: "Cybersecurity & Compliance",
     title: "Cybersecurity & Compliance",
+    engagementPhrase: "a cybersecurity and compliance engagement",
     tagline: "Find the gaps, map the controls and get ready for the audit or the regulator.",
+    solves: "A customer, regulator or tender asks for proof of security and you are not sure where you stand.",
+    delivers: "A gap assessment, risk register, control mapping, policies and a remediation roadmap.",
     intro: [
       "Customers, regulators and procurement teams now ask for proof that your security is under control. We help you work out where you stand, close the gaps in a sensible order and prepare the documents and evidence that auditors and assessors ask for.",
       "Our cybersecurity and compliance specialist works with the engineers who build your software, so controls get put into the system itself, not only written into a policy.",
@@ -107,12 +116,14 @@ export const divisions: Division[] = [
       },
     ],
     deliverables: [
+      "Security gap assessment report",
       "Risk register and the method behind it",
-      "Gap assessment report against your chosen framework",
-      "Control mapping matrix across frameworks",
-      "Policy and procedure set, ready for your approval",
+      "Compliance control mapping",
+      "Evidence requirements checklist",
+      "Policies and documentation",
       "Remediation roadmap with owners and priorities",
-      "Evidence checklist and an audit readiness summary",
+      "Implementation recommendations",
+      "Readiness assessment report",
     ],
     frameworkSlugs: [
       "iso-27001",
@@ -152,7 +163,10 @@ export const divisions: Division[] = [
     index: "02",
     shortTitle: "AI Security & Governance",
     title: "AI Security & Governance",
+    engagementPhrase: "an AI security and governance engagement",
     tagline: "Adopt AI without leaking data, losing control or creating risks you can't explain.",
+    solves: "You are adding AI that touches company or customer data and nobody has checked what could go wrong.",
+    delivers: "A security review of your AI application with ranked findings and a clear list of fixes.",
     intro: [
       "Language models, retrieval systems and AI agents fail in ways that ordinary software does not. They can be talked into ignoring instructions, they can retrieve documents the user should never see, and an agent with too many permissions can do real damage on its own.",
       "We review how your AI application is built, show you where it is exposed and help you fix it. We also help you set the policies and governance that let a business use AI with confidence.",
@@ -252,7 +266,10 @@ export const divisions: Division[] = [
     index: "03",
     shortTitle: "AI Solutions & Automation",
     title: "AI Solutions & Automation",
+    engagementPhrase: "an AI solutions and automation engagement",
     tagline: "Assistants, agents and automations that take routine work off your team.",
+    solves: "Your team spends hours on repetitive work or searching for answers buried in documents.",
+    delivers: "A working assistant, agent or automation, integrated with your systems and handed over with documentation.",
     intro: [
       "We design and build AI systems that work with your own information: assistants that answer from your documents, agents that carry out multi-step tasks and automations that move work through your business without copying data by hand.",
       "Every system is built with access control, usage limits and a person in the loop where it matters, because security is part of how we engineer AI, not an afterthought.",
@@ -346,7 +363,10 @@ export const divisions: Division[] = [
     index: "04",
     shortTitle: "Custom Software Development",
     title: "Custom Software Development",
+    engagementPhrase: "a custom software development engagement",
     tagline: "Web apps, SaaS products and backend systems, built around how you work.",
+    solves: "Off-the-shelf software does not fit how your business works.",
+    delivers: "A web app, SaaS product or backend system with source code and documentation handed over.",
     intro: [
       "Software engineering is where Code Velocity started and it remains a core part of the business. We build web applications, SaaS products, APIs and integrations, and modernise older systems, from a first working version to a platform that grows with you.",
       "Because security and compliance expertise sits in the same team, access control, audit logging and data protection are designed in from the start, not added after an audit.",

@@ -15,9 +15,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const NEXT_STEPS = [
-  { title: "A person reads it", body: "Every message goes to the founder, who brings in our cybersecurity and compliance specialist where needed. There is no sales team or auto-responder." },
+  { title: "A person reads it", body: "Every message goes to the founder, who brings in our cybersecurity and compliance specialist where needed. You are not passed to a sales team." },
   { title: `A reply ${site.contact.replyTime}`, body: "By email, with a few questions and a suggested time to talk it through." },
-  { title: "You get a plan and a price", body: "What we'd build first, what it costs and how long it takes, before you commit to anything. If we're not the right fit, we'll say so." },
+  { title: "You get a suggested next step", body: "A proposed scope, and an estimate of effort and cost once we understand what you need. Nothing is committed until you agree. If we're not the right fit, we'll say so." },
 ];
 
 export default function ContactPage() {

@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ShieldAlert } from "lucide-react";
+import { ArrowRight, FileCheck2, ShieldAlert } from "lucide-react";
 import { CtaSection } from "@/components/CtaSection";
 import { PageHero } from "@/components/PageHero";
 import { AiSecurityRisks } from "@/components/home/AiSecurityRisks";
 import { FrameworksOverview } from "@/components/home/FrameworksOverview";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Approach } from "@/components/services/Approach";
+import { Packages } from "@/components/services/Packages";
+import { RagAssessment, SamplesTeaser } from "@/components/services/RagAssessment";
+import { SectionNav, type SectionNavItem } from "@/components/services/SectionNav";
+import { WhoDelivers } from "@/components/services/WhoDelivers";
 import { ServiceDetails } from "@/components/services/ServiceDetails";
 import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,6 +20,8 @@ import { TechBadge } from "@/components/ui/TechBadge";
 import { AttributionBadge } from "@/components/work/AttributionBadge";
 import { divisions, getDivision, type Division } from "@/content/divisions";
 import { getProject } from "@/content/projects";
+import { packages } from "@/content/packages";
+import { sampleDeliverables } from "@/content/samples";
 import { servicesInGroup } from "@/content/services";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
@@ -43,9 +49,9 @@ function ProblemsSection({ division, tone }: { division: Division; tone: Tone })
   const light = tone === "light";
   return (
     <section
-      id="problems"
+      id="overview"
       aria-labelledby="problems-title"
-      className={cn("scroll-mt-16 py-24 sm:py-32", light ? "surface-light" : "surface-dark bg-charcoal")}
+      className={cn("scroll-mt-28 py-24 sm:py-32", light ? "surface-light" : "surface-dark bg-charcoal")}
     >
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-5">
@@ -82,13 +88,13 @@ function OfferingsSection({ division, tone }: { division: Division; tone: Tone }
     <section
       id="services"
       aria-labelledby="offerings-title"
-      className={cn("scroll-mt-16 py-24 sm:py-32", light ? "surface-light" : "surface-dark bg-ink grain")}
+      className={cn("scroll-mt-28 py-24 sm:py-32", light ? "surface-light" : "surface-dark bg-ink grain")}
     >
       <div className="container-site relative">
         <Reveal className="max-w-3xl">
-          <Eyebrow className={cn("mb-6", light ? "text-mute-ink" : "text-mute")}>Services &amp; deliverables</Eyebrow>
+          <Eyebrow className={cn("mb-6", light ? "text-mute-ink" : "text-mute")}>Services</Eyebrow>
           <h2 id="offerings-title" className="type-h2 text-balance">
-            What we do, and what you get.
+            What we do.
           </h2>
         </Reveal>
 
@@ -113,28 +119,55 @@ function OfferingsSection({ division, tone }: { division: Division; tone: Tone }
           ))}
         </ul>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <h3 className={cn("eyebrow mb-5", light ? "text-mute-ink" : "text-mute")}>Typical deliverables</h3>
-            <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {division.deliverables.map((item) => (
-                <li key={item} className="flex gap-3 text-[0.9375rem] leading-relaxed">
-                  <span aria-hidden="true" className={cn("mt-2.5 size-1 shrink-0", light ? "bg-lime-deep" : "bg-lime")} />
-                  <span className={muted}>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={80} className="lg:col-span-5">
-            <div className={cn("rounded-2xl border p-6", light ? "border-charcoal/15 bg-white/60" : "border-white/10 bg-ink/60")}>
-              <p className="flex items-center gap-2.5 font-medium">
-                <ShieldAlert aria-hidden="true" className="size-4 text-lime-deep" />
-                {division.boundary.title}
-              </p>
-              <p className={cn("mt-2 text-pretty text-sm leading-relaxed", muted)}>{division.boundary.body}</p>
-            </div>
-          </Reveal>
-        </div>
+      </div>
+    </section>
+  );
+}
+
+function DeliverablesSection({ division, tone }: { division: Division; tone: Tone }) {
+  const light = tone === "light";
+  const muted = light ? "text-mute-ink" : "text-paper/65";
+  return (
+    <section
+      id="deliverables"
+      aria-labelledby="deliverables-title"
+      className={cn("scroll-mt-28 py-24 sm:py-32", light ? "surface-light" : "surface-dark bg-ink grain")}
+    >
+      <div className="container-site relative">
+        <Reveal className="max-w-3xl">
+          <Eyebrow className={cn("mb-6", light ? "text-mute-ink" : "text-mute")}>What you receive</Eyebrow>
+          <h2 id="deliverables-title" className="type-h2 text-balance">
+            Typical deliverables.
+          </h2>
+          <p className={cn("mt-6 text-pretty text-lg leading-relaxed", light ? "text-mute-ink" : "text-paper/70")}>
+            Documents and working results you can keep, share with auditors or customers, and act on.
+          </p>
+        </Reveal>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {division.deliverables.map((item, i) => (
+            <Reveal
+              as="li"
+              key={item}
+              delay={(i % 4) * 50}
+              className={cn(
+                "flex gap-4 rounded-2xl border p-5",
+                light ? "border-charcoal/10 bg-white/70" : "border-white/10 bg-charcoal",
+              )}
+            >
+              <FileCheck2 aria-hidden="true" className={cn("mt-0.5 size-5 shrink-0", light ? "text-lime-deep" : "text-lime")} />
+              <span className="text-pretty text-[0.9375rem] leading-snug">{item}</span>
+            </Reveal>
+          ))}
+        </ul>
+        <Reveal delay={80} className="mt-10 max-w-3xl">
+          <div className={cn("rounded-2xl border p-6", light ? "border-charcoal/15 bg-white/60" : "border-white/10 bg-ink/60")}>
+            <p className="flex items-center gap-2.5 font-medium">
+              <ShieldAlert aria-hidden="true" className="size-4 text-lime-deep" />
+              {division.boundary.title}
+            </p>
+            <p className={cn("mt-2 text-pretty text-sm leading-relaxed", muted)}>{division.boundary.body}</p>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -222,7 +255,7 @@ function WorkSection({ division, tone }: { division: Division; tone: Tone }) {
     <section
       id="work"
       aria-labelledby="work-title"
-      className={cn("scroll-mt-16 py-24 sm:py-32", light ? "surface-light" : "surface-dark bg-charcoal")}
+      className={cn("scroll-mt-28 py-24 sm:py-32", light ? "surface-light" : "surface-dark bg-charcoal")}
     >
       <div className="container-site">
         <Reveal className="max-w-3xl">
@@ -286,8 +319,17 @@ export default async function DivisionPage({ params }: PageProps<"/services/[slu
 
   add((t) => <ProblemsSection key="problems" division={division} tone={t} />);
   add((t) => <OfferingsSection key="offerings" division={division} tone={t} />);
+  add((t) => <Packages key="packages" items={packages[division.slug]} tone={t} contactService={division.contactService} />);
+  add((t) => <DeliverablesSection key="deliverables" division={division} tone={t} />);
+  if (division.slug === "cybersecurity-compliance") {
+    add((t) => <WhoDelivers key="team" tone={t} />);
+    add((t) => <SamplesTeaser key="samples" tone={t} items={sampleDeliverables.map(({ id, title }) => ({ id, title }))} />);
+  }
   if (division.frameworkSlugs) add((t) => <FrameworkLinks key="frameworks" division={division} tone={t} />);
-  if (division.slug === "ai-security") add((t) => <AiSecurityRisks key="risks" tone={t} />);
+  if (division.slug === "ai-security") {
+    add((t) => <RagAssessment key="rag" tone={t} />);
+    add((t) => <AiSecurityRisks key="risks" tone={t} />);
+  }
   if (division.references) add((t) => <ReferencesSection key="refs" division={division} tone={t} />);
   if (division.technologies) add((t) => <TechnologiesSection key="tech" division={division} tone={t} />);
   if (details.length > 0) add((t) => <ServiceDetails key="details" services={details} tone={t} />);
@@ -296,10 +338,21 @@ export default async function DivisionPage({ params }: PageProps<"/services/[slu
       key="approach"
       steps={division.approach}
       tone={t}
-      title={`How a ${division.shortTitle.toLowerCase()} engagement works.`}
+      title={`How ${division.engagementPhrase} works.`}
     />
   ));
   add((t) => <WorkSection key="work" division={division} tone={t} />);
+
+  const nav: SectionNavItem[] = [
+    { href: "#overview", label: "Overview" },
+    { href: "#services", label: "Services" },
+    { href: "#packages", label: "Packages" },
+    { href: "#deliverables", label: "Deliverables" },
+    ...(division.slug === "cybersecurity-compliance" ? [{ href: "#team", label: "Who delivers" }, { href: "#samples", label: "Examples" }] : []),
+    ...(division.slug === "ai-security" ? [{ href: "#rag-assessment", label: "Examples" }] : []),
+    ...(division.slug === "ai-solutions" || division.slug === "custom-software-development" ? [{ href: "#work", label: "Examples" }] : []),
+    { href: "#approach", label: "Process" },
+  ];
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -344,6 +397,8 @@ export default async function DivisionPage({ params }: PageProps<"/services/[slu
           </ButtonLink>
         </div>
       </PageHero>
+
+      <SectionNav items={nav} />
 
       {sections.map((node, i) => (
         <div key={i}>{node}</div>
