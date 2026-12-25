@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -9,9 +10,9 @@ import { toCardData } from "@/content/project-types";
 import { ATTRIBUTION_LABELS, getActiveCategories, projects } from "@/content/projects";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Work",
+  title: "Our Work: AI and Software Engineering Case Studies",
   description:
-    "Case studies of AI assistants, automation and business platforms: the problem, what was built and the result, with honest attribution on every project.",
+    "Case studies of AI assistants, RAG systems, automation and business platforms: the problem, what was built and the result, with honest attribution on every project.",
   path: "/work",
 });
 
@@ -38,12 +39,16 @@ export default function WorkPage() {
     <>
       <PageHero
         label="Our Work"
-        title="Work that solved real problems."
+        title="AI and software engineering that solved real problems."
         intro={
           <p>
             AI research tools, document assistants, subscription products and business platforms.
             Each one tells you who it was for, what was wrong and what changed. Every project is
-            labelled with exactly where it came from.
+            labelled with exactly where it came from. Looking for security material? See our{" "}
+            <Link href="/demonstrations" className="link-underline text-paper">
+              demonstrations and sample deliverables
+            </Link>
+            , which are labelled as illustrations, not client work.
           </p>
         }
       >

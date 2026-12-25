@@ -1,8 +1,8 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
-import { projects } from "@/content/projects";
-import { services } from "@/content/services";
+import { divisions } from "@/content/divisions";
+import { frameworks } from "@/content/frameworks";
 import { site } from "@/content/site";
 
 /** Cached so reading the clock doesn't opt the shared footer out of prerendering. */
@@ -23,9 +23,10 @@ export function SiteFooter() {
             <Logo />
           </Link>
           <p className="mt-6 max-w-sm text-pretty text-paper/65">
-            We help businesses work smarter with AI and custom software, from automating
-            repetitive tasks to building complete business applications.
+            {site.positioning}. We help organizations strengthen cybersecurity, navigate
+            compliance, secure AI systems and build intelligent software.
           </p>
+          <p className="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-lime">{site.tagline}</p>
           <a
             href={`mailto:${site.contact.email}`}
             className="link-underline mt-8 inline-block font-mono text-sm text-paper"
@@ -52,21 +53,46 @@ export function SiteFooter() {
           <div>
             <h2 className="eyebrow mb-5 text-paper/55">Services</h2>
             <ul className="space-y-3 text-[0.9375rem]">
-              {services.map((service) => (
-                <li key={service.id}>
-                  <Link href={`/services#${service.id}`} className={linkClass}>
-                    {service.title}
+              {divisions.map((division) => (
+                <li key={division.slug}>
+                  <Link href={`/services/${division.slug}`} className={linkClass}>
+                    {division.shortTitle}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/services" className={linkClass}>
+                  All services
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
-            <h2 className="eyebrow mb-5 text-paper/55">Studio</h2>
+            <h2 className="eyebrow mb-5 text-paper/55">Frameworks</h2>
+            <ul className="space-y-3 text-[0.9375rem]">
+              {["iso-27001", "soc-2", "gdpr", "hipaa", "pdpl", "sama-csf", "nca-ecc", "pci-dss"].map((slug) => {
+                const framework = frameworks.find((item) => item.slug === slug);
+                return framework ? (
+                  <li key={slug}>
+                    <Link href={`/frameworks/${slug}`} className={linkClass}>
+                      {framework.name}
+                    </Link>
+                  </li>
+                ) : null;
+              })}
+              <li>
+                <Link href="/frameworks" className={linkClass}>
+                  All frameworks
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="eyebrow mb-5 text-paper/55">Company</h2>
             <ul className="space-y-3 text-[0.9375rem]">
               <li>
-                <Link href="/solutions" className={linkClass}>
-                  Solutions
+                <Link href="/industries" className={linkClass}>
+                  Industries
                 </Link>
               </li>
               <li>
@@ -75,23 +101,23 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href={`/work/${projects[0].slug}`} className={linkClass}>
-                  Featured case study
+                <Link href="/demonstrations" className={linkClass}>
+                  Demonstrations
                 </Link>
               </li>
               <li>
-                <Link href="/services#how-we-work" className={linkClass}>
-                  How we work
+                <Link href="/solutions" className={linkClass}>
+                  Software solutions
                 </Link>
               </li>
               <li>
-                <Link href="/services#ways-to-start" className={linkClass}>
-                  Pricing
+                <Link href="/insights" className={linkClass}>
+                  Insights
                 </Link>
               </li>
               <li>
                 <Link href="/about" className={linkClass}>
-                  About
+                  About Us
                 </Link>
               </li>
               <li>
@@ -99,29 +125,9 @@ export function SiteFooter() {
                   Contact
                 </Link>
               </li>
-            </ul>
-          </div>
-          <div>
-            <h2 className="eyebrow mb-5 text-paper/55">Founder</h2>
-            <ul className="space-y-3 text-[0.9375rem]">
               <li>
-                <a
-                  href={site.founder.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.founder.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  GitHub<span className="sr-only"> (opens in a new tab)</span>
+                <a href={site.founder.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  Founder on LinkedIn<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             </ul>
@@ -132,7 +138,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col gap-3 py-6 text-sm text-paper/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <CopyrightYear /> {site.name}. All rights reserved.
+            © <CopyrightYear /> {site.name}. All rights reserved. Code Velocity is a consultancy, not a certification body or audit firm.
           </p>
           <Link href="/privacy" className={linkClass}>
             Privacy Policy

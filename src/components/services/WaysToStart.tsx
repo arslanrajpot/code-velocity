@@ -10,10 +10,18 @@ import { Eyebrow } from "@/components/ui/SectionIntro";
  */
 const WAYS = [
   {
+    title: "Find your security and compliance gaps",
+    price: "Quoted after a short call",
+    time: "Depends on scope",
+    body: "A gap assessment against the framework you need, such as ISO 27001, SOC 2, PDPL or SAMA CSF. You get a ranked list of gaps and a roadmap. Effort depends on your size and current controls, so we price it once we understand both.",
+    good: "Organizations facing a customer, tender or regulator request.",
+    service: "compliance",
+  },
+  {
     title: "Review what you already have",
     price: "$1,000 – $3,000",
     time: "1–2 weeks",
-    body: "A close look at your AI features or a slow app. You get a written list of what's risky or broken, ranked by what to fix first.",
+    body: "A close look at your AI features or a slow app. For AI, this is an AI security assessment. You get a written list of what's risky or broken, ranked by what to fix first.",
     good: "Businesses already running AI or software that worries them.",
     service: "ai-security",
   },
@@ -47,12 +55,13 @@ export function WaysToStart() {
             </h2>
           </div>
           <p className="text-pretty text-lg leading-relaxed text-mute-ink lg:col-span-5">
-            Most first projects land between $2,000 and $25,000. Whichever you choose, the price
-            and timeline are agreed with you before any work starts.
+            Most first software and AI projects land between $2,000 and $25,000. Security and compliance
+            work is scoped after a short call. Whichever you choose, the price and timeline are agreed
+            with you before any work starts.
           </p>
         </Reveal>
 
-        <ol className="mt-14 grid gap-5 md:grid-cols-3">
+        <ol className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {WAYS.map((way, i) => (
             <Reveal
               as="li"

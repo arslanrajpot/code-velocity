@@ -8,42 +8,57 @@ const faqs = [
   {
     question: "What exactly does Code Velocity do?",
     answer:
-      "We build software that solves business problems: AI assistants that answer from your own documents, automations and AI agents that take repetitive work off your team, custom web apps and internal tools, SaaS products, healthcare software, and the backend systems and integrations behind them. We handle the whole job, from working out what to build to launching it.",
+      "We are an AI security, cybersecurity and technology consultancy with four divisions: cybersecurity and compliance readiness, AI security and governance, AI solutions and automation, and custom software development. Our security and compliance specialist and our software and AI engineer work together, so recommendations turn into working changes.",
+  },
+  {
+    question: "Is Code Velocity ISO 27001 or SOC 2 certified?",
+    answer:
+      "No, and we don't claim to be. Code Velocity is a consultancy, not a certification body, an accredited auditor or a CPA firm. Our specialist holds individual professional certifications, which describe that person's knowledge and are different from an organizational certification. We help you prepare, and an independent body performs the formal audit.",
+  },
+  {
+    question: "Can you get us certified or issue a SOC 2 report?",
+    answer:
+      "We can't issue certificates, attestations or audit opinions. ISO certificates come from accredited certification bodies, and SOC 1 and SOC 2 reports come from licensed CPA firms. What we do is gap assessments, risk assessments, control mapping, policies and documentation, implementation support and audit preparation, so the audit goes smoothly.",
+  },
+  {
+    question: "Which frameworks and regulations do you support?",
+    answer:
+      "ISO 27001, 22301, 27701, 27017 and 27018, SOC 1 and SOC 2, PCI DSS, CSA STAR, GDPR, HIPAA, the Saudi PDPL, SAMA CSF, NCA ECC and SAMA microfinance licensing advisory. We help you map one set of controls to several frameworks, so you don't do the same work twice.",
+  },
+  {
+    question: "What does an AI security assessment involve?",
+    answer:
+      "We map how your AI application handles data, who can reach what, and where untrusted text enters. We then review it against the OWASP Top 10 for LLM Applications and give you a written, ranked list of risks with fixes. It is assessment and remediation guidance by engineers who build these systems. We don't offer independent red teaming or advanced penetration testing.",
+  },
+  {
+    question: "Do you build healthcare software? Are you HIPAA certified?",
+    answer:
+      "We build software for clinics and health businesses and support HIPAA readiness, for example risk analysis, policies and secure design. There is no official HIPAA certification, so nobody can honestly claim one. We work alongside your compliance advisor and don't give legal advice.",
+  },
+  {
+    question: "Do you work with organizations outside Pakistan?",
+    answer:
+      "Yes. We work remotely, with written updates and scheduled calls, and our services are built for organizations in the US, UK, Europe, Saudi Arabia and the wider Middle East. Our working hours overlap Gulf, Central European and US Eastern time.",
   },
   {
     question: "Do I need technical knowledge to work with you?",
     answer:
-      "No. Explaining things is part of our job. You tell us what you want to achieve, and every decision is put to you in terms of cost, time and risk. You'll see working screens as they're built rather than technical documents. If you ever don't follow something, that's our problem to fix, not yours.",
+      "No. Explaining things is part of our job. You tell us what you want to achieve or which requirement you face, and every decision is put to you in terms of cost, time and risk. If you ever don't follow something, that's our problem to fix, not yours.",
   },
   {
-    question: "Can you help me turn an idea into a working application?",
+    question: "Can you build an AI assistant that uses our company's information?",
     answer:
-      "Yes, and we usually suggest starting small. We work out the smallest version worth launching, build it properly so it can grow, and you decide what comes next once real customers have used it. Candor and ReviewPulse are both live products you can open from their case studies.",
+      "Yes. The assistant looks up your documents first and answers from what it finds, so answers are about your business and far less likely to be made up. We limit what it can see and do, enforce each person's permissions at retrieval time, keep customer data separate and flag answers it isn't sure about for a person to check.",
   },
   {
-    question: "Can you automate our existing business processes?",
+    question: "How much does a project cost?",
     answer:
-      "Usually, yes. Reports, approvals, data entry, sorting incoming requests and moving information between tools are all good candidates. We'll look at how the work is done today and tell you honestly which parts are worth automating and which aren't. Sometimes a simple rule does the job better and cheaper than AI.",
+      "It depends on scope, so we agree a fixed scope and price before you commit. As a guide for software and AI work, most first projects fall between $2,000 and $25,000. Compliance and security engagements are scoped after a short discovery call, because the effort depends on your size, current controls and the framework you need.",
   },
   {
-    question: "Can you build an AI chatbot that uses our company's information?",
+    question: "How long does compliance readiness take?",
     answer:
-      "Yes. Instead of answering from the internet, the assistant looks up your documents, FAQs or records first and answers from what it finds, so the answers are about your business and far less likely to be made up. We limit what it can see and do, keep customer data separate, and can have it flag answers it isn't sure about for a person to check.",
-  },
-  {
-    question: "How much does a software project cost?",
-    answer:
-      "It depends on what you need, so we'll give you a fixed scope and price before you commit to anything. As a guide, most first projects fall between $2,000 and $25,000: a review of an existing AI feature or app is typically $1,000 to $3,000, one focused assistant or automation $2,000 to $8,000, and a first version of a product $8,000 to $25,000. Larger platforms cost more and are split into stages.",
-  },
-  {
-    question: "How long does development usually take?",
-    answer:
-      "It depends on the size of the job. A focused assistant or automation can be working in a few weeks if we keep the scope tight. A first version of a product typically takes two to three months. Either way, you'll see working pieces early, so there's no big reveal at the end, and the timeline is agreed before we start.",
-  },
-  {
-    question: "Can you work with our existing software?",
-    answer:
-      "Yes. A lot of our work connects to or improves systems a business already has: adding AI to an existing app, connecting tools so data flows between them, or fixing what's making an app slow. We'll look at what you have before suggesting anything new.",
+      "It depends on your starting point, your size and how much your team can do alongside us. A gap assessment is typically a matter of weeks. Implementation and evidence gathering for a framework such as ISO 27001 or SOC 2 take longer, and we agree a roadmap with realistic dates before you commit.",
   },
   {
     question: "Who owns the source code after development?",
@@ -53,17 +68,7 @@ const faqs = [
   {
     question: "Do you provide maintenance and support?",
     answer:
-      "Yes. After launch we stay on hand while things settle in, and we can agree ongoing maintenance, updates and new features if you want them. If you'd rather your own team takes over, we hand over documentation they can actually use.",
-  },
-  {
-    question: "Do you build healthcare software? Are you HIPAA certified?",
-    answer:
-      "We build software for clinics and health businesses, such as patient intake, scheduling and internal tools, with access controls and activity logs planned from the start. We don't hold HIPAA or other healthcare certifications ourselves, so we work alongside your compliance advisor. We haven't published a healthcare case study yet.",
-  },
-  {
-    question: "Do you work with international clients?",
-    answer:
-      "Yes. We're based in Pakistan and work remotely, with written updates and scheduled calls. Our working hours overlap US Eastern and Central European time, so there's always part of your day when we're both online.",
+      "Yes. After launch we stay on hand while things settle in, and we can agree ongoing maintenance, advisory support and improvements if you want them. If you'd rather your own team takes over, we hand over documentation they can use.",
   },
 ];
 
