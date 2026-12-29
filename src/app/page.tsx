@@ -15,7 +15,7 @@ import { WhyUs } from "@/components/home/WhyUs";
 import { Approach } from "@/components/services/Approach";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Code Velocity — AI Security, Cybersecurity & Technology Consultancy",
+  title: "Code Velocity — AI Security & Cybersecurity Consultancy",
   description:
     "Code Velocity helps organizations strengthen cybersecurity, navigate compliance, secure AI systems and build intelligent software. ISO 27001, SOC 2, GDPR, PDPL, SAMA CSF and NCA ECC readiness.",
   path: "/",

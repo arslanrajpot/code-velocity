@@ -19,7 +19,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Compliance Frameworks: ISO 27001, SOC 2, GDPR, PDPL, SAMA CSF, NCA ECC",
+  title: "Compliance Frameworks: ISO 27001, SOC 2, GDPR & More",
   description:
     "Plain-English guides to ISO 27001, SOC 2, HIPAA, GDPR, Saudi PDPL, SAMA CSF, NCA ECC, PCI DSS and more, and how we support readiness for each.",
   path: "/frameworks",

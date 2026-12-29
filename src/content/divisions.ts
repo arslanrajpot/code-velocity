@@ -371,7 +371,7 @@ export const divisions: Division[] = [
       "Software engineering is where Code Velocity started and it remains a core part of the business. We build web applications, SaaS products, APIs and integrations, and modernise older systems, from a first working version to a platform that grows with you.",
       "Because security and compliance expertise sits in the same team, access control, audit logging and data protection are designed in from the start, not added after an audit.",
     ],
-    metaTitle: "Custom Software Development, SaaS & Backend Engineering",
+    metaTitle: "Custom Software, SaaS & Backend Engineering",
     metaDescription:
       "Custom web application and SaaS development, backend and API engineering, microservices, integrations and healthcare software, built with security in from the start.",
     problems: [

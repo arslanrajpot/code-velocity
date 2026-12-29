@@ -19,7 +19,7 @@ export const site = {
   contact: {
     email: "contact@thecodevelocity.com",
     /** A promise shown across the site. Only change it if you can keep the new one. */
-    replyTime: "within one working day",
+    replyTime: "within 24 hours",
   },
   /** Where we work from and when we're reachable. From the founder's CV. */
   availability: {
