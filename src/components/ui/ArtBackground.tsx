@@ -30,6 +30,7 @@ export function ArtBackground({
         alt=""
         fill
         priority={priority}
+        fetchPriority={priority ? "high" : "auto"}
         sizes="100vw"
         className="object-cover"
         // The artwork was drawn green; this shifts it towards the navy palette.

@@ -33,7 +33,7 @@
   }
 
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 7.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -258,17 +258,15 @@
 /* Page transition (template.tsx re-mounts on navigation). */
 @keyframes page-in {
   from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 8px, 0);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
 
 .page-enter {
-  animation: page-in 0.5s var(--ease-out-expo) both;
+  animation: page-in 0.35s var(--ease-out-expo) both;
 }
 
 @keyframes blink {
