@@ -215,16 +215,19 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                     : "flex flex-col rounded-2xl border border-charcoal/10 bg-white/75 p-7 shadow-[0_20px_40px_-28px_rgb(13_23_41/0.35)] backdrop-blur-sm"
                 }
               >
-                <span
-                  className={
-                    i === 3
-                      ? "grid size-10 place-items-center rounded-full bg-lime text-ink"
-                      : "grid size-10 place-items-center rounded-full bg-charcoal text-lime"
-                  }
-                >
-                  <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
-                </span>
-                <dt className={i === 3 ? "mt-6 font-medium text-lime" : "mt-6 font-medium"}>{term}</dt>
+                <dt className="flex flex-col">
+                  <span
+                    aria-hidden="true"
+                    className={
+                      i === 3
+                        ? "grid size-10 place-items-center rounded-full bg-lime text-ink"
+                        : "grid size-10 place-items-center rounded-full bg-charcoal text-lime"
+                    }
+                  >
+                    <Icon className="size-5" strokeWidth={1.75} />
+                  </span>
+                  <span className={i === 3 ? "mt-6 font-medium text-lime" : "mt-6 font-medium"}>{term}</span>
+                </dt>
                 <dd className={i === 3 ? "mt-2 text-pretty leading-relaxed text-paper/85" : "mt-2 text-pretty leading-relaxed text-mute-ink"}>
                   {body}
                 </dd>
