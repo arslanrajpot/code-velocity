@@ -10,7 +10,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = pageMetadata({
   title: "Book a Consultation",
   description:
-    "Book a consultation on cybersecurity, compliance readiness, AI security, AI solutions or custom software. No technical knowledge needed. We reply within one working day.",
+    "Book a consultation on cybersecurity, compliance readiness, AI security, AI solutions or custom software. No technical knowledge needed. We reply within 24 hours.",
   path: "/contact",
 });
 

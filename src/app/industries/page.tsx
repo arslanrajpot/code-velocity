@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Industries: Fintech, Healthcare, SaaS, Enterprise & Startups",
+  title: "Industries: Fintech, Healthcare, SaaS & Startups",
   description:
     "Cybersecurity, compliance, AI security and software for financial services and fintech, healthcare, SaaS, enterprise organizations and startups.",
   path: "/industries",
